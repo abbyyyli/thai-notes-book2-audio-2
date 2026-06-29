@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Book 2｜Day 8 學習指南</title>
+<style>
+    :root {
+      --text: var(--color-text-primary, #1f2937);
+      --muted: #6b7280;
+      --line: rgba(107,114,128,.28);
+      --card: rgba(255,255,255,.72);
+      --orange: #f97316;
+      --orange-soft: rgba(249,115,22,.13);
+      --green: #16a34a;
+      --green-soft: rgba(22,163,74,.13);
+      --blue: #2563eb;
+      --blue-soft: rgba(37,99,235,.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124,58,237,.12);
+      --yellow: #ca8a04;
+      --yellow-soft: rgba(234,179,8,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      padding: 28px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(249,115,22,.10), rgba(22,163,74,.08), rgba(37,99,235,.06));
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+    h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 28px; font-size: 18px; }
+    h4 { margin: 20px 0 8px; font-size: 15px; }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 10px;
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.45);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .tab-btn {
+      border: .5px solid var(--line);
+      background: rgba(255,255,255,.65);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); background: rgba(249,250,251,.95); }
+
+    .tab-btn.active {
+      border-color: rgba(249,115,22,.55);
+      background: var(--orange-soft);
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 24px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.52);
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .label {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .label.textbook { background: var(--orange-soft); color: #c2410c; border: .5px solid rgba(249,115,22,.3); }
+    .label.local { background: var(--green-soft); color: #15803d; border: .5px solid rgba(22,163,74,.3); }
+    .label.review { background: var(--blue-soft); color: #1d4ed8; border: .5px solid rgba(37,99,235,.3); }
+    .label.warn { background: var(--red-soft); color: #b91c1c; border: .5px solid rgba(220,38,38,.3); }
+    .label.practical { background: var(--yellow-soft); color: #854d0e; border: .5px solid rgba(234,179,8,.35); }
+
+    .thai { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+    .roman { color: #6b7280; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .eng { font-size: 13px; color: var(--text); }
+
+    .triad { display: grid; gap: 2px; margin: 4px 0; }
+    .triad .:before,
+    .triad .roman::before,
+    .triad .eng::before { content: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: .5px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: rgba(243,244,246,.72); font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(249,250,251,.55); }
+
+    .tip {
+      border-left: 4px solid var(--green);
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .tip.orange { border-left-color: var(--orange); background: var(--orange-soft); }
+    .tip.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .tip.red { border-left-color: var(--red); background: var(--red-soft); }
+    .tip.yellow { border-left-color: var(--yellow); background: var(--yellow-soft); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      border: .5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .bubble-wrap { display: grid; gap: 10px; margin: 14px 0 24px; }
+
+    .bubble {
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 15px;
+      max-width: 84%;
+      background: rgba(255,255,255,.72);
+    }
+
+    .bubble.a { justify-self: start; border-left: 5px solid var(--blue); }
+    .bubble.b { justify-self: end; border-right: 5px solid var(--green); }
+    .bubble.c { justify-self: start; border-left: 5px solid var(--orange); }
+
+    .speaker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .speaker.a { background: var(--blue-soft); color: #1d4ed8; }
+    .speaker.b { background: var(--green-soft); color: #15803d; }
+    .speaker.c { background: var(--orange-soft); color: #c2410c; }
+
+    .pattern {
+      padding: 12px;
+      border: .5px dashed rgba(107,114,128,.45);
+      border-radius: 12px;
+      background: rgba(255,255,255,.5);
+      margin: 12px 0;
+    }
+
+    .classifier-chip {
+      display: inline-block;
+      color: var(--text);
+      padding: 0;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .classifier-plain {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2px 4px 2px 0;
+    }
+
+    details {
+      border: .5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.45);
+    }
+
+    summary { cursor: pointer; font-weight: 700; }
+
+        .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: .5px solid rgba(37,99,235,.3);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all .15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+    .speak-btn:hover {
+      background: rgba(37,99,235,.22);
+      transform: scale(1.12);
+    }
+    .speak-btn.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.4);
+      color: #c2410c;
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.18); }
+    }
+    div.thai {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .thai-text { flex: 1; }
+
+
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .colloc-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(240,253,244,.78);
+      border-radius: 12px;
+      padding: 5px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+      transition: all .15s ease;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: 0 3px 9px rgba(15,23,42,.025);
+    }
+
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(255,247,237,.92);
+      border-color: rgba(249,115,22,.34);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .colloc-chip.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.45);
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+
+    .colloc-chip .thai {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .colloc-chip .en-colloc {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+@media (max-width: 720px) {
+      body { padding: 14px; }
+      .tab-content { padding: 16px; }
+      table { font-size: 13px; }
+      .bubble { max-width: 100%; }
+    }
+
+
+    /* ── Correct collocation pill behavior patch ──────────────── */
+    .triad .thai::before,
+    .triad .roman::before,
+    .triad .eng::before { content: none !important; }
+
+    .collocation-pills,
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+      align-items: flex-start;
+    }
+
+    .audio-pill,
+    .collocation-pill,
+    .colloc-chip {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      border: .5px solid rgba(22,163,74,.24) !important;
+      background: rgba(22,163,74,.10) !important;
+      color: var(--text) !important;
+      border-radius: 999px !important;
+      padding: 5px 9px !important;
+      margin: 3px 3px 3px 0 !important;
+      cursor: pointer !important;
+      line-height: 1.35 !important;
+      transition: background-color .15s ease, border-color .15s ease !important;
+      font: inherit !important;
+      text-align: left !important;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill:hover,
+    .audio-pill:focus-visible,
+    .collocation-pill:hover,
+    .collocation-pill:focus-visible,
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(22,163,74,.16) !important;
+      border-color: rgba(22,163,74,.32) !important;
+      transform: none !important;
+      animation: none !important;
+      outline: none !important;
+    }
+
+    .audio-pill.speaking,
+    .collocation-pill.speaking,
+    .colloc-chip.speaking {
+      background: rgba(22,163,74,.18) !important;
+      border-color: rgba(22,163,74,.42) !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill .pill-thai,
+    .collocation-pill .pill-thai,
+    .colloc-chip .thai {
+      display: inline !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      letter-spacing: .01em !important;
+      color: var(--text) !important;
+      line-height: 1.25 !important;
+    }
+
+    .audio-pill .pill-eng,
+    .collocation-pill .pill-eng,
+    .colloc-chip .en-colloc {
+      display: inline !important;
+      font-size: 12px !important;
+      color: var(--muted) !important;
+      line-height: 1.2 !important;
+    }
+
+  
+
+/* ── Daily Notes-style favorite cards ───────────────────────── */
+#favorites .favorites-intro{
+  color:var(--muted);
+  margin:0 0 14px;
+  font-size:13px;
+}
+.favorite-card{
+  position:relative;
+  border:.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  background:var(--card);
+  box-shadow:0 8px 20px rgba(0,0,0,.035);
+}
+.favorite-card .favorite-thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0 0 2px;
+  color:var(--text);
+  font-family:"Noto Sans Thai","Tahoma",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:1.35;
+}
+.favorite-card > .roman,
+.favorite-card > .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .favorite-category{
+  margin:10px 0 0;
+}
+.favorite-card .favorite-category .label{
+  font-size:11px;
+}
+.favorite-example{
+  margin-top:12px;
+  padding:11px;
+  border:.5px dashed var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.46);
+}
+.favorite-example-title{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.favorite-example .thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+}
+.favorite-example .roman,
+.favorite-example .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .remove-fav{
+  margin-top:12px;
+}
+.fav-expand{
+  margin-top:12px;
+  border:.5px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:rgba(255,255,255,.32);
+}
+.fav-expand > summary{
+  cursor:pointer;
+  list-style:none;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  user-select:none;
+}
+.fav-expand > summary::-webkit-details-marker{ display:none; }
+.fav-expand > summary::before{ content:"▸ "; }
+.fav-expand[open] > summary::before{ content:"▾ "; }
+.fav-expand-body{
+  padding:2px 12px 12px;
+}
+.fav-expand-section{ margin-top:10px; }
+.fav-expand-section:first-child{ margin-top:0; }
+.fav-expand-title{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:5px;
+}
+.fav-expand-usage{ font-size:13px; line-height:1.6; }
+.fav-expand-colloc{ display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+<style id="thai-book2-dailynotes-favorites">
+/* ── Fixed Daily Notes-style Favorites (Book 2) ── */
+#vocab .vocab-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0 24px; }
+#vocab .vocab-scroll table { min-width: 1040px; margin: 0; table-layout: fixed; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width: 11%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width: 21%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width: 17%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width: 7%; min-width: 104px; }
+.favorite-col,.fav-cell { text-align:center !important; vertical-align:middle !important; white-space:nowrap; }
+.fav-btn{border:.5px solid rgba(220,38,38,.30);border-radius:999px;padding:6px 10px;background:rgba(220,38,38,.07);color:#b91c1c;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.16s ease}
+.fav-btn:hover{background:rgba(220,38,38,.14);transform:translateY(-1px)}
+.fav-btn.is-favorite{background:rgba(234,179,8,.16);border-color:rgba(202,138,4,.40);color:#854d0e}
+#favorites .favorites-intro{color:var(--muted);font-size:13px;margin-bottom:14px}
+.favorites-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.favorites-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.favorites-list{grid-template-columns:1fr}}
+.favorite-card{position:relative;border:.5px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.favorite-card .favorite-thai{font-size:20px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.favorite-card .roman{display:block;margin-bottom:2px}.favorite-card .eng{display:block}
+.favorite-category{margin-top:8px}.favorite-example{margin-top:10px;padding:10px;border:.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+.favorite-example-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.remove-fav{margin-top:12px;border:.5px solid rgba(220,38,38,.28);border-radius:999px;background:transparent;color:#b91c1c;padding:5px 9px;cursor:pointer;font:inherit;font-size:12px}
+.empty-state{border:.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.35)}
+.classifier-note{margin-top:7px;padding-top:7px;border-top:.5px dashed var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:720px){#vocab .vocab-scroll table{min-width:980px}.fav-btn{padding:5px 8px}}
+</style><style id="lecture-clean-layout-style">
+/* ── Lecture layout cleanup ────────────────────────────────── */
+#vocab .vocab-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:12px 0 24px;
+  border-radius:12px;
+}
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:900px;
+  margin:0;
+  table-layout:fixed;
+}
+#vocab .vocab-scroll th,
+#vocab .vocab-scroll td { padding:8px 9px; overflow-wrap:anywhere; word-break:normal; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width:21%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width:10%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width:20%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width:15%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width:22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width:12%; min-width:96px; }
+#vocab .vocab-triad-header { white-space:normal; line-height:1.35; }
+#vocab .roman, #vocab .eng { overflow-wrap:anywhere; }
+#vocab .vocab-group-title {
+  margin:30px 0 8px;
+  padding-top:18px;
+  border-top:.5px solid var(--line);
+  font-size:17px;
+}
+#vocab .vocab-group-title:first-of-type { border-top:0; padding-top:0; }
+#supplement .supplement-section {
+  margin:26px 0 0;
+  padding-top:24px;
+  border-top:.5px solid var(--line);
+}
+#supplement .supplement-section:first-of-type { margin-top:0; padding-top:0; border-top:0; }
+#supplement .supplement-section-title {
+  margin:0 0 14px;
+  padding:0 0 8px;
+  font-size:18px;
+  border-bottom:.5px solid var(--line);
+}
+#supplement .supplement-section > h3:not(.supplement-section-title) { margin-top:22px; }
+#supplement .supplement-table-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:14px 0 22px;
+  border-radius:12px;
+}
+#supplement .supplement-table-scroll table { min-width:720px; margin:0; }
+#supplement .supplement-review-section { background:rgba(37,99,235,.035); border-radius:14px; padding:18px; }
+#supplement .supplement-review-section .supplement-section-title { margin-top:0; }
+@media(max-width:720px){
+  #vocab .vocab-scroll table { min-width:860px !important; }
+  #vocab .vocab-scroll th, #vocab .vocab-scroll td { padding:8px; }
+  #supplement .supplement-section { padding-top:20px; }
+}
+</style>
+<style id="vocab-column-balance-final">
+/* Vocabulary column balance｜preserve original lesson emphasis on Collocations */
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+}
+/* Thai / Romanization / English */
+#vocab .vocab-scroll th:nth-child(1),
+#vocab .vocab-scroll td:nth-child(1) { width:20%; }
+/* Category */
+#vocab .vocab-scroll th:nth-child(2),
+#vocab .vocab-scroll td:nth-child(2) { width:9%; }
+/* Grammar Notes */
+#vocab .vocab-scroll th:nth-child(3),
+#vocab .vocab-scroll td:nth-child(3) { width:17%; }
+/* Collocations — intentionally the widest learning column */
+#vocab .vocab-scroll th:nth-child(4),
+#vocab .vocab-scroll td:nth-child(4) { width:28%; }
+/* Example Sentence */
+#vocab .vocab-scroll th:nth-child(5),
+#vocab .vocab-scroll td:nth-child(5) { width:18%; }
+/* Favorite — compact utility column only */
+#vocab .vocab-scroll th:nth-child(6),
+#vocab .vocab-scroll td:nth-child(6) { width:8%; min-width:90px; }
+#vocab .favorite-col,
+#vocab .fav-cell { padding-left:7px !important; padding-right:7px !important; }
+#vocab .fav-btn { padding:5px 8px; font-size:11.5px; }
+@media (max-width:720px){
+  #vocab .vocab-scroll table { min-width:1120px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="hero">
+<h1>Thai Book 2｜Day 8 學習指南</h1>
+<p class="subtitle">主題：放置與拿取、位置詞、家具與容器、樓上樓下、前後左右、身體部位、用身體部位做動作</p>
+<p>
+<span class="label textbook">Textbook-based</span>
+<span class="label local">Supplement / Local usage</span>
+<span class="label practical">Practical Usage</span>
+<span class="label review">Review</span>
+<span class="label warn">Common mistake</span>
+</p>
+</section>
+<nav class="tabs">
+<button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button><button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button><button class="tab-btn" onclick="openTab(event, 'classifiers')">Classifiers</button><button class="tab-btn" onclick="openTab(event, 'supplement')" type="button">Supplement</button><button class="tab-btn" onclick="openTab(event, 'structures')">Structures</button><button class="tab-btn" onclick="openTab(event, 'street')">Textbook vs Street</button><button class="tab-btn" onclick="openTab(event, 'bangkok')">Bangkok Expansion</button><button class="tab-btn" onclick="openTab(event, 'dialogues')">Dialogues</button><button class="tab-btn" onclick="openTab(event, 'mistakes')">Mistakes</button><button class="tab-btn" onclick="openTab(event, 'practice')">Practice</button><button class="tab-btn" onclick="openTab(event, 'top10')">Top 10</button><button aria-label="收藏" class="tab-btn" id="favoritesTab" onclick="openTab(event, 'favorites')" title="收藏" type="button">♥</button></nav>
+<section class="tab-content active" id="overview">
+<h2>Lesson Overview</h2>
+<p>
+
+      Day 8 的核心是「東西在哪裡、要放在哪裡、用身體做什麼」。這課很生活化，因為你每天都會用到：
+      找手機、叫人幫你拿東西、請外送員放門口、跟清潔阿姨說東西放哪裡、在按摩店或藥局說身體哪裡不舒服。
+    </p>
+<div class="cards">
+<div class="card">
+<div class="mini-title">Find something</div>
+<div class="triad">
+<div class="thai">โทรศัพท์อยู่ไหนคะ</div>
+<div class="roman">thoo-rá-sàp yùu nǎi khá</div>
+<div class="eng">Where is the phone?</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Put something somewhere</div>
+<div class="triad">
+<div class="thai">ฉันวางแก้วไว้บนโต๊ะค่ะ</div>
+<div class="roman">chǎn waang gɛ̂ɛw wái bon dtó khâ</div>
+<div class="eng">I put the glass on the table.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Store something</div>
+<div class="triad">
+<div class="thai">ฉันเก็บเสื้อผ้าไว้ในตู้เสื้อผ้าค่ะ</div>
+<div class="roman">chǎn gèp sʉ̂a-phâa wái nai dtûu-sʉ̂a-phâa khâ</div>
+<div class="eng">I keep clothes in the wardrobe.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Body function</div>
+<div class="triad">
+<div class="thai">เราใช้ตาดูค่ะ</div>
+<div class="roman">rao chái dtaa duu khâ</div>
+<div class="eng">We use eyes to see.</div>
+</div>
+</div>
+</div>
+<div class="tip orange">
+<strong>Review：</strong>
+      Day 6 學過
+      <span class="thai">เอา...มา / เอา...ไป</span> /
+      <span class="roman">ao...maa / ao...bpai</span> /
+      <span class="eng">bring here / take there</span>。
+      Day 8 會延伸成：
+      <span class="thai">เอา...ขึ้นมา / เอา...ลงไป</span> /
+      <span class="roman">ao...khʉ̂n maa / ao...long bpai</span> /
+      <span class="eng">bring up / take down</span>。
+    </div>
+<div class="tip blue">
+<strong>本版結構調整：</strong>
+      這一版不把每個小主題拆成 tab，而是集中在 <strong>Supplement</strong> 裡細講：
+      動作動詞、位置詞、家具容器、樓上樓下、身體部位、同義詞/反義詞都放在同一個補充區，複習時比較順。
+    </div>
+</section>
+<section class="tab-content" id="vocab">
+<h2>Vocabulary Table</h2>
+<h3>Action Verbs｜動作動詞</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">จับ</div><div class="roman">jàp</div><div class="eng">to hold / grab / touch</div></div></td><td>Action verb</td><td>強調用手接觸、抓住。比 <span class="thai">ถือ</span> 更像「抓住 / 碰」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="จับมือ" role="button" tabindex="0"><span class="thai">จับมือ</span><span class="en-colloc">hold hands</span></span><span class="colloc-chip" data-thai="จับแก้ว" role="button" tabindex="0"><span class="thai">จับแก้ว</span><span class="en-colloc">hold a glass</span></span><span class="colloc-chip" data-thai="อย่าจับ" role="button" tabindex="0"><span class="thai">อย่าจับ</span><span class="en-colloc">don’t touch</span></span></div></td><td><div class="triad"><div class="thai">อย่าจับแก้วร้อนนะคะ</div><div class="roman">yàa jàp gɛ̂ɛw rɔ́ɔn ná khá</div><div class="eng">Don’t touch the hot glass.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "จับมือ", "en": "hold hands"}, {"thai": "จับแก้ว", "en": "hold a glass"}, {"thai": "อย่าจับ", "en": "don’t touch"}]' data-eng="to hold / grab / touch" data-ex-eng="Don’t touch the hot glass." data-ex-rom="yàa jàp gɛ̂ɛw rɔ́ɔn ná khá" data-ex-thai="อย่าจับแก้วร้อนนะคะ" data-grammar='強調用手接觸、抓住。比 &lt;span class="thai"&gt;ถือ&lt;/span&gt; 更像「抓住 / 碰」。' data-rom="jàp" data-thai="จับ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หยิบ</div><div class="roman">yìp</div><div class="eng">to pick up / take by hand</div></div></td><td>Action verb</td><td>從某處拿起某物，常用在「幫我拿一下」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="หยิบปากกา" role="button" tabindex="0"><span class="thai">หยิบปากกา</span><span class="en-colloc">pick up a pen</span></span><span class="colloc-chip" data-thai="หยิบของ" role="button" tabindex="0"><span class="thai">หยิบของ</span><span class="en-colloc">pick up things</span></span><span class="colloc-chip" data-thai="ช่วยหยิบ..." role="button" tabindex="0"><span class="thai">ช่วยหยิบ...</span><span class="en-colloc">please pick up...</span></span></div></td><td><div class="triad"><div class="thai">ช่วยหยิบปากกาบนโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai yìp bpàak-gaa bon dtó hâi nòi khâ</div><div class="eng">Please pick up the pen on the table for me.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "หยิบปากกา", "en": "pick up a pen"}, {"thai": "หยิบของ", "en": "pick up things"}, {"thai": "ช่วยหยิบ...", "en": "please pick up..."}]' data-eng="to pick up / take by hand" data-ex-eng="Please pick up the pen on the table for me." data-ex-rom="chûai yìp bpàak-gaa bon dtó hâi nòi khâ" data-ex-thai="ช่วยหยิบปากกาบนโต๊ะให้หน่อยค่ะ" data-grammar="從某處拿起某物，常用在「幫我拿一下」。" data-rom="yìp" data-thai="หยิบ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ถือ</div><div class="roman">thʉ̌ʉ</div><div class="eng">to hold / carry in hand</div></div></td><td>Action verb</td><td>強調「拿著、手持」的狀態，不一定是從哪裡拿起來。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ถือแก้ว" role="button" tabindex="0"><span class="thai">ถือแก้ว</span><span class="en-colloc">hold a glass</span></span><span class="colloc-chip" data-thai="ถือกระเป๋า" role="button" tabindex="0"><span class="thai">ถือกระเป๋า</span><span class="en-colloc">carry a bag</span></span><span class="colloc-chip" data-thai="ถือโทรศัพท์" role="button" tabindex="0"><span class="thai">ถือโทรศัพท์</span><span class="en-colloc">hold a phone</span></span></div></td><td><div class="triad"><div class="thai">เขาถือโทรศัพท์อยู่ค่ะ</div><div class="roman">khǎo thʉ̌ʉ thoo-rá-sàp yùu khâ</div><div class="eng">He is holding a phone.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "ถือแก้ว", "en": "hold a glass"}, {"thai": "ถือกระเป๋า", "en": "carry a bag"}, {"thai": "ถือโทรศัพท์", "en": "hold a phone"}]' data-eng="to hold / carry in hand" data-ex-eng="He is holding a phone." data-ex-rom="khǎo thʉ̌ʉ thoo-rá-sàp yùu khâ" data-ex-thai="เขาถือโทรศัพท์อยู่ค่ะ" data-grammar="強調「拿著、手持」的狀態，不一定是從哪裡拿起來。" data-rom="thʉ̌ʉ" data-thai="ถือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ยก</div><div class="roman">yók</div><div class="eng">to lift / raise</div></div></td><td>Action verb</td><td>把東西往上抬，也可用在舉手。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ยกมือ" role="button" tabindex="0"><span class="thai">ยกมือ</span><span class="en-colloc">raise hand</span></span><span class="colloc-chip" data-thai="ยกกล่อง" role="button" tabindex="0"><span class="thai">ยกกล่อง</span><span class="en-colloc">lift a box</span></span><span class="colloc-chip" data-thai="ยกของหนัก" role="button" tabindex="0"><span class="thai">ยกของหนัก</span><span class="en-colloc">lift heavy things</span></span></div></td><td><div class="triad"><div class="thai">กล่องนี้หนักมาก ฉันยกไม่ไหวค่ะ</div><div class="roman">glɔ̀ng níi nàk mâak, chǎn yók mâi wǎi khâ</div><div class="eng">This box is very heavy. I can’t lift it.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "ยกมือ", "en": "raise hand"}, {"thai": "ยกกล่อง", "en": "lift a box"}, {"thai": "ยกของหนัก", "en": "lift heavy things"}]' data-eng="to lift / raise" data-ex-eng="This box is very heavy. I can’t lift it." data-ex-rom="glɔ̀ng níi nàk mâak, chǎn yók mâi wǎi khâ" data-ex-thai="กล่องนี้หนักมาก ฉันยกไม่ไหวค่ะ" data-grammar="把東西往上抬，也可用在舉手。" data-rom="yók" data-thai="ยก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">วาง</div><div class="roman">waang</div><div class="eng">to put / place down</div></div></td><td>Action verb</td><td>把東西放在某處。常搭配 <span class="thai">ไว้</span> 表示「放著」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="วางไว้บนโต๊ะ" role="button" tabindex="0"><span class="thai">วางไว้บนโต๊ะ</span><span class="en-colloc">put on the table</span></span><span class="colloc-chip" data-thai="วางของ" role="button" tabindex="0"><span class="thai">วางของ</span><span class="en-colloc">put things</span></span><span class="colloc-chip" data-thai="วางโทรศัพท์" role="button" tabindex="0"><span class="thai">วางโทรศัพท์</span><span class="en-colloc">put the phone down</span></span></div></td><td><div class="triad"><div class="thai">ฉันวางกุญแจไว้บนโต๊ะค่ะ</div><div class="roman">chǎn waang gun-jae wái bon dtó khâ</div><div class="eng">I put the keys on the table.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "วางไว้บนโต๊ะ", "en": "put on the table"}, {"thai": "วางของ", "en": "put things"}, {"thai": "วางโทรศัพท์", "en": "put the phone down"}]' data-eng="to put / place down" data-ex-eng="I put the keys on the table." data-ex-rom="chǎn waang gun-jae wái bon dtó khâ" data-ex-thai="ฉันวางกุญแจไว้บนโต๊ะค่ะ" data-grammar='把東西放在某處。常搭配 &lt;span class="thai"&gt;ไว้&lt;/span&gt; 表示「放著」。' data-rom="waang" data-thai="วาง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ปล่อย</div><div class="roman">bplɔ̀i</div><div class="eng">to release / let go</div></div></td><td>Action verb</td><td>放開手、不抓住。也可抽象用在「放手」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปล่อยมือ" role="button" tabindex="0"><span class="thai">ปล่อยมือ</span><span class="en-colloc">let go of the hand</span></span><span class="colloc-chip" data-thai="ปล่อยแมว" role="button" tabindex="0"><span class="thai">ปล่อยแมว</span><span class="en-colloc">release the cat</span></span><span class="colloc-chip" data-thai="อย่าปล่อย" role="button" tabindex="0"><span class="thai">อย่าปล่อย</span><span class="en-colloc">don’t let go</span></span></div></td><td><div class="triad"><div class="thai">อย่าปล่อยมือเด็กนะคะ</div><div class="roman">yàa bplɔ̀i mʉʉ dèk ná khá</div><div class="eng">Don’t let go of the child’s hand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "ปล่อยมือ", "en": "let go of the hand"}, {"thai": "ปล่อยแมว", "en": "release the cat"}, {"thai": "อย่าปล่อย", "en": "don’t let go"}]' data-eng="to release / let go" data-ex-eng="Don’t let go of the child’s hand." data-ex-rom="yàa bplɔ̀i mʉʉ dèk ná khá" data-ex-thai="อย่าปล่อยมือเด็กนะคะ" data-grammar="放開手、不抓住。也可抽象用在「放手」。" data-rom="bplɔ̀i" data-thai="ปล่อย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เก็บ</div><div class="roman">gèp</div><div class="eng">to keep / put away / collect</div></div></td><td>Action verb</td><td>教材用在「把東西收進櫃子」。日常也可表示收拾、保存、收錢。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เก็บของ" role="button" tabindex="0"><span class="thai">เก็บของ</span><span class="en-colloc">put things away</span></span><span class="colloc-chip" data-thai="เก็บเสื้อผ้า" role="button" tabindex="0"><span class="thai">เก็บเสื้อผ้า</span><span class="en-colloc">put clothes away</span></span><span class="colloc-chip" data-thai="เก็บไว้ในตู้" role="button" tabindex="0"><span class="thai">เก็บไว้ในตู้</span><span class="en-colloc">keep inside a cabinet</span></span></div></td><td><div class="triad"><div class="thai">ช่วยเก็บของเข้าตู้หน่อยค่ะ</div><div class="roman">chûai gèp khɔ̌ɔng khâo dtûu nòi khâ</div><div class="eng">Please help put the things into the cabinet.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action verb" data-colloc='[{"thai": "เก็บของ", "en": "put things away"}, {"thai": "เก็บเสื้อผ้า", "en": "put clothes away"}, {"thai": "เก็บไว้ในตู้", "en": "keep inside a cabinet"}]' data-eng="to keep / put away / collect" data-ex-eng="Please help put the things into the cabinet." data-ex-rom="chûai gèp khɔ̌ɔng khâo dtûu nòi khâ" data-ex-thai="ช่วยเก็บของเข้าตู้หน่อยค่ะ" data-grammar="教材用在「把東西收進櫃子」。日常也可表示收拾、保存、收錢。" data-rom="gèp" data-thai="เก็บ" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Position Words｜位置詞</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">บน</div><div class="roman">bon</div><div class="eng">on</div></div></td><td>Position</td><td>放在某物表面上。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="บนโต๊ะ" role="button" tabindex="0"><span class="thai">บนโต๊ะ</span><span class="en-colloc">on the table</span></span><span class="colloc-chip" data-thai="บนเตียง" role="button" tabindex="0"><span class="thai">บนเตียง</span><span class="en-colloc">on the bed</span></span><span class="colloc-chip" data-thai="บนชั้น" role="button" tabindex="0"><span class="thai">บนชั้น</span><span class="en-colloc">on the shelf</span></span></div></td><td><div class="triad"><div class="thai">โทรศัพท์อยู่บนโต๊ะค่ะ</div><div class="roman">thoo-rá-sàp yùu bon dtó khâ</div><div class="eng">The phone is on the table.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "บนโต๊ะ", "en": "on the table"}, {"thai": "บนเตียง", "en": "on the bed"}, {"thai": "บนชั้น", "en": "on the shelf"}]' data-eng="on" data-ex-eng="The phone is on the table." data-ex-rom="thoo-rá-sàp yùu bon dtó khâ" data-ex-thai="โทรศัพท์อยู่บนโต๊ะค่ะ" data-grammar="放在某物表面上。" data-rom="bon" data-thai="บน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ใต้</div><div class="roman">dtâai</div><div class="eng">under</div></div></td><td>Position</td><td>在某物下面。口語也常聽 <span class="thai">ข้างใต้</span>。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใต้โต๊ะ" role="button" tabindex="0"><span class="thai">ใต้โต๊ะ</span><span class="en-colloc">under the table</span></span><span class="colloc-chip" data-thai="ใต้เตียง" role="button" tabindex="0"><span class="thai">ใต้เตียง</span><span class="en-colloc">under the bed</span></span><span class="colloc-chip" data-thai="ข้างใต้" role="button" tabindex="0"><span class="thai">ข้างใต้</span><span class="en-colloc">underneath</span></span></div></td><td><div class="triad"><div class="thai">รองเท้าอยู่ใต้เตียงค่ะ</div><div class="roman">rɔɔng-tháo yùu dtâai dtiang khâ</div><div class="eng">The shoes are under the bed.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "ใต้โต๊ะ", "en": "under the table"}, {"thai": "ใต้เตียง", "en": "under the bed"}, {"thai": "ข้างใต้", "en": "underneath"}]' data-eng="under" data-ex-eng="The shoes are under the bed." data-ex-rom="rɔɔng-tháo yùu dtâai dtiang khâ" data-ex-thai="รองเท้าอยู่ใต้เตียงค่ะ" data-grammar='在某物下面。口語也常聽 &lt;span class="thai"&gt;ข้างใต้&lt;/span&gt;。' data-rom="dtâai" data-thai="ใต้" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้าง ๆ</div><div class="roman">khâang-khâang</div><div class="eng">beside / next to</div></div></td><td>Position</td><td>在旁邊，左右不特別指定。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ข้าง ๆ โต๊ะ" role="button" tabindex="0"><span class="thai">ข้าง ๆ โต๊ะ</span><span class="en-colloc">beside the table</span></span><span class="colloc-chip" data-thai="ข้าง ๆ ฉัน" role="button" tabindex="0"><span class="thai">ข้าง ๆ ฉัน</span><span class="en-colloc">next to me</span></span><span class="colloc-chip" data-thai="ร้านข้าง ๆ" role="button" tabindex="0"><span class="thai">ร้านข้าง ๆ</span><span class="en-colloc">the shop next door</span></span></div></td><td><div class="triad"><div class="thai">ร้านกาแฟอยู่ข้าง ๆ คอนโดค่ะ</div><div class="roman">ráan gaa-fɛɛ yùu khâang-khâang khɔɔn-doo khâ</div><div class="eng">The coffee shop is next to the condo.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "ข้าง ๆ โต๊ะ", "en": "beside the table"}, {"thai": "ข้าง ๆ ฉัน", "en": "next to me"}, {"thai": "ร้านข้าง ๆ", "en": "the shop next door"}]' data-eng="beside / next to" data-ex-eng="The coffee shop is next to the condo." data-ex-rom="ráan gaa-fɛɛ yùu khâang-khâang khɔɔn-doo khâ" data-ex-thai="ร้านกาแฟอยู่ข้าง ๆ คอนโดค่ะ" data-grammar="在旁邊，左右不特別指定。" data-rom="khâang-khâang" data-thai="ข้าง ๆ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้างใน</div><div class="roman">khâang-nai</div><div class="eng">inside</div></div></td><td>Position</td><td>某空間 / 容器裡面。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ข้างในตู้" role="button" tabindex="0"><span class="thai">ข้างในตู้</span><span class="en-colloc">inside the cabinet</span></span><span class="colloc-chip" data-thai="ข้างในห้อง" role="button" tabindex="0"><span class="thai">ข้างในห้อง</span><span class="en-colloc">inside the room</span></span><span class="colloc-chip" data-thai="ข้างในกระเป๋า" role="button" tabindex="0"><span class="thai">ข้างในกระเป๋า</span><span class="en-colloc">inside the bag</span></span></div></td><td><div class="triad"><div class="thai">กุญแจอยู่ข้างในกระเป๋าค่ะ</div><div class="roman">gun-jae yùu khâang-nai grà-bpǎo khâ</div><div class="eng">The keys are inside the bag.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "ข้างในตู้", "en": "inside the cabinet"}, {"thai": "ข้างในห้อง", "en": "inside the room"}, {"thai": "ข้างในกระเป๋า", "en": "inside the bag"}]' data-eng="inside" data-ex-eng="The keys are inside the bag." data-ex-rom="gun-jae yùu khâang-nai grà-bpǎo khâ" data-ex-thai="กุญแจอยู่ข้างในกระเป๋าค่ะ" data-grammar="某空間 / 容器裡面。" data-rom="khâang-nai" data-thai="ข้างใน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้างนอก</div><div class="roman">khâang-nɔ̂ɔk</div><div class="eng">outside</div></div></td><td>Position</td><td>某空間外面，也可表示「外面」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ข้างนอกบ้าน" role="button" tabindex="0"><span class="thai">ข้างนอกบ้าน</span><span class="en-colloc">outside the house</span></span><span class="colloc-chip" data-thai="ข้างนอกห้อง" role="button" tabindex="0"><span class="thai">ข้างนอกห้อง</span><span class="en-colloc">outside the room</span></span><span class="colloc-chip" data-thai="ออกไปข้างนอก" role="button" tabindex="0"><span class="thai">ออกไปข้างนอก</span><span class="en-colloc">go outside</span></span></div></td><td><div class="triad"><div class="thai">คนขับรออยู่ข้างนอกค่ะ</div><div class="roman">khon-khàp rɔɔ yùu khâang-nɔ̂ɔk khâ</div><div class="eng">The driver is waiting outside.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "ข้างนอกบ้าน", "en": "outside the house"}, {"thai": "ข้างนอกห้อง", "en": "outside the room"}, {"thai": "ออกไปข้างนอก", "en": "go outside"}]' data-eng="outside" data-ex-eng="The driver is waiting outside." data-ex-rom="khon-khàp rɔɔ yùu khâang-nɔ̂ɔk khâ" data-ex-thai="คนขับรออยู่ข้างนอกค่ะ" data-grammar="某空間外面，也可表示「外面」。" data-rom="khâang-nɔ̂ɔk" data-thai="ข้างนอก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้างบน</div><div class="roman">khâang-bon</div><div class="eng">upstairs / above</div></div></td><td>Position</td><td>可以指樓上，也可指上方。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่ข้างบน" role="button" tabindex="0"><span class="thai">อยู่ข้างบน</span><span class="en-colloc">be upstairs</span></span><span class="colloc-chip" data-thai="ขึ้นไปข้างบน" role="button" tabindex="0"><span class="thai">ขึ้นไปข้างบน</span><span class="en-colloc">go upstairs</span></span><span class="colloc-chip" data-thai="เอาขึ้นมาข้างบน" role="button" tabindex="0"><span class="thai">เอาขึ้นมาข้างบน</span><span class="en-colloc">bring up upstairs</span></span></div></td><td><div class="triad"><div class="thai">ห้องนอนอยู่ข้างบนค่ะ</div><div class="roman">hɔ̂ng-nɔɔn yùu khâang-bon khâ</div><div class="eng">The bedroom is upstairs.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "อยู่ข้างบน", "en": "be upstairs"}, {"thai": "ขึ้นไปข้างบน", "en": "go upstairs"}, {"thai": "เอาขึ้นมาข้างบน", "en": "bring up upstairs"}]' data-eng="upstairs / above" data-ex-eng="The bedroom is upstairs." data-ex-rom="hɔ̂ng-nɔɔn yùu khâang-bon khâ" data-ex-thai="ห้องนอนอยู่ข้างบนค่ะ" data-grammar="可以指樓上，也可指上方。" data-rom="khâang-bon" data-thai="ข้างบน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้างล่าง</div><div class="roman">khâang-lâang</div><div class="eng">downstairs / below</div></div></td><td>Position</td><td>可以指樓下，也可指下方。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่ข้างล่าง" role="button" tabindex="0"><span class="thai">อยู่ข้างล่าง</span><span class="en-colloc">be downstairs</span></span><span class="colloc-chip" data-thai="ลงไปข้างล่าง" role="button" tabindex="0"><span class="thai">ลงไปข้างล่าง</span><span class="en-colloc">go downstairs</span></span><span class="colloc-chip" data-thai="เอาลงไปข้างล่าง" role="button" tabindex="0"><span class="thai">เอาลงไปข้างล่าง</span><span class="en-colloc">take down downstairs</span></span></div></td><td><div class="triad"><div class="thai">พัสดุอยู่ข้างล่างที่ล็อบบี้ค่ะ</div><div class="roman">phát-sà-dù yùu khâang-lâang thîi lɔ́p-bîi khâ</div><div class="eng">The parcel is downstairs at the lobby.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "อยู่ข้างล่าง", "en": "be downstairs"}, {"thai": "ลงไปข้างล่าง", "en": "go downstairs"}, {"thai": "เอาลงไปข้างล่าง", "en": "take down downstairs"}]' data-eng="downstairs / below" data-ex-eng="The parcel is downstairs at the lobby." data-ex-rom="phát-sà-dù yùu khâang-lâang thîi lɔ́p-bîi khâ" data-ex-thai="พัสดุอยู่ข้างล่างที่ล็อบบี้ค่ะ" data-grammar="可以指樓下，也可指下方。" data-rom="khâang-lâang" data-thai="ข้างล่าง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้างหน้า</div><div class="roman">khâang-nâa</div><div class="eng">in front</div></div></td><td>Position</td><td>在前面。可用於人、店、建築、門口。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ข้างหน้าบ้าน" role="button" tabindex="0"><span class="thai">ข้างหน้าบ้าน</span><span class="en-colloc">in front of the house</span></span><span class="colloc-chip" data-thai="หน้าประตู" role="button" tabindex="0"><span class="thai">หน้าประตู</span><span class="en-colloc">in front of the door</span></span><span class="colloc-chip" data-thai="ร้านข้างหน้า" role="button" tabindex="0"><span class="thai">ร้านข้างหน้า</span><span class="en-colloc">the shop in front</span></span></div></td><td><div class="triad"><div class="thai">วางไว้หน้าประตูได้เลยค่ะ</div><div class="roman">waang wái nâa bprà-dtuu dâai ləəy khâ</div><div class="eng">You can put it in front of the door.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "ข้างหน้าบ้าน", "en": "in front of the house"}, {"thai": "หน้าประตู", "en": "in front of the door"}, {"thai": "ร้านข้างหน้า", "en": "the shop in front"}]' data-eng="in front" data-ex-eng="You can put it in front of the door." data-ex-rom="waang wái nâa bprà-dtuu dâai ləəy khâ" data-ex-thai="วางไว้หน้าประตูได้เลยค่ะ" data-grammar="在前面。可用於人、店、建築、門口。" data-rom="khâang-nâa" data-thai="ข้างหน้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ข้างหลัง</div><div class="roman">khâang-lǎng</div><div class="eng">behind / at the back</div></div></td><td>Position</td><td>在後面。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ข้างหลังบ้าน" role="button" tabindex="0"><span class="thai">ข้างหลังบ้าน</span><span class="en-colloc">behind the house</span></span><span class="colloc-chip" data-thai="คนข้างหลัง" role="button" tabindex="0"><span class="thai">คนข้างหลัง</span><span class="en-colloc">the person behind</span></span><span class="colloc-chip" data-thai="หลังตึก" role="button" tabindex="0"><span class="thai">หลังตึก</span><span class="en-colloc">behind the building</span></span></div></td><td><div class="triad"><div class="thai">ที่จอดรถอยู่ข้างหลังตึกค่ะ</div><div class="roman">thîi-jɔ̀ɔt-rót yùu khâang-lǎng dtʉ̀k khâ</div><div class="eng">The parking lot is behind the building.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Position" data-colloc='[{"thai": "ข้างหลังบ้าน", "en": "behind the house"}, {"thai": "คนข้างหลัง", "en": "the person behind"}, {"thai": "หลังตึก", "en": "behind the building"}]' data-eng="behind / at the back" data-ex-eng="The parking lot is behind the building." data-ex-rom="thîi-jɔ̀ɔt-rót yùu khâang-lǎng dtʉ̀k khâ" data-ex-thai="ที่จอดรถอยู่ข้างหลังตึกค่ะ" data-grammar="在後面。" data-rom="khâang-lǎng" data-thai="ข้างหลัง" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Furniture, House &amp; Body Parts｜家具、房子與身體部位</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">โต๊ะ</div><div class="roman">dtó</div><div class="eng">table / desk</div></div></td><td>Furniture</td><td>桌子、椅子等家具常用 <span class="thai">ตัว</span>。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ตัว</span></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="บนโต๊ะ" role="button" tabindex="0"><span class="thai">บนโต๊ะ</span><span class="en-colloc">on the table</span></span><span class="colloc-chip" data-thai="ใต้โต๊ะ" role="button" tabindex="0"><span class="thai">ใต้โต๊ะ</span><span class="en-colloc">under the table</span></span><span class="colloc-chip" data-thai="โต๊ะทำงาน" role="button" tabindex="0"><span class="thai">โต๊ะทำงาน</span><span class="en-colloc">work desk</span></span></div></td><td><div class="triad"><div class="thai">คอมพิวเตอร์อยู่บนโต๊ะทำงานค่ะ</div><div class="roman">khɔɔm-phiu-dtə̂ə yùu bon dtó tham-ngaan khâ</div><div class="eng">The computer is on the work desk.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Furniture" data-colloc='[{"thai": "บนโต๊ะ", "en": "on the table"}, {"thai": "ใต้โต๊ะ", "en": "under the table"}, {"thai": "โต๊ะทำงาน", "en": "work desk"}]' data-eng="table / desk" data-ex-eng="The computer is on the work desk." data-ex-rom="khɔɔm-phiu-dtə̂ə yùu bon dtó tham-ngaan khâ" data-ex-thai="คอมพิวเตอร์อยู่บนโต๊ะทำงานค่ะ" data-grammar='桌子、椅子等家具常用 &lt;span class="thai"&gt;ตัว&lt;/span&gt;。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ตัว&lt;/span&gt;&lt;/div&gt;' data-rom="dtó" data-thai="โต๊ะ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตู้เสื้อผ้า</div><div class="roman">dtûu-sʉ̂a-phâa</div><div class="eng">wardrobe / closet</div></div></td><td>Furniture</td><td>字面是「衣服櫃」。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ตู้</span></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เก็บเสื้อผ้าในตู้เสื้อผ้า" role="button" tabindex="0"><span class="thai">เก็บเสื้อผ้าในตู้เสื้อผ้า</span><span class="en-colloc">keep clothes in the wardrobe</span></span><span class="colloc-chip" data-thai="เปิดตู้เสื้อผ้า" role="button" tabindex="0"><span class="thai">เปิดตู้เสื้อผ้า</span><span class="en-colloc">open the wardrobe</span></span></div></td><td><div class="triad"><div class="thai">ฉันเก็บเสื้อผ้าไว้ในตู้เสื้อผ้าค่ะ</div><div class="roman">chǎn gèp sʉ̂a-phâa wái nai dtûu-sʉ̂a-phâa khâ</div><div class="eng">I keep clothes in the wardrobe.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Furniture" data-colloc='[{"thai": "เก็บเสื้อผ้าในตู้เสื้อผ้า", "en": "keep clothes in the wardrobe"}, {"thai": "เปิดตู้เสื้อผ้า", "en": "open the wardrobe"}]' data-eng="wardrobe / closet" data-ex-eng="I keep clothes in the wardrobe." data-ex-rom="chǎn gèp sʉ̂a-phâa wái nai dtûu-sʉ̂a-phâa khâ" data-ex-thai="ฉันเก็บเสื้อผ้าไว้ในตู้เสื้อผ้าค่ะ" data-grammar='字面是「衣服櫃」。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ตู้&lt;/span&gt;&lt;/div&gt;' data-rom="dtûu-sʉ̂a-phâa" data-thai="ตู้เสื้อผ้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตู้เย็น</div><div class="roman">dtûu-yen</div><div class="eng">refrigerator</div></div></td><td>Appliance</td><td>字面是「冷櫃」。日常很常用。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ตู้ / เครื่อง</span></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ในตู้เย็น" role="button" tabindex="0"><span class="thai">ในตู้เย็น</span><span class="en-colloc">in the fridge</span></span><span class="colloc-chip" data-thai="เปิดตู้เย็น" role="button" tabindex="0"><span class="thai">เปิดตู้เย็น</span><span class="en-colloc">open the fridge</span></span><span class="colloc-chip" data-thai="เก็บไว้ในตู้เย็น" role="button" tabindex="0"><span class="thai">เก็บไว้ในตู้เย็น</span><span class="en-colloc">keep in the fridge</span></span></div></td><td><div class="triad"><div class="thai">นมอยู่ในตู้เย็นค่ะ</div><div class="roman">nom yùu nai dtûu-yen khâ</div><div class="eng">The milk is in the fridge.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Appliance" data-colloc='[{"thai": "ในตู้เย็น", "en": "in the fridge"}, {"thai": "เปิดตู้เย็น", "en": "open the fridge"}, {"thai": "เก็บไว้ในตู้เย็น", "en": "keep in the fridge"}]' data-eng="refrigerator" data-ex-eng="The milk is in the fridge." data-ex-rom="nom yùu nai dtûu-yen khâ" data-ex-thai="นมอยู่ในตู้เย็นค่ะ" data-grammar='字面是「冷櫃」。日常很常用。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ตู้ / เครื่อง&lt;/span&gt;&lt;/div&gt;' data-rom="dtûu-yen" data-thai="ตู้เย็น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ชั้นรองเท้า</div><div class="roman">chán rɔɔng-tháo</div><div class="eng">shoe rack</div></div></td><td>Furniture</td><td><span class="thai">ชั้น</span> 可是「層、架子」，也可用在樓層。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ชั้น</span></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เก็บรองเท้าไว้บนชั้นรองเท้า" role="button" tabindex="0"><span class="thai">เก็บรองเท้าไว้บนชั้นรองเท้า</span><span class="en-colloc">keep shoes on the shoe rack</span></span><span class="colloc-chip" data-thai="ชั้นรองเท้าอยู่ข้างประตู" role="button" tabindex="0"><span class="thai">ชั้นรองเท้าอยู่ข้างประตู</span><span class="en-colloc">the shoe rack is beside the door</span></span></div></td><td><div class="triad"><div class="thai">รองเท้าอยู่บนชั้นรองเท้าค่ะ</div><div class="roman">rɔɔng-tháo yùu bon chán rɔɔng-tháo khâ</div><div class="eng">The shoes are on the shoe rack.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Furniture" data-colloc='[{"thai": "เก็บรองเท้าไว้บนชั้นรองเท้า", "en": "keep shoes on the shoe rack"}, {"thai": "ชั้นรองเท้าอยู่ข้างประตู", "en": "the shoe rack is beside the door"}]' data-eng="shoe rack" data-ex-eng="The shoes are on the shoe rack." data-ex-rom="rɔɔng-tháo yùu bon chán rɔɔng-tháo khâ" data-ex-thai="รองเท้าอยู่บนชั้นรองเท้าค่ะ" data-grammar='&lt;span class="thai"&gt;ชั้น&lt;/span&gt; 可是「層、架子」，也可用在樓層。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ชั้น&lt;/span&gt;&lt;/div&gt;' data-rom="chán rɔɔng-tháo" data-thai="ชั้นรองเท้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">บ้านสองชั้น</div><div class="roman">bâan sɔ̌ɔng chán</div><div class="eng">two-storey house</div></div></td><td>House</td><td><span class="thai">ชั้น</span> = floor / level。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ชั้น</span></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="บ้านชั้นเดียว" role="button" tabindex="0"><span class="thai">บ้านชั้นเดียว</span><span class="en-colloc">one-storey house</span></span><span class="colloc-chip" data-thai="บ้านสองชั้น" role="button" tabindex="0"><span class="thai">บ้านสองชั้น</span><span class="en-colloc">two-storey house</span></span><span class="colloc-chip" data-thai="ชั้นบน" role="button" tabindex="0"><span class="thai">ชั้นบน</span><span class="en-colloc">upper floor</span></span><span class="colloc-chip" data-thai="ชั้นล่าง" role="button" tabindex="0"><span class="thai">ชั้นล่าง</span><span class="en-colloc">lower floor</span></span></div></td><td><div class="triad"><div class="thai">บ้านนี้เป็นบ้านสองชั้นค่ะ</div><div class="roman">bâan níi bpen bâan sɔ̌ɔng chán khâ</div><div class="eng">This house is a two-storey house.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="House" data-colloc='[{"thai": "บ้านชั้นเดียว", "en": "one-storey house"}, {"thai": "บ้านสองชั้น", "en": "two-storey house"}, {"thai": "ชั้นบน", "en": "upper floor"}, {"thai": "ชั้นล่าง", "en": "lower floor"}]' data-eng="two-storey house" data-ex-eng="This house is a two-storey house." data-ex-rom="bâan níi bpen bâan sɔ̌ɔng chán khâ" data-ex-thai="บ้านนี้เป็นบ้านสองชั้นค่ะ" data-grammar='&lt;span class="thai"&gt;ชั้น&lt;/span&gt; = floor / level。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ชั้น&lt;/span&gt;&lt;/div&gt;' data-rom="bâan sɔ̌ɔng chán" data-thai="บ้านสองชั้น" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3 class="vocab-group-title">Furniture &amp; Home｜家具與居家</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ชั้นหนังสือ</div><div class="roman">chán nǎng-sʉ̌ʉ</div><div class="eng">bookshelf</div></div></td><td>Furniture</td><td>放書的架子。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="บนชั้นหนังสือ" role="button" tabindex="0"><span class="thai">บนชั้นหนังสือ</span><span class="en-colloc">on the bookshelf</span></span><span class="colloc-chip" data-thai="เก็บหนังสือ" role="button" tabindex="0"><span class="thai">เก็บหนังสือ</span><span class="en-colloc">put books away</span></span></div></td><td><div class="triad"><div class="thai">หนังสือภาษาไทยอยู่บนชั้นหนังสือค่ะ</div><div class="roman">nǎng-sʉ̌ʉ phaa-sǎa-thai yùu bon chán nǎng-sʉ̌ʉ khâ</div><div class="eng">The Thai book is on the bookshelf.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Furniture" data-colloc='[{"thai": "บนชั้นหนังสือ", "en": "on the bookshelf"}, {"thai": "เก็บหนังสือ", "en": "put books away"}]' data-eng="bookshelf" data-ex-eng="The Thai book is on the bookshelf." data-ex-rom="nǎng-sʉ̌ʉ phaa-sǎa-thai yùu bon chán nǎng-sʉ̌ʉ khâ" data-ex-thai="หนังสือภาษาไทยอยู่บนชั้นหนังสือค่ะ" data-example="หนังสือภาษาไทยอยู่บนชั้นหนังสือค่ะ|nǎng-sʉ̌ʉ phaa-sǎa-thai yùu bon chán nǎng-sʉ̌ʉ khâ|The Thai book is on the bookshelf." data-grammar="放書的架子。" data-rom="chán nǎng-sʉ̌ʉ" data-thai="ชั้นหนังสือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">บ้านชั้นเดียว</div><div class="roman">bâan chán diaw</div><div class="eng">one-storey house</div></div></td><td>House</td><td><span class="thai">เดียว</span> = one / single。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="บ้านชั้นเดียว" role="button" tabindex="0"><span class="thai">บ้านชั้นเดียว</span><span class="en-colloc">one-storey house</span></span></div></td><td><div class="triad"><div class="thai">บ้านคุณยายเป็นบ้านชั้นเดียวค่ะ</div><div class="roman">bâan khun-yaai bpen bâan chán diaw khâ</div><div class="eng">Grandma’s house is a one-storey house.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="House" data-colloc='[{"thai": "บ้านชั้นเดียว", "en": "one-storey house"}]' data-eng="one-storey house" data-ex-eng="Grandma’s house is a one-storey house." data-ex-rom="bâan khun-yaai bpen bâan chán diaw khâ" data-ex-thai="บ้านคุณยายเป็นบ้านชั้นเดียวค่ะ" data-example="บ้านคุณยายเป็นบ้านชั้นเดียวค่ะ|bâan khun-yaai bpen bâan chán diaw khâ|Grandma’s house is a one-storey house." data-grammar='&lt;span class="thai"&gt;เดียว&lt;/span&gt; = one / single。' data-rom="bâan chán diaw" data-thai="บ้านชั้นเดียว" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Body Parts &amp; Sensations｜身體部位與感受</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ตา</div><div class="roman">dtaa</div><div class="eng">eye</div></div></td><td>Body part</td><td>眼睛。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใช้ตาดู" role="button" tabindex="0"><span class="thai">ใช้ตาดู</span><span class="en-colloc">use eyes to see</span></span><span class="colloc-chip" data-thai="ตาแห้ง" role="button" tabindex="0"><span class="thai">ตาแห้ง</span><span class="en-colloc">dry eyes</span></span></div></td><td><div class="triad"><div class="thai">เราใช้ตาดูค่ะ</div><div class="roman">rao chái dtaa duu khâ</div><div class="eng">We use eyes to see.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ใช้ตาดู", "en": "use eyes to see"}, {"thai": "ตาแห้ง", "en": "dry eyes"}]' data-eng="eye" data-ex-eng="We use eyes to see." data-ex-rom="rao chái dtaa duu khâ" data-ex-thai="เราใช้ตาดูค่ะ" data-example="เราใช้ตาดูค่ะ|rao chái dtaa duu khâ|We use eyes to see." data-grammar="眼睛。" data-rom="dtaa" data-thai="ตา" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หู</div><div class="roman">hǔu</div><div class="eng">ear</div></div></td><td>Body part</td><td>耳朵。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใช้หูฟัง" role="button" tabindex="0"><span class="thai">ใช้หูฟัง</span><span class="en-colloc">use ears to listen</span></span><span class="colloc-chip" data-thai="ได้ยินไหม" role="button" tabindex="0"><span class="thai">ได้ยินไหม</span><span class="en-colloc">can you hear?</span></span></div></td><td><div class="triad"><div class="thai">เราใช้หูฟังเสียงค่ะ</div><div class="roman">rao chái hǔu fang sǐang khâ</div><div class="eng">We use ears to listen to sounds.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ใช้หูฟัง", "en": "use ears to listen"}, {"thai": "ได้ยินไหม", "en": "can you hear?"}]' data-eng="ear" data-ex-eng="We use ears to listen." data-ex-rom="rao chái hǔu fang khâ" data-ex-thai="เราใช้หูฟังค่ะ" data-example="เราใช้หูฟังเสียงค่ะ|rao chái hǔu fang sǐang khâ|We use ears to listen to sounds." data-grammar="耳朵。" data-rom="hǔu" data-thai="หู" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">จมูก</div><div class="roman">jà-mùuk</div><div class="eng">nose</div></div></td><td>Body part</td><td>鼻子；可用於呼吸與聞味道。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="หายใจ" role="button" tabindex="0"><span class="thai">หายใจ</span><span class="en-colloc">breathe</span></span><span class="colloc-chip" data-thai="ดมกลิ่น" role="button" tabindex="0"><span class="thai">ดมกลิ่น</span><span class="en-colloc">smell</span></span></div></td><td><div class="triad"><div class="thai">เราใช้จมูกหายใจและดมกลิ่นค่ะ</div><div class="roman">rao chái jà-mùuk hǎai-jai lɛ́ dom glìn khâ</div><div class="eng">We use the nose to breathe and smell.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "หายใจ", "en": "breathe"}, {"thai": "ดมกลิ่น", "en": "smell"}]' data-eng="nose" data-ex-eng="We use the nose to breathe and smell." data-ex-rom="rao chái jà-mùuk hǎai-jai lɛ́ dom glìn khâ" data-ex-thai="เราใช้จมูกหายใจและดมกลิ่นค่ะ" data-example="เราใช้จมูกหายใจและดมกลิ่นค่ะ|rao chái jà-mùuk hǎai-jai lɛ́ dom glìn khâ|We use the nose to breathe and smell." data-grammar="鼻子；可用於呼吸與聞味道。" data-rom="jà-mùuk" data-thai="จมูก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ปาก</div><div class="roman">bpàak</div><div class="eng">mouth</div></div></td><td>Body part</td><td>嘴巴。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใช้ปากพูด" role="button" tabindex="0"><span class="thai">ใช้ปากพูด</span><span class="en-colloc">use mouth to speak</span></span><span class="colloc-chip" data-thai="อาหารในปาก" role="button" tabindex="0"><span class="thai">อาหารในปาก</span><span class="en-colloc">food in the mouth</span></span></div></td><td><div class="triad"><div class="thai">เราใช้ปากพูดและกินค่ะ</div><div class="roman">rao chái bpàak phûut lɛ́ gin khâ</div><div class="eng">We use the mouth to speak and eat.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ใช้ปากพูด", "en": "use mouth to speak"}, {"thai": "อาหารในปาก", "en": "food in the mouth"}]' data-eng="mouth" data-ex-eng="We use the mouth to speak and eat." data-ex-rom="rao chái bpàak phûut lɛ́ gin khâ" data-ex-thai="เราใช้ปากพูดและกินค่ะ" data-example="เราใช้ปากพูดและกินค่ะ|rao chái bpàak phûut lɛ́ gin khâ|We use the mouth to speak and eat." data-grammar="嘴巴。" data-rom="bpàak" data-thai="ปาก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ฟัน</div><div class="roman">fan</div><div class="eng">tooth / teeth</div></div></td><td>Body part</td><td>牙齒；量詞另見 Classifiers。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปวดฟัน" role="button" tabindex="0"><span class="thai">ปวดฟัน</span><span class="en-colloc">toothache</span></span><span class="colloc-chip" data-thai="เคี้ยวอาหาร" role="button" tabindex="0"><span class="thai">เคี้ยวอาหาร</span><span class="en-colloc">chew food</span></span></div></td><td><div class="triad"><div class="thai">ฟันฉันเจ็บ เวลาเคี้ยวอาหารค่ะ</div><div class="roman">fan chǎn jèp wee-laa khíao aa-hǎan khâ</div><div class="eng">My tooth hurts when I chew food.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ปวดฟัน", "en": "toothache"}, {"thai": "เคี้ยวอาหาร", "en": "chew food"}]' data-eng="tooth / teeth" data-ex-eng="My tooth hurts when I chew food." data-ex-rom="fan chǎn jèp wee-laa khíao aa-hǎan khâ" data-ex-thai="ฟันฉันเจ็บเวลาเคี้ยวอาหารค่ะ" data-example="ฟันฉันเจ็บ เวลาเคี้ยวอาหารค่ะ|fan chǎn jèp wee-laa khíao aa-hǎan khâ|My tooth hurts when I chew food." data-grammar="牙齒；量詞另見 Classifiers。" data-rom="fan" data-thai="ฟัน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ลิ้น</div><div class="roman">lín</div><div class="eng">tongue</div></div></td><td>Body part</td><td>舌頭；與味覺相關。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="รับรสชาติ" role="button" tabindex="0"><span class="thai">รับรสชาติ</span><span class="en-colloc">taste</span></span><span class="colloc-chip" data-thai="เลียไอศกรีม" role="button" tabindex="0"><span class="thai">เลียไอศกรีม</span><span class="en-colloc">lick ice cream</span></span></div></td><td><div class="triad"><div class="thai">เราใช้ลิ้นรับรสชาติค่ะ</div><div class="roman">rao chái lín ráp rót-châat khâ</div><div class="eng">We use the tongue to taste.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "รับรสชาติ", "en": "taste"}, {"thai": "เลียไอศกรีม", "en": "lick ice cream"}]' data-eng="tongue" data-ex-eng="We use the tongue to taste." data-ex-rom="rao chái lín ráp rót-châat khâ" data-ex-thai="เราใช้ลิ้นรับรสชาติค่ะ" data-example="เราใช้ลิ้นรับรสชาติค่ะ|rao chái lín ráp rót-châat khâ|We use the tongue to taste." data-grammar="舌頭；與味覺相關。" data-rom="lín" data-thai="ลิ้น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หัว</div><div class="roman">hǔa</div><div class="eng">head</div></div></td><td>Body part</td><td>頭。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปวดหัว" role="button" tabindex="0"><span class="thai">ปวดหัว</span><span class="en-colloc">have a headache</span></span></div></td><td><div class="triad"><div class="thai">วันนี้ฉันปวดหัวค่ะ</div><div class="roman">wan-níi chǎn bpùat hǔa khâ</div><div class="eng">I have a headache today.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ปวดหัว", "en": "have a headache"}]' data-eng="head" data-ex-eng="I have a headache today." data-ex-rom="wan-níi chǎn bpùat hǔa khâ" data-ex-thai="วันนี้ฉันปวดหัวค่ะ" data-example="วันนี้ฉันปวดหัวค่ะ|wan-níi chǎn bpùat hǔa khâ|I have a headache today." data-grammar="頭。" data-rom="hǔa" data-thai="หัว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">คอ</div><div class="roman">khɔɔ</div><div class="eng">neck / throat</div></div></td><td>Body part</td><td>可指脖子或喉嚨，依語境判斷。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เจ็บคอ" role="button" tabindex="0"><span class="thai">เจ็บคอ</span><span class="en-colloc">have a sore throat</span></span><span class="colloc-chip" data-thai="คอตึง" role="button" tabindex="0"><span class="thai">คอตึง</span><span class="en-colloc">stiff neck</span></span></div></td><td><div class="triad"><div class="thai">ฉันเจ็บคอค่ะ</div><div class="roman">chǎn jèp khɔɔ khâ</div><div class="eng">I have a sore throat.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "เจ็บคอ", "en": "have a sore throat"}, {"thai": "คอตึง", "en": "stiff neck"}]' data-eng="neck / throat" data-ex-eng="I have a sore throat." data-ex-rom="chǎn jèp khɔɔ khâ" data-ex-thai="ฉันเจ็บคอค่ะ" data-example="ฉันเจ็บคอค่ะ|chǎn jèp khɔɔ khâ|I have a sore throat." data-grammar="可指脖子或喉嚨，依語境判斷。" data-rom="khɔɔ" data-thai="คอ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไหล่</div><div class="roman">lài</div><div class="eng">shoulder</div></div></td><td>Body part</td><td>肩膀。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไหล่ตึง" role="button" tabindex="0"><span class="thai">ไหล่ตึง</span><span class="en-colloc">tight shoulders</span></span><span class="colloc-chip" data-thai="ปวดไหล่" role="button" tabindex="0"><span class="thai">ปวดไหล่</span><span class="en-colloc">shoulder pain</span></span></div></td><td><div class="triad"><div class="thai">ไหล่ฉันตึงมากค่ะ</div><div class="roman">lài chǎn dtʉng mâak khâ</div><div class="eng">My shoulders are very tight.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ไหล่ตึง", "en": "tight shoulders"}, {"thai": "ปวดไหล่", "en": "shoulder pain"}]' data-eng="shoulder" data-ex-eng="A little gentler, please. My shoulder is very tense." data-ex-rom="bao-bao nòi khâ, lài dtʉng mâak khâ" data-ex-thai="เบา ๆ หน่อยค่ะ ไหล่ตึงมากค่ะ" data-example="ไหล่ฉันตึงมากค่ะ|lài chǎn dtʉng mâak khâ|My shoulders are very tight." data-grammar="肩膀。" data-rom="lài" data-thai="ไหล่" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หลัง</div><div class="roman">lǎng</div><div class="eng">back</div></div></td><td>Body part</td><td>背部；也可作「後面／之後」，看語境。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปวดหลัง" role="button" tabindex="0"><span class="thai">ปวดหลัง</span><span class="en-colloc">back pain</span></span><span class="colloc-chip" data-thai="นวดหลัง" role="button" tabindex="0"><span class="thai">นวดหลัง</span><span class="en-colloc">massage the back</span></span></div></td><td><div class="triad"><div class="thai">วันนี้ฉันปวดหลังค่ะ</div><div class="roman">wan-níi chǎn bpùat lǎng khâ</div><div class="eng">My back hurts today.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ปวดหลัง", "en": "back pain"}, {"thai": "นวดหลัง", "en": "massage the back"}]' data-eng="back" data-ex-eng="My back hurts today." data-ex-rom="wan-níi chǎn bpùat lǎng khâ" data-ex-thai="วันนี้ฉันปวดหลังค่ะ" data-example="วันนี้ฉันปวดหลังค่ะ|wan-níi chǎn bpùat lǎng khâ|My back hurts today." data-grammar="背部；也可作「後面／之後」，看語境。" data-rom="lǎng" data-thai="หลัง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ท้อง</div><div class="roman">thɔ́ɔng</div><div class="eng">stomach / belly</div></div></td><td>Body part</td><td>肚子；也常見於 <span class="thai">ปวดท้อง</span>。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปวดท้อง" role="button" tabindex="0"><span class="thai">ปวดท้อง</span><span class="en-colloc">stomachache</span></span><span class="colloc-chip" data-thai="ท้องอิ่ม" role="button" tabindex="0"><span class="thai">ท้องอิ่ม</span><span class="en-colloc">full</span></span></div></td><td><div class="triad"><div class="thai">ฉันปวดท้องนิดหน่อยค่ะ</div><div class="roman">chǎn bpùat thɔ́ɔng nít-nɔ̀i khâ</div><div class="eng">I have a slight stomachache.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Body part" data-colloc='[{"thai": "ปวดท้อง", "en": "stomachache"}, {"thai": "ท้องอิ่ม", "en": "full"}]' data-eng="stomach / belly" data-ex-eng="I have a slight stomachache." data-ex-rom="chǎn bpùat thɔ́ɔng nít-nɔ̀i khâ" data-ex-thai="ฉันปวดท้องนิดหน่อยค่ะ" data-example="ฉันปวดท้องนิดหน่อยค่ะ|chǎn bpùat thɔ́ɔng nít-nɔ̀i khâ|I have a slight stomachache." data-grammar='肚子；也常見於 &lt;span class="thai"&gt;ปวดท้อง&lt;/span&gt;。' data-rom="thɔ́ɔng" data-thai="ท้อง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หอม</div><div class="roman">hɔ̌ɔm</div><div class="eng">fragrant / smells good</div></div></td><td>Sensation adjective</td><td>形容好聞的味道。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กลิ่นหอม" role="button" tabindex="0"><span class="thai">กลิ่นหอม</span><span class="en-colloc">fragrant smell</span></span><span class="colloc-chip" data-thai="กาแฟหอม" role="button" tabindex="0"><span class="thai">กาแฟหอม</span><span class="en-colloc">coffee smells good</span></span></div></td><td><div class="triad"><div class="thai">กลิ่นนี้หอมมากค่ะ</div><div class="roman">glìn níi hɔ̌ɔm mâak khâ</div><div class="eng">This smell is very fragrant.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Sensation adjective" data-colloc='[{"thai": "กลิ่นหอม", "en": "fragrant smell"}, {"thai": "กาแฟหอม", "en": "coffee smells good"}]' data-eng="fragrant / smells good" data-ex-eng="This shop smells strongly of fragrant coffee." data-ex-rom="ráan níi glìn gaa-fɛɛ hɔ̌ɔm mâak khâ" data-ex-thai="ร้านนี้กลิ่นกาแฟหอมมากค่ะ" data-example="กลิ่นนี้หอมมากค่ะ|glìn níi hɔ̌ɔm mâak khâ|This smell is very fragrant." data-grammar="形容好聞的味道。" data-rom="hɔ̌ɔm" data-thai="หอม" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เหม็น</div><div class="roman">mĕn</div><div class="eng">stinky / smells bad</div></div></td><td>Sensation adjective</td><td>形容臭味。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กลิ่นเหม็น" role="button" tabindex="0"><span class="thai">กลิ่นเหม็น</span><span class="en-colloc">bad smell</span></span><span class="colloc-chip" data-thai="ขยะเหม็น" role="button" tabindex="0"><span class="thai">ขยะเหม็น</span><span class="en-colloc">trash smells bad</span></span></div></td><td><div class="triad"><div class="thai">ขยะข้างล่างเหม็นมากค่ะ</div><div class="roman">khà-yà khâang-lâang mĕn mâak khâ</div><div class="eng">The trash downstairs smells very bad.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Sensation adjective" data-colloc='[{"thai": "กลิ่นเหม็น", "en": "bad smell"}, {"thai": "ขยะเหม็น", "en": "trash smells bad"}]' data-eng="stinky / smells bad" data-ex-eng="The trash downstairs smells very bad." data-ex-rom="khà-yà khâang-lâang mĕn mâak khâ" data-ex-thai="ขยะข้างล่างเหม็นมากค่ะ" data-example="ขยะข้างล่างเหม็นมากค่ะ|khà-yà khâang-lâang mĕn mâak khâ|The trash downstairs smells very bad." data-grammar="形容臭味。" data-rom="mĕn" data-thai="เหม็น" type="button">♡ 收藏</button></td></tr></tbody></table></div></section>
+<section class="tab-content" id="classifiers">
+<h2>Classifier Table</h2>
+<table>
+<thead>
+<tr>
+<th>Classifier</th>
+<th>Used For</th>
+<th>Why this classifier is used</th>
+<th>Correct Example</th>
+<th>Common Mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ตัว</div><div class="roman">dtua</div><div class="eng">classifier for furniture / body / animals</div></div></td>
+<td><div class="triad"><div class="thai">โต๊ะ / เก้าอี้ / ร่างกาย</div><div class="roman">dtó / gâo-îi / râang-gaai</div><div class="eng">table / chair / body</div></div></td>
+<td>家具常用；身體相關也常看到 <span class="thai">ตัว</span> 作「身體」。</td>
+<td><div class="triad"><div class="thai">โต๊ะหนึ่งตัว</div><div class="roman">dtó nʉ̀ng dtua</div><div class="eng">one table</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要把所有家具都用 <span class="thai">อัน</span> / <span class="roman">an</span> / <span class="eng">general classifier</span>。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตู้</div><div class="roman">dtûu</div><div class="eng">classifier for cabinets / closets / fridge-like items</div></div></td>
+<td><div class="triad"><div class="thai">ตู้เสื้อผ้า / ตู้เย็น / ตู้หนังสือ</div><div class="roman">dtûu-sʉ̂a-phâa / dtûu-yen / dtûu nǎng-sʉ̌ʉ</div><div class="eng">wardrobe / refrigerator / book cabinet</div></div></td>
+<td>櫃子本身可當量詞。</td>
+<td><div class="triad"><div class="thai">ตู้เย็นหนึ่งตู้</div><div class="roman">dtûu-yen nʉ̀ng dtûu</div><div class="eng">one refrigerator</div></div></td>
+<td><span class="label warn">Common mistake</span> 冰箱初學先記 <span class="thai">ตู้เย็นหนึ่งตู้</span>。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ชั้น</div><div class="roman">chán</div><div class="eng">classifier for floors / shelves / levels</div></div></td>
+<td><div class="triad"><div class="thai">บ้านสองชั้น / ชั้นหนังสือ / ชั้นรองเท้า</div><div class="roman">bâan sɔ̌ɔng chán / chán nǎng-sʉ̌ʉ / chán rɔɔng-tháo</div><div class="eng">two-storey house / bookshelf / shoe rack</div></div></td>
+<td>表示「層」或「架」。</td>
+<td><div class="triad"><div class="thai">บ้านสองชั้น</div><div class="roman">bâan sɔ̌ɔng chán</div><div class="eng">a two-storey house</div></div></td>
+<td><span class="label warn">Common mistake</span> <span class="thai">ชั้น</span> 可是「樓層」也可是「架子」，要看上下文。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ซี่</div><div class="roman">sîi</div><div class="eng">classifier for teeth-like small items</div></div></td>
+<td><div class="triad"><div class="thai">ฟัน</div><div class="roman">fan</div><div class="eng">tooth / teeth</div></div></td>
+<td>數牙齒常用。</td>
+<td><div class="triad"><div class="thai">ฟันหนึ่งซี่</div><div class="roman">fan nʉ̀ng sîi</div><div class="eng">one tooth</div></div></td>
+<td><span class="label warn">Common mistake</span> 牙齒不要用 <span class="thai">อัน</span> 當精準量詞。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ข้าง</div><div class="roman">khâang</div><div class="eng">side / classifier for paired body sides</div></div></td>
+<td><div class="triad"><div class="thai">ตา / หู / มือ / เท้า / ขา / แขน</div><div class="roman">dtaa / hǔu / mʉʉ / tháao / khǎa / khɛ̌ɛn</div><div class="eng">eye / ear / hand / foot / leg / arm</div></div></td>
+<td>身體左右兩邊可用「ข้าง」。</td>
+<td><div class="triad"><div class="thai">ตาข้างซ้าย</div><div class="roman">dtaa khâang sáai</div><div class="eng">left eye</div></div></td>
+<td><span class="label warn">Common mistake</span> <span class="thai">ข้าง</span> 是「一邊」，不是一般物品的一個。</td>
+</tr>
+</tbody>
+</table>
+</section><section class="tab-content" id="supplement"><h2>Supplement</h2><div class="supplement-section">
+<h3 class="supplement-section-title">重點比較與延伸</h3>
+<h3>จับ / หยิบ / ถือ / ยก / วาง / ปล่อย｜動作差異</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>Core Meaning</th>
+<th>Best Used When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">จับ</div><div class="roman">jàp</div><div class="eng">grab / touch / hold</div></div></td>
+<td>接觸、抓住。</td>
+<td>摸東西、抓手、抓住某物。</td>
+<td><div class="triad"><div class="thai">อย่าจับจานร้อนค่ะ</div><div class="roman">yàa jàp jaan rɔ́ɔn khâ</div><div class="eng">Don’t touch the hot plate.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">หยิบ</div><div class="roman">yìp</div><div class="eng">pick up</div></div></td>
+<td>從某處拿起來。</td>
+<td>請別人幫你拿桌上、包包裡、櫃子裡的東西。</td>
+<td><div class="triad"><div class="thai">ช่วยหยิบแก้วบนโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai yìp gɛ̂ɛw bon dtó hâi nòi khâ</div><div class="eng">Please pick up the glass on the table for me.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ถือ</div><div class="roman">thʉ̌ʉ</div><div class="eng">hold / carry in hand</div></div></td>
+<td>拿著的狀態。</td>
+<td>手上拿手機、袋子、飲料。</td>
+<td><div class="triad"><div class="thai">ฉันถือกาแฟอยู่ค่ะ</div><div class="roman">chǎn thʉ̌ʉ gaa-fɛɛ yùu khâ</div><div class="eng">I am holding coffee.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ยก</div><div class="roman">yók</div><div class="eng">lift / raise</div></div></td>
+<td>往上抬。</td>
+<td>搬重物、舉手、抬箱子。</td>
+<td><div class="triad"><div class="thai">ช่วยยกกระเป๋าขึ้นไปข้างบนหน่อยค่ะ</div><div class="roman">chûai yók grà-bpǎo khʉ̂n bpai khâang-bon nòi khâ</div><div class="eng">Please help lift the bag upstairs.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">วาง</div><div class="roman">waang</div><div class="eng">put / place down</div></div></td>
+<td>放下、放置。</td>
+<td>把東西放桌上、櫃子裡、地上。</td>
+<td><div class="triad"><div class="thai">วางไว้ตรงนี้ได้เลยค่ะ</div><div class="roman">waang wái dtrong-níi dâai ləəy khâ</div><div class="eng">You can put it right here.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ปล่อย</div><div class="roman">bplɔ̀i</div><div class="eng">let go / release</div></div></td>
+<td>放開。</td>
+<td>放開手、放開寵物、不要鬆手。</td>
+<td><div class="triad"><div class="thai">อย่าปล่อยมือฉันนะคะ</div><div class="roman">yàa bplɔ̀i mʉʉ chǎn ná khá</div><div class="eng">Don’t let go of my hand.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip blue">
+<strong>實用語感：</strong>
+<span class="thai">หยิบ</span> 是「拿起來」；
+      <span class="thai">ถือ</span> 是「拿著」；
+      <span class="thai">วาง</span> 是「放下」；
+      <span class="thai">ปล่อย</span> 是「放開」。
+      這四個最容易混淆。
+    </div>
+<h3>Position Words｜位置詞總整理</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Thai / Romanization / English</th>
+<th>Textbook-style Example</th>
+<th>Bangkok Life Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On</td>
+<td><div class="triad"><div class="thai">บน</div><div class="roman">bon</div><div class="eng">on</div></div></td>
+<td><div class="triad"><div class="thai">ถ้วยอยู่บนโต๊ะค่ะ</div><div class="roman">thûai yùu bon dtó khâ</div><div class="eng">The cup is on the table.</div></div></td>
+<td><div class="triad"><div class="thai">กุญแจอยู่บนโต๊ะหน้าทีวีค่ะ</div><div class="roman">gun-jae yùu bon dtó nâa thii-wii khâ</div><div class="eng">The keys are on the table in front of the TV.</div></div></td>
+</tr>
+<tr>
+<td>Under</td>
+<td><div class="triad"><div class="thai">ใต้</div><div class="roman">dtâai</div><div class="eng">under</div></div></td>
+<td><div class="triad"><div class="thai">แมวนอนใต้โต๊ะค่ะ</div><div class="roman">mɛɛo nɔɔn dtâai dtó khâ</div><div class="eng">The cat is sleeping under the table.</div></div></td>
+<td><div class="triad"><div class="thai">รองเท้าอยู่ใต้เตียงค่ะ</div><div class="roman">rɔɔng-tháo yùu dtâai dtiang khâ</div><div class="eng">The shoes are under the bed.</div></div></td>
+</tr>
+<tr>
+<td>Inside</td>
+<td><div class="triad"><div class="thai">ใน / ข้างใน</div><div class="roman">nai / khâang-nai</div><div class="eng">in / inside</div></div></td>
+<td><div class="triad"><div class="thai">ไอศกรีมอยู่ในตู้เย็นค่ะ</div><div class="roman">ai-sà-griim yùu nai dtûu-yen khâ</div><div class="eng">The ice cream is in the fridge.</div></div></td>
+<td><div class="triad"><div class="thai">บัตรอยู่ข้างในกระเป๋าสตางค์ค่ะ</div><div class="roman">bàt yùu khâang-nai grà-bpǎo sà-dtaang khâ</div><div class="eng">The card is inside the wallet.</div></div></td>
+</tr>
+<tr>
+<td>Outside</td>
+<td><div class="triad"><div class="thai">นอก / ข้างนอก</div><div class="roman">nɔ̂ɔk / khâang-nɔ̂ɔk</div><div class="eng">out / outside</div></div></td>
+<td><div class="triad"><div class="thai">รองเท้าอยู่ข้างนอกค่ะ</div><div class="roman">rɔɔng-tháo yùu khâang-nɔ̂ɔk khâ</div><div class="eng">The shoes are outside.</div></div></td>
+<td><div class="triad"><div class="thai">คนขับรออยู่ข้างนอกค่ะ</div><div class="roman">khon-khàp rɔɔ yùu khâang-nɔ̂ɔk khâ</div><div class="eng">The driver is waiting outside.</div></div></td>
+</tr>
+<tr>
+<td>Upstairs / above</td>
+<td><div class="triad"><div class="thai">ข้างบน / ชั้นบน</div><div class="roman">khâang-bon / chán-bon</div><div class="eng">upstairs / upper floor</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนอนอยู่ข้างบนค่ะ</div><div class="roman">hɔ̂ng-nɔɔn yùu khâang-bon khâ</div><div class="eng">The bedroom is upstairs.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันอยู่ข้างบน เดี๋ยวลงไปค่ะ</div><div class="roman">chǎn yùu khâang-bon, dǐaw long bpai khâ</div><div class="eng">I’m upstairs. I’ll go down in a moment.</div></div></td>
+</tr>
+<tr>
+<td>Downstairs / below</td>
+<td><div class="triad"><div class="thai">ข้างล่าง / ชั้นล่าง</div><div class="roman">khâang-lâang / chán-lâang</div><div class="eng">downstairs / lower floor</div></div></td>
+<td><div class="triad"><div class="thai">ห้องรับแขกอยู่ข้างล่างค่ะ</div><div class="roman">hɔ̂ng-ráp-khɛ̀ɛk yùu khâang-lâang khâ</div><div class="eng">The living room is downstairs.</div></div></td>
+<td><div class="triad"><div class="thai">พัสดุอยู่ข้างล่างที่ล็อบบี้ค่ะ</div><div class="roman">phát-sà-dù yùu khâang-lâang thîi lɔ́p-bîi khâ</div><div class="eng">The parcel is downstairs at the lobby.</div></div></td>
+</tr>
+<tr>
+<td>Front / behind</td>
+<td><div class="triad"><div class="thai">ข้างหน้า / ข้างหลัง</div><div class="roman">khâang-nâa / khâang-lǎng</div><div class="eng">in front / behind</div></div></td>
+<td><div class="triad"><div class="thai">เด็กผู้ชายยืนข้างหน้าผมค่ะ</div><div class="roman">dèk-phûu-chaai yʉʉn khâang-nâa phǒm khâ</div><div class="eng">The boy is standing in front of me.</div></div></td>
+<td><div class="triad"><div class="thai">ที่จอดรถอยู่ข้างหลังตึกค่ะ</div><div class="roman">thîi-jɔ̀ɔt-rót yùu khâang-lǎng dtʉ̀k khâ</div><div class="eng">The parking lot is behind the building.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Furniture &amp; Containers｜家具與容器</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Container / Furniture</th>
+<th>Thai / Romanization / English</th>
+<th>What goes there?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wardrobe</td>
+<td><div class="triad"><div class="thai">ตู้เสื้อผ้า</div><div class="roman">dtûu-sʉ̂a-phâa</div><div class="eng">wardrobe</div></div></td>
+<td><div class="triad"><div class="thai">เสื้อผ้า</div><div class="roman">sʉ̂a-phâa</div><div class="eng">clothes</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเก็บเสื้อผ้าไว้ในตู้เสื้อผ้าค่ะ</div><div class="roman">chǎn gèp sʉ̂a-phâa wái nai dtûu-sʉ̂a-phâa khâ</div><div class="eng">I keep clothes in the wardrobe.</div></div></td>
+</tr>
+<tr>
+<td>Fridge</td>
+<td><div class="triad"><div class="thai">ตู้เย็น</div><div class="roman">dtûu-yen</div><div class="eng">refrigerator</div></div></td>
+<td><div class="triad"><div class="thai">นม / น้ำ / ไอศกรีม</div><div class="roman">nom / náam / ai-sà-griim</div><div class="eng">milk / water / ice cream</div></div></td>
+<td><div class="triad"><div class="thai">เก็บนมไว้ในตู้เย็นนะคะ</div><div class="roman">gèp nom wái nai dtûu-yen ná khá</div><div class="eng">Keep the milk in the fridge.</div></div></td>
+</tr>
+<tr>
+<td>Shoe rack</td>
+<td><div class="triad"><div class="thai">ชั้นรองเท้า</div><div class="roman">chán rɔɔng-tháo</div><div class="eng">shoe rack</div></div></td>
+<td><div class="triad"><div class="thai">รองเท้า</div><div class="roman">rɔɔng-tháo</div><div class="eng">shoes</div></div></td>
+<td><div class="triad"><div class="thai">กรุณาเก็บรองเท้าไว้บนชั้นรองเท้าค่ะ</div><div class="roman">gà-rú-naa gèp rɔɔng-tháo wái bon chán rɔɔng-tháo khâ</div><div class="eng">Please keep the shoes on the shoe rack.</div></div></td>
+</tr>
+<tr>
+<td>Bookshelf</td>
+<td><div class="triad"><div class="thai">ชั้นหนังสือ</div><div class="roman">chán nǎng-sʉ̌ʉ</div><div class="eng">bookshelf</div></div></td>
+<td><div class="triad"><div class="thai">หนังสือ</div><div class="roman">nǎng-sʉ̌ʉ</div><div class="eng">books</div></div></td>
+<td><div class="triad"><div class="thai">หนังสือภาษาไทยอยู่บนชั้นหนังสือค่ะ</div><div class="roman">nǎng-sʉ̌ʉ phaa-sǎa-thai yùu bon chán nǎng-sʉ̌ʉ khâ</div><div class="eng">The Thai book is on the bookshelf.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>House &amp; Floors｜房子與樓層</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Thai / Romanization / English</th>
+<th>Example</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-storey house</td>
+<td><div class="triad"><div class="thai">บ้านชั้นเดียว</div><div class="roman">bâan chán diaw</div><div class="eng">one-storey house</div></div></td>
+<td><div class="triad"><div class="thai">บ้านคุณยายเป็นบ้านชั้นเดียวค่ะ</div><div class="roman">bâan khun-yaai bpen bâan chán diaw khâ</div><div class="eng">Grandma’s house is a one-storey house.</div></div></td>
+<td><span class="thai">เดียว</span> = one / single。</td>
+</tr>
+<tr>
+<td>Two-storey house</td>
+<td><div class="triad"><div class="thai">บ้านสองชั้น</div><div class="roman">bâan sɔ̌ɔng chán</div><div class="eng">two-storey house</div></div></td>
+<td><div class="triad"><div class="thai">บ้านนี้เป็นบ้านสองชั้นค่ะ</div><div class="roman">bâan níi bpen bâan sɔ̌ɔng chán khâ</div><div class="eng">This house is a two-storey house.</div></div></td>
+<td><span class="thai">ชั้น</span> = floor / level。</td>
+</tr>
+<tr>
+<td>Bring up</td>
+<td><div class="triad"><div class="thai">เอาขึ้นมาข้างบน</div><div class="roman">ao khʉ̂n maa khâang-bon</div><div class="eng">bring up upstairs</div></div></td>
+<td><div class="triad"><div class="thai">ช่วยเอาน้ำขึ้นมาข้างบนหน่อยค่ะ</div><div class="roman">chûai ao náam khʉ̂n maa khâang-bon nòi khâ</div><div class="eng">Please bring water upstairs for me.</div></div></td>
+<td><span class="label review">Review</span> Day 6 的 <span class="thai">เอา...มา</span> 加上 <span class="thai">ขึ้น</span>。</td>
+</tr>
+<tr>
+<td>Take down</td>
+<td><div class="triad"><div class="thai">เอาลงไปข้างล่าง</div><div class="roman">ao long bpai khâang-lâang</div><div class="eng">take down downstairs</div></div></td>
+<td><div class="triad"><div class="thai">ช่วยเอาขยะลงไปข้างล่างหน่อยค่ะ</div><div class="roman">chûai ao khà-yà long bpai khâang-lâang nòi khâ</div><div class="eng">Please take the trash downstairs.</div></div></td>
+<td>公寓生活很實用。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Body Parts &amp; Functions｜身體部位與功能</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Body Part</th>
+<th>Function</th>
+<th>Thai / Romanization / English</th>
+<th>Bangkok Life Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ตา</div><div class="roman">dtaa</div><div class="eng">eye</div></div></td>
+<td>See / look</td>
+<td><div class="triad"><div class="thai">เราใช้ตาดูค่ะ</div><div class="roman">rao chái dtaa duu khâ</div><div class="eng">We use eyes to see.</div></div></td>
+<td><div class="triad"><div class="thai">ตาฉันแห้งเพราะดูจอนานค่ะ</div><div class="roman">dtaa chǎn hɛ̂ɛng phrɔ́ duu jɔɔ naan khâ</div><div class="eng">My eyes are dry because I looked at a screen for a long time.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">หู</div><div class="roman">hǔu</div><div class="eng">ear</div></div></td>
+<td>Listen / hear</td>
+<td><div class="triad"><div class="thai">เราใช้หูฟังเสียงค่ะ</div><div class="roman">rao chái hǔu fang sǐang khâ</div><div class="eng">We use ears to listen to sounds.</div></div></td>
+<td><div class="triad"><div class="thai">ได้ยินไหมคะ</div><div class="roman">dâai-yin mái khá</div><div class="eng">Can you hear it?</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">จมูก</div><div class="roman">jà-mùuk</div><div class="eng">nose</div></div></td>
+<td>Breathe / smell</td>
+<td><div class="triad"><div class="thai">เราใช้จมูกหายใจและดมกลิ่นค่ะ</div><div class="roman">rao chái jà-mùuk hǎai-jai lɛ́ dom glìn khâ</div><div class="eng">We use the nose to breathe and smell.</div></div></td>
+<td><div class="triad"><div class="thai">กลิ่นนี้หอมมากค่ะ</div><div class="roman">glìn níi hɔ̌ɔm mâak khâ</div><div class="eng">This smell is very fragrant.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ปาก</div><div class="roman">bpàak</div><div class="eng">mouth</div></div></td>
+<td>Speak / eat</td>
+<td><div class="triad"><div class="thai">เราใช้ปากพูดและกินค่ะ</div><div class="roman">rao chái bpàak phûut lɛ́ gin khâ</div><div class="eng">We use the mouth to speak and eat.</div></div></td>
+<td><div class="triad"><div class="thai">อย่าพูดตอนมีอาหารในปากนะคะ</div><div class="roman">yàa phûut dtɔɔn mii aa-hǎan nai bpàak ná khá</div><div class="eng">Don’t speak when there is food in your mouth.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ฟัน</div><div class="roman">fan</div><div class="eng">teeth</div></div></td>
+<td>Bite / chew</td>
+<td><div class="triad"><div class="thai">เราใช้ฟันกัดและเคี้ยวอาหารค่ะ</div><div class="roman">rao chái fan gàt lɛ́ khíao aa-hǎan khâ</div><div class="eng">We use teeth to bite and chew food.</div></div></td>
+<td><div class="triad"><div class="thai">ฟันฉันเจ็บ เวลาเคี้ยวอาหารค่ะ</div><div class="roman">fan chǎn jèp wee-laa khíao aa-hǎan khâ</div><div class="eng">My tooth hurts when I chew food.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ลิ้น</div><div class="roman">lín</div><div class="eng">tongue</div></div></td>
+<td>Taste / lick</td>
+<td><div class="triad"><div class="thai">เราใช้ลิ้นรับรสชาติค่ะ</div><div class="roman">rao chái lín ráp rót-châat khâ</div><div class="eng">We use the tongue to taste.</div></div></td>
+<td><div class="triad"><div class="thai">เด็กใช้ลิ้นเลียไอศกรีมค่ะ</div><div class="roman">dèk chái lín lia ai-sà-griim khâ</div><div class="eng">The child uses the tongue to lick ice cream.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Synonyms &amp; Opposites｜同義詞 / 反義詞 / 對比詞</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Pair / Contrast</th>
+<th>Thai / Romanization / English</th>
+<th>Example A</th>
+<th>Example B</th>
+<th>Usage Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拿起 / 拿著</td>
+<td>
+<div class="triad"><div class="thai">หยิบ</div><div class="roman">yìp</div><div class="eng">pick up</div></div>
+<div class="triad"><div class="thai">ถือ</div><div class="roman">thʉ̌ʉ</div><div class="eng">hold / carry in hand</div></div>
+</td>
+<td><div class="triad"><div class="thai">ช่วยหยิบโทรศัพท์บนโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai yìp thoo-rá-sàp bon dtó hâi nòi khâ</div><div class="eng">Please pick up the phone on the table for me.</div></div></td>
+<td><div class="triad"><div class="thai">เขาถือโทรศัพท์อยู่ค่ะ</div><div class="roman">khǎo thʉ̌ʉ thoo-rá-sàp yùu khâ</div><div class="eng">He is holding a phone.</div></div></td>
+<td><span class="thai">หยิบ</span> 是拿起動作；<span class="thai">ถือ</span> 是手上拿著的狀態。</td>
+</tr>
+<tr>
+<td>放下 / 放開</td>
+<td>
+<div class="triad"><div class="thai">วาง</div><div class="roman">waang</div><div class="eng">put / place down</div></div>
+<div class="triad"><div class="thai">ปล่อย</div><div class="roman">bplɔ̀i</div><div class="eng">let go / release</div></div>
+</td>
+<td><div class="triad"><div class="thai">วางแก้วไว้บนโต๊ะค่ะ</div><div class="roman">waang gɛ̂ɛw wái bon dtó khâ</div><div class="eng">Put the glass on the table.</div></div></td>
+<td><div class="triad"><div class="thai">อย่าปล่อยมือเด็กนะคะ</div><div class="roman">yàa bplɔ̀i mʉʉ dèk ná khá</div><div class="eng">Don’t let go of the child’s hand.</div></div></td>
+<td><span class="thai">วาง</span> 是把物品放到某處；<span class="thai">ปล่อย</span> 是鬆手 / 放開。</td>
+</tr>
+<tr>
+<td>裡面 / 外面</td>
+<td>
+<div class="triad"><div class="thai">ข้างใน</div><div class="roman">khâang-nai</div><div class="eng">inside</div></div>
+<div class="triad"><div class="thai">ข้างนอก</div><div class="roman">khâang-nɔ̂ɔk</div><div class="eng">outside</div></div>
+</td>
+<td><div class="triad"><div class="thai">เงินอยู่ข้างในกระเป๋าค่ะ</div><div class="roman">ngəən yùu khâang-nai grà-bpǎo khâ</div><div class="eng">The money is inside the bag.</div></div></td>
+<td><div class="triad"><div class="thai">คนขับรออยู่ข้างนอกค่ะ</div><div class="roman">khon-khàp rɔɔ yùu khâang-nɔ̂ɔk khâ</div><div class="eng">The driver is waiting outside.</div></div></td>
+<td>容器 / 房間內外的對比。</td>
+</tr>
+<tr>
+<td>樓上 / 樓下</td>
+<td>
+<div class="triad"><div class="thai">ข้างบน / ชั้นบน</div><div class="roman">khâang-bon / chán-bon</div><div class="eng">upstairs / upper floor</div></div>
+<div class="triad"><div class="thai">ข้างล่าง / ชั้นล่าง</div><div class="roman">khâang-lâang / chán-lâang</div><div class="eng">downstairs / lower floor</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันอยู่ข้างบน เดี๋ยวลงไปค่ะ</div><div class="roman">chǎn yùu khâang-bon, dǐaw long bpai khâ</div><div class="eng">I’m upstairs. I’ll go down in a moment.</div></div></td>
+<td><div class="triad"><div class="thai">พัสดุอยู่ข้างล่างที่ล็อบบี้ค่ะ</div><div class="roman">phát-sà-dù yùu khâang-lâang thîi lɔ́p-bîi khâ</div><div class="eng">The parcel is downstairs at the lobby.</div></div></td>
+<td><span class="thai">ชั้นบน / ชั้นล่าง</span> 比較像樓層；<span class="thai">ข้างบน / ข้างล่าง</span> 日常口語更廣。</td>
+</tr>
+<tr>
+<td>香 / 臭</td>
+<td>
+<div class="triad"><div class="thai">หอม</div><div class="roman">hɔ̌ɔm</div><div class="eng">fragrant / smells good</div></div>
+<div class="triad"><div class="thai">เหม็น</div><div class="roman">mĕn</div><div class="eng">stinky / smells bad</div></div>
+</td>
+<td><div class="triad"><div class="thai">ร้านนี้กลิ่นกาแฟหอมมากค่ะ</div><div class="roman">ráan níi glìn gaa-fɛɛ hɔ̌ɔm mâak khâ</div><div class="eng">This shop smells strongly of fragrant coffee.</div></div></td>
+<td><div class="triad"><div class="thai">ขยะข้างล่างเหม็นมากค่ะ</div><div class="roman">khà-yà khâang-lâang mĕn mâak khâ</div><div class="eng">The trash downstairs smells very bad.</div></div></td>
+<td>本課鼻子功能延伸。<span class="thai">หอม</span> 是好聞；<span class="thai">เหม็น</span> 是臭。</td>
+</tr>
+</tbody>
+</table></div>
+</div><section class="supplement-section supplement-review-section"><h3 class="supplement-section-title">Review｜組合詞</h3><div class="supplement-table-scroll"><table><thead><tr><th>Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ตา / หู / จมูก / ปาก</div><div class="roman">dtaa / hǔu / jà-mùuk / bpàak</div><div class="eng">eye / ear / nose / mouth</div></div></td><td>Body parts</td><td>身體功能句型會用 <span class="thai">ใช้</span>。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ข้าง</span> for paired sides</div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใช้ตาดู" role="button" tabindex="0"><span class="thai">ใช้ตาดู</span><span class="en-colloc">use eyes to see</span></span><span class="colloc-chip" data-thai="ใช้หูฟัง" role="button" tabindex="0"><span class="thai">ใช้หูฟัง</span><span class="en-colloc">ears to listen</span></span><span class="colloc-chip" data-thai="ใช้จมูกหายใจ" role="button" tabindex="0"><span class="thai">ใช้จมูกหายใจ</span><span class="en-colloc">nose to breathe</span></span><span class="colloc-chip" data-thai="ใช้ปากพูด" role="button" tabindex="0"><span class="thai">ใช้ปากพูด</span><span class="en-colloc">mouth to speak</span></span></div></td><td><div class="triad"><div class="thai">เราใช้ตาดูและใช้หูฟังค่ะ</div><div class="roman">rao chái dtaa duu lɛ́ chái hǔu fang khâ</div><div class="eng">We use eyes to see and ears to listen.</div></div></td></tr><tr><td><div class="triad"><div class="thai">หัว / คอ / ไหล่ / หลัง / ท้อง</div><div class="roman">hǔa / khɔɔ / lài / lǎng / thɔ́ɔng</div><div class="eng">head / neck or throat / shoulder / back / stomach</div></div></td><td>Body parts</td><td>看醫生、按摩店最實用的一組。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปวดหัว" role="button" tabindex="0"><span class="thai">ปวดหัว</span><span class="en-colloc">headache</span></span><span class="colloc-chip" data-thai="เจ็บคอ" role="button" tabindex="0"><span class="thai">เจ็บคอ</span><span class="en-colloc">sore throat</span></span><span class="colloc-chip" data-thai="ไหล่ตึง" role="button" tabindex="0"><span class="thai">ไหล่ตึง</span><span class="en-colloc">tight shoulders</span></span><span class="colloc-chip" data-thai="ปวดหลัง" role="button" tabindex="0"><span class="thai">ปวดหลัง</span><span class="en-colloc">back pain</span></span><span class="colloc-chip" data-thai="ปวดท้อง" role="button" tabindex="0"><span class="thai">ปวดท้อง</span><span class="en-colloc">stomachache</span></span></div></td><td><div class="triad"><div class="thai">วันนี้ฉันปวดหลังกับไหล่ค่ะ</div><div class="roman">wan-níi chǎn bpùat lǎng gàp lài khâ</div><div class="eng">Today my back and shoulders hurt.</div></div></td></tr></tbody></table></div></section></section>
+<section class="tab-content" id="structures">
+<h2>Sentence Structures</h2>
+<h3>Structure｜N อยู่ที่ไหน？東西在哪裡？</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">N อยู่ที่ไหนคะ/ครับ</div>
+<div class="roman">N yùu thîi-nǎi khá/khráp</div>
+<div class="eng">Where is N?</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Pattern</th>
+<th>Answer Pattern</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">แก้วอยู่ที่ไหนคะ</div><div class="roman">gɛ̂ɛw yùu thîi-nǎi khá</div><div class="eng">Where is the glass?</div></div></td>
+<td><div class="triad"><div class="thai">แก้วอยู่บนโต๊ะค่ะ</div><div class="roman">gɛ̂ɛw yùu bon dtó khâ</div><div class="eng">The glass is on the table.</div></div></td>
+<td>
+<div class="triad"><div class="thai">กุญแจอยู่ที่ไหนคะ</div><div class="roman">gun-jae yùu thîi-nǎi khá</div><div class="eng">Where are the keys?</div></div>
+<div class="triad"><div class="thai">บัตรอยู่ในกระเป๋าสตางค์ค่ะ</div><div class="roman">bàt yùu nai grà-bpǎo sà-dtaang khâ</div><div class="eng">The card is in the wallet.</div></div>
+<div class="triad"><div class="thai">พัสดุอยู่ข้างล่างค่ะ</div><div class="roman">phát-sà-dù yùu khâang-lâang khâ</div><div class="eng">The parcel is downstairs.</div></div>
+</td>
+<td><span class="thai">อยู่</span> 是存在 / 位於；位置詞放後面。口語可說 <span class="thai">อยู่ไหน</span>。</td>
+</tr>
+</tbody>
+</table>
+<h3>Structure｜วาง N ไว้ + Position：把東西放在……</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + วาง + N + ไว้ + Position + Place</div>
+<div class="roman">Subject + waang + N + wái + Position + Place</div>
+<div class="eng">Subject puts N at a position/place.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Example</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ฉันวางถ้วยไว้บนโต๊ะค่ะ</div><div class="roman">chǎn waang thûai wái bon dtó khâ</div><div class="eng">I put the cup on the table.</div></div></td>
+<td>
+<div class="triad"><div class="thai">วางไว้ตรงนี้ได้เลยค่ะ</div><div class="roman">waang wái dtrong-níi dâai ləəy khâ</div><div class="eng">You can put it right here.</div></div>
+<div class="triad"><div class="thai">ฉันวางโทรศัพท์ไว้ข้างเตียงค่ะ</div><div class="roman">chǎn waang thoo-rá-sàp wái khâang dtiang khâ</div><div class="eng">I put my phone beside the bed.</div></div>
+<div class="triad"><div class="thai">อย่าวางของไว้หน้าประตูนะคะ</div><div class="roman">yàa waang khɔ̌ɔng wái nâa bprà-dtuu ná khá</div><div class="eng">Don’t put things in front of the door.</div></div>
+</td>
+<td><span class="thai">ไว้</span> 表示「放著、留在某處」。</td>
+</tr>
+</tbody>
+</table>
+<h3>Structure｜เก็บ N ไว้ใน N：把東西收進……</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + เก็บ + N1 + ไว้ใน + N2</div>
+<div class="roman">Subject + gèp + N1 + wái nai + N2</div>
+<div class="eng">Subject keeps N1 inside N2.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Example</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ฉันเก็บเสื้อผ้าไว้ในตู้เสื้อผ้าค่ะ</div><div class="roman">chǎn gèp sʉ̂a-phâa wái nai dtûu-sʉ̂a-phâa khâ</div><div class="eng">I keep clothes in the wardrobe.</div></div></td>
+<td>
+<div class="triad"><div class="thai">เก็บนมไว้ในตู้เย็นนะคะ</div><div class="roman">gèp nom wái nai dtûu-yen ná khá</div><div class="eng">Keep the milk in the fridge.</div></div>
+<div class="triad"><div class="thai">ฉันเก็บเอกสารไว้ในลิ้นชักค่ะ</div><div class="roman">chǎn gèp èek-gà-sǎan wái nai lín-chák khâ</div><div class="eng">I keep the documents in the drawer.</div></div>
+<div class="triad"><div class="thai">ช่วยเก็บรองเท้าไว้บนชั้นรองเท้าหน่อยค่ะ</div><div class="roman">chûai gèp rɔɔng-tháo wái bon chán rɔɔng-tháo nòi khâ</div><div class="eng">Please put the shoes on the shoe rack.</div></div>
+</td>
+<td><span class="thai">เก็บ</span> 有收起、保存的感覺。</td>
+</tr>
+</tbody>
+</table>
+<h3>Structure｜ใช้ + Body Part + Verb：用某身體部位做動作</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + ใช้ + Body Part + Verb + Object</div>
+<div class="roman">Subject + chái + Body Part + Verb + Object</div>
+<div class="eng">Subject uses a body part to do something.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Example</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">เราใช้หูฟังเสียงค่ะ</div><div class="roman">rao chái hǔu fang sǐang khâ</div><div class="eng">We use ears to listen to sounds.</div></div></td>
+<td>
+<div class="triad"><div class="thai">เราใช้ตาดูค่ะ</div><div class="roman">rao chái dtaa duu khâ</div><div class="eng">We use eyes to see.</div></div>
+<div class="triad"><div class="thai">เราใช้ปากพูดค่ะ</div><div class="roman">rao chái bpàak phûut khâ</div><div class="eng">We use the mouth to speak.</div></div>
+<div class="triad"><div class="thai">เราใช้จมูกดมกลิ่นค่ะ</div><div class="roman">rao chái jà-mùuk dom glìn khâ</div><div class="eng">We use the nose to smell.</div></div>
+</td>
+<td>這是本課身體部位功能句型。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="street">
+<h2>Textbook vs Street Thai</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Textbook / Polite</th>
+<th>Street / Local Bangkok</th>
+<th>小撇步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問東西在哪裡</td>
+<td><div class="triad"><div class="thai">หนังสืออยู่ที่ไหนคะ</div><div class="roman">nǎng-sʉ̌ʉ yùu thîi-nǎi khá</div><div class="eng">Where is the book?</div></div></td>
+<td><div class="triad"><div class="thai">หนังสืออยู่ไหนคะ</div><div class="roman">nǎng-sʉ̌ʉ yùu nǎi khá</div><div class="eng">Where is the book?</div></div></td>
+<td>口語常省略 <span class="thai">ที่</span>，說 <span class="thai">อยู่ไหน</span>。</td>
+</tr>
+<tr>
+<td>請對方幫你拿東西</td>
+<td><div class="triad"><div class="thai">ช่วยหยิบปากกาบนโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai yìp bpàak-gaa bon dtó hâi nòi khâ</div><div class="eng">Please pick up the pen on the table for me.</div></div></td>
+<td><div class="triad"><div class="thai">หยิบปากกาให้หน่อยค่ะ</div><div class="roman">yìp bpàak-gaa hâi nòi khâ</div><div class="eng">Please get the pen for me.</div></div></td>
+<td>朋友 / 熟人可省略 <span class="thai">ช่วย</span>，但對店員 / 陌生人加上更禮貌。</td>
+</tr>
+<tr>
+<td>請外送員放這裡</td>
+<td><div class="triad"><div class="thai">วางไว้ตรงนี้ได้ค่ะ</div><div class="roman">waang wái dtrong-níi dâai khâ</div><div class="eng">You can put it here.</div></div></td>
+<td><div class="triad"><div class="thai">วางตรงนี้ได้เลยค่ะ</div><div class="roman">waang dtrong-níi dâai ləəy khâ</div><div class="eng">Just put it right here.</div></div></td>
+<td><span class="thai">ได้เลย</span> 很自然，語氣像「可以直接……」。</td>
+</tr>
+<tr>
+<td>說在樓下</td>
+<td><div class="triad"><div class="thai">อยู่ข้างล่างค่ะ</div><div class="roman">yùu khâang-lâang khâ</div><div class="eng">It is downstairs.</div></div></td>
+<td><div class="triad"><div class="thai">อยู่ล็อบบี้ข้างล่างค่ะ</div><div class="roman">yùu lɔ́p-bîi khâang-lâang khâ</div><div class="eng">It’s at the lobby downstairs.</div></div></td>
+<td>公寓生活中常用 <span class="thai">ล็อบบี้</span> / lobby。</td>
+</tr>
+<tr>
+<td>按摩店說肩膀痛</td>
+<td><div class="triad"><div class="thai">ฉันปวดไหล่ค่ะ</div><div class="roman">chǎn bpùat lài khâ</div><div class="eng">My shoulder hurts.</div></div></td>
+<td><div class="triad"><div class="thai">ไหล่ตึงมากค่ะ</div><div class="roman">lài dtʉng mâak khâ</div><div class="eng">My shoulders are very tight.</div></div></td>
+<td><span class="thai">ตึง</span> 很適合按摩情境，表示緊繃。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="bangkok">
+<h2>Bangkok Expansion｜Real-life Bangkok Situations</h2>
+<h3>Condo Life｜公寓生活：東西在哪裡？</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>找鑰匙</td>
+<td><div class="triad"><div class="thai">กุญแจอยู่ที่ไหนคะ</div><div class="roman">gun-jae yùu thîi-nǎi khá</div><div class="eng">Where are the keys?</div></div></td>
+<td>最基本找東西句。</td>
+</tr>
+<tr>
+<td>回答在桌上</td>
+<td><div class="triad"><div class="thai">กุญแจอยู่บนโต๊ะค่ะ</div><div class="roman">gun-jae yùu bon dtó khâ</div><div class="eng">The keys are on the table.</div></div></td>
+<td><span class="thai">บน</span> = on。</td>
+</tr>
+<tr>
+<td>手機在床邊</td>
+<td><div class="triad"><div class="thai">โทรศัพท์อยู่ข้างเตียงค่ะ</div><div class="roman">thoo-rá-sàp yùu khâang dtiang khâ</div><div class="eng">The phone is beside the bed.</div></div></td>
+<td>很像日常找手機。</td>
+</tr>
+</tbody>
+</table>
+<h3>Delivery &amp; Lobby｜外送 / 包裹 / 公寓大廳</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>包裹在樓下</td>
+<td><div class="triad"><div class="thai">พัสดุอยู่ข้างล่างที่ล็อบบี้ค่ะ</div><div class="roman">phát-sà-dù yùu khâang-lâang thîi lɔ́p-bîi khâ</div><div class="eng">The parcel is downstairs at the lobby.</div></div></td>
+<td>公寓收包裹很常用。</td>
+</tr>
+<tr>
+<td>請司機放前面</td>
+<td><div class="triad"><div class="thai">วางไว้ข้างหน้าประตูได้เลยค่ะ</div><div class="roman">waang wái khâang-nâa bprà-dtuu dâai ləəy khâ</div><div class="eng">You can put it in front of the door.</div></div></td>
+<td>Grab / 外送實用。</td>
+</tr>
+<tr>
+<td>叫司機等外面</td>
+<td><div class="triad"><div class="thai">รอข้างนอกแป๊บนึงได้ไหมคะ</div><div class="roman">rɔɔ khâang-nɔ̂ɔk bpɛ́ɛp-nʉng dâai mái khá</div><div class="eng">Can you wait outside for a moment?</div></div></td>
+<td><span class="thai">แป๊บนึง</span> = 一下下，口語。</td>
+</tr>
+</tbody>
+</table>
+<h3>Housekeeping｜清潔阿姨 / 整理房間</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>請放進櫃子</td>
+<td><div class="triad"><div class="thai">ช่วยเก็บผ้าไว้ในตู้หน่อยค่ะ</div><div class="roman">chûai gèp phâa wái nai dtûu nòi khâ</div><div class="eng">Please put the cloth/clothes in the cabinet.</div></div></td>
+<td><span class="thai">ช่วย...หน่อยค่ะ</span> 禮貌請求。</td>
+</tr>
+<tr>
+<td>鞋子放鞋架</td>
+<td><div class="triad"><div class="thai">รองเท้าวางไว้บนชั้นรองเท้าได้เลยค่ะ</div><div class="roman">rɔɔng-tháo waang wái bon chán rɔɔng-tháo dâai ləəy khâ</div><div class="eng">You can put the shoes on the shoe rack.</div></div></td>
+<td>居家常用。</td>
+</tr>
+<tr>
+<td>不要放門口</td>
+<td><div class="triad"><div class="thai">อย่าวางของไว้หน้าประตูนะคะ</div><div class="roman">yàa waang khɔ̌ɔng wái nâa bprà-dtuu ná khá</div><div class="eng">Don’t put things in front of the door.</div></div></td>
+<td>提醒語氣，柔和可加 <span class="thai">นะคะ</span>。</td>
+</tr>
+</tbody>
+</table>
+<h3>Clinic, Pharmacy &amp; Massage｜診所、藥局、按摩店</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>頭痛</td>
+<td><div class="triad"><div class="thai">ฉันปวดหัวค่ะ</div><div class="roman">chǎn bpùat hǔa khâ</div><div class="eng">I have a headache.</div></div></td>
+<td>看醫生最實用身體句。</td>
+</tr>
+<tr>
+<td>喉嚨痛</td>
+<td><div class="triad"><div class="thai">ฉันเจ็บคอค่ะ</div><div class="roman">chǎn jèp khɔɔ khâ</div><div class="eng">I have a sore throat.</div></div></td>
+<td><span class="thai">คอ</span> 可指喉嚨 / 脖子。</td>
+</tr>
+<tr>
+<td>肚子痛</td>
+<td><div class="triad"><div class="thai">ฉันปวดท้องค่ะ</div><div class="roman">chǎn bpùat thɔ́ɔng khâ</div><div class="eng">I have a stomachache.</div></div></td>
+<td>可加症狀：<span class="thai">ท้องเสีย</span> / diarrhea。</td>
+</tr>
+<tr>
+<td>肩膀緊</td>
+<td><div class="triad"><div class="thai">ไหล่ตึงมากค่ะ</div><div class="roman">lài dtʉng mâak khâ</div><div class="eng">My shoulders are very tight.</div></div></td>
+<td>按摩店比 <span class="thai">ปวด</span> 更精準。</td>
+</tr>
+<tr>
+<td>不要按太重</td>
+<td><div class="triad"><div class="thai">เบา ๆ หน่อยได้ไหมคะ</div><div class="roman">bao-bao nòi dâai mái khá</div><div class="eng">Could you make it a little lighter?</div></div></td>
+<td>真實按摩必備句。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="dialogues">
+<h2>Real-life Dialogues｜真實場景對話</h2>
+<h3>找手機：手機在哪裡？</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">โทรศัพท์ฉันอยู่ไหนคะ</div><div class="roman">thoo-rá-sàp chǎn yùu nǎi khá</div><div class="eng">Where is my phone?</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">อยู่บนโต๊ะข้างเตียงค่ะ</div><div class="roman">yùu bon dtó khâang dtiang khâ</div><div class="eng">It’s on the table beside the bed.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ช่วยหยิบให้หน่อยได้ไหมคะ</div><div class="roman">chûai yìp hâi nòi dâai mái khá</div><div class="eng">Could you pick it up for me?</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ได้ค่ะ เดี๋ยวหยิบให้ค่ะ</div><div class="roman">dâai khâ, dǐaw yìp hâi khâ</div><div class="eng">Sure, I’ll get it for you.</div></div></div>
+</div>
+<h3>外送：請放門口</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Driver</span><div class="triad"><div class="thai">ผมมาถึงแล้วครับ</div><div class="roman">phǒm maa thʉ̌ng lɛ́ɛw khráp</div><div class="eng">I’ve arrived.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">วางไว้หน้าประตูได้เลยค่ะ</div><div class="roman">waang wái nâa bprà-dtuu dâai ləəy khâ</div><div class="eng">You can put it in front of the door.</div></div></div>
+<div class="bubble a"><span class="speaker a">Driver</span><div class="triad"><div class="thai">หน้าห้องใช่ไหมครับ</div><div class="roman">nâa hɔ̂ng châi mái khráp</div><div class="eng">In front of the room, right?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ใช่ค่ะ ขอบคุณค่ะ</div><div class="roman">châi khâ, khɔ̀ɔp-khun khâ</div><div class="eng">Yes, thank you.</div></div></div>
+</div>
+<h3>公寓：包裹在樓下</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Receptionist</span><div class="triad"><div class="thai">มีพัสดุของคุณค่ะ</div><div class="roman">mii phát-sà-dù khɔ̌ɔng khun khâ</div><div class="eng">There is a parcel for you.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">พัสดุอยู่ที่ไหนคะ</div><div class="roman">phát-sà-dù yùu thîi-nǎi khá</div><div class="eng">Where is the parcel?</div></div></div>
+<div class="bubble a"><span class="speaker a">Receptionist</span><div class="triad"><div class="thai">อยู่ข้างล่างที่ล็อบบี้ค่ะ</div><div class="roman">yùu khâang-lâang thîi lɔ́p-bîi khâ</div><div class="eng">It’s downstairs at the lobby.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">เดี๋ยวฉันลงไปเอาค่ะ</div><div class="roman">dǐaw chǎn long bpai ao khâ</div><div class="eng">I’ll go down to get it in a moment.</div></div></div>
+</div>
+<h3>整理房間：東西要放哪裡？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Housekeeper</span><div class="triad"><div class="thai">เสื้อผ้าเก็บไว้ที่ไหนคะ</div><div class="roman">sʉ̂a-phâa gèp wái thîi-nǎi khá</div><div class="eng">Where should I put the clothes?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">เก็บไว้ในตู้เสื้อผ้าค่ะ</div><div class="roman">gèp wái nai dtûu-sʉ̂a-phâa khâ</div><div class="eng">Keep them in the wardrobe.</div></div></div>
+<div class="bubble a"><span class="speaker a">Housekeeper</span><div class="triad"><div class="thai">รองเท้าล่ะคะ</div><div class="roman">rɔɔng-tháo lâ khá</div><div class="eng">What about the shoes?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">วางไว้บนชั้นรองเท้าได้เลยค่ะ</div><div class="roman">waang wái bon chán rɔɔng-tháo dâai ləəy khâ</div><div class="eng">You can put them on the shoe rack.</div></div></div>
+</div>
+<h3>按摩店：肩膀與背很緊</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Massage Staff</span><div class="triad"><div class="thai">วันนี้ปวดตรงไหนคะ</div><div class="roman">wan-níi bpùat dtrong-nǎi khá</div><div class="eng">Where does it hurt today?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ปวดหลังกับไหล่ค่ะ</div><div class="roman">bpùat lǎng gàp lài khâ</div><div class="eng">My back and shoulders hurt.</div></div></div>
+<div class="bubble a"><span class="speaker a">Massage Staff</span><div class="triad"><div class="thai">นวดหนักได้ไหมคะ</div><div class="roman">nûat nàk dâai mái khá</div><div class="eng">Can I massage firmly?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">เบา ๆ หน่อยค่ะ ไหล่ตึงมากค่ะ</div><div class="roman">bao-bao nòi khâ, lài dtʉng mâak khâ</div><div class="eng">A little lighter, please. My shoulders are very tight.</div></div></div>
+</div>
+</section>
+<section class="tab-content" id="mistakes">
+<h2>Common Mistakes &amp; Quick Review</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it is wrong / risky</th>
+<th>Better Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">หยิบ / ถือ 混用</div><div class="roman">yìp / thʉ̌ʉ</div><div class="eng">pick up / hold</div></div></td>
+<td><span class="thai">หยิบ</span> 是拿起動作；<span class="thai">ถือ</span> 是拿著狀態。</td>
+<td>
+<div class="triad"><div class="thai">ช่วยหยิบแก้วให้หน่อยค่ะ</div><div class="roman">chûai yìp gɛ̂ɛw hâi nòi khâ</div><div class="eng">Please pick up the glass for me.</div></div>
+<div class="triad"><div class="thai">เขาถือแก้วอยู่ค่ะ</div><div class="roman">khǎo thʉ̌ʉ gɛ̂ɛw yùu khâ</div><div class="eng">He is holding a glass.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">วาง / ปล่อย 混用</div><div class="roman">waang / bplɔ̀i</div><div class="eng">put / let go</div></div></td>
+<td><span class="thai">วาง</span> 是放置；<span class="thai">ปล่อย</span> 是放開 / 鬆手。</td>
+<td>
+<div class="triad"><div class="thai">วางของไว้บนโต๊ะค่ะ</div><div class="roman">waang khɔ̌ɔng wái bon dtó khâ</div><div class="eng">Put the things on the table.</div></div>
+<div class="triad"><div class="thai">อย่าปล่อยมือเด็กนะคะ</div><div class="roman">yàa bplɔ̀i mʉʉ dèk ná khá</div><div class="eng">Don’t let go of the child’s hand.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">บน / ข้างบน 混用</div><div class="roman">bon / khâang-bon</div><div class="eng">on / upstairs or above</div></div></td>
+<td><span class="thai">บน</span> 是在表面上；<span class="thai">ข้างบน</span> 是上方 / 樓上。</td>
+<td>
+<div class="triad"><div class="thai">แก้วอยู่บนโต๊ะค่ะ</div><div class="roman">gɛ̂ɛw yùu bon dtó khâ</div><div class="eng">The glass is on the table.</div></div>
+<div class="triad"><div class="thai">ห้องนอนอยู่ข้างบนค่ะ</div><div class="roman">hɔ̂ng-nɔɔn yùu khâang-bon khâ</div><div class="eng">The bedroom is upstairs.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">หน้า / ข้างหน้า 混用</div><div class="roman">nâa / khâang-nâa</div><div class="eng">face or front / in front</div></div></td>
+<td><span class="thai">หน้า</span> 可以是臉，也可以是前面；<span class="thai">ข้างหน้า</span> 比較明確是前面。</td>
+<td>
+<div class="triad"><div class="thai">ฉันล้างหน้าค่ะ</div><div class="roman">chǎn láang nâa khâ</div><div class="eng">I wash my face.</div></div>
+<div class="triad"><div class="thai">รถอยู่ข้างหน้าคอนโดค่ะ</div><div class="roman">rót yùu khâang-nâa khɔɔn-doo khâ</div><div class="eng">The car is in front of the condo.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">หลัง / ข้างหลัง 混用</div><div class="roman">lǎng / khâang-lǎng</div><div class="eng">back / behind</div></div></td>
+<td><span class="thai">หลัง</span> 可指背；<span class="thai">ข้างหลัง</span> 指後面。</td>
+<td>
+<div class="triad"><div class="thai">ฉันปวดหลังค่ะ</div><div class="roman">chǎn bpùat lǎng khâ</div><div class="eng">My back hurts.</div></div>
+<div class="triad"><div class="thai">ที่จอดรถอยู่ข้างหลังตึกค่ะ</div><div class="roman">thîi-jɔ̀ɔt-rót yùu khâang-lǎng dtʉ̀k khâ</div><div class="eng">The parking lot is behind the building.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="practice">
+<h2>Practice Questions</h2>
+<h3>Vocabulary Recall</h3>
+<details>
+<summary>grab / pick up / hold / lift / put / release</summary>
+<div class="triad"><div class="thai">จับ / หยิบ / ถือ / ยก / วาง / ปล่อย</div><div class="roman">jàp / yìp / thʉ̌ʉ / yók / waang / bplɔ̀i</div><div class="eng">grab / pick up / hold / lift / put / release</div></div>
+<p><strong>Chinese Explanation:</strong> 本課最重要的動作動詞組。</p>
+</details>
+<details>
+<summary>on / under / inside / outside / upstairs / downstairs / in front / behind</summary>
+<div class="triad"><div class="thai">บน / ใต้ / ข้างใน / ข้างนอก / ข้างบน / ข้างล่าง / ข้างหน้า / ข้างหลัง</div><div class="roman">bon / dtâai / khâang-nai / khâang-nɔ̂ɔk / khâang-bon / khâang-lâang / khâang-nâa / khâang-lǎng</div><div class="eng">on / under / inside / outside / upstairs / downstairs / in front / behind</div></div>
+<p><strong>Chinese Explanation:</strong> 位置詞要搭配 <span class="thai">อยู่</span> 使用。</p>
+</details>
+<h3>Classifier Practice</h3>
+<details>
+<summary>one table</summary>
+<div class="triad"><div class="thai">โต๊ะหนึ่งตัว</div><div class="roman">dtó nʉ̀ng dtua</div><div class="eng">one table</div></div>
+<p><strong>Chinese Explanation:</strong> 家具常用 <span class="thai">ตัว</span>。</p>
+</details>
+<details>
+<summary>one refrigerator</summary>
+<div class="triad"><div class="thai">ตู้เย็นหนึ่งตู้</div><div class="roman">dtûu-yen nʉ̀ng dtûu</div><div class="eng">one refrigerator</div></div>
+<p><strong>Chinese Explanation:</strong> 櫃子 / 冰箱類可用 <span class="thai">ตู้</span>。</p>
+</details>
+<h3>Translation Chinese → Thai</h3>
+<details>
+<summary>手機在桌上。</summary>
+<div class="triad"><div class="thai">โทรศัพท์อยู่บนโต๊ะค่ะ</div><div class="roman">thoo-rá-sàp yùu bon dtó khâ</div><div class="eng">The phone is on the table.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">อยู่บน</span> = located on。</p>
+</details>
+<details>
+<summary>請幫我拿桌上的筆。</summary>
+<div class="triad"><div class="thai">ช่วยหยิบปากกาบนโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai yìp bpàak-gaa bon dtó hâi nòi khâ</div><div class="eng">Please pick up the pen on the table for me.</div></div>
+<p><strong>Chinese Explanation:</strong> 請別人幫拿東西用 <span class="thai">ช่วยหยิบ...ให้หน่อยค่ะ</span>。</p>
+</details>
+<details>
+<summary>我背痛。</summary>
+<div class="triad"><div class="thai">ฉันปวดหลังค่ะ</div><div class="roman">chǎn bpùat lǎng khâ</div><div class="eng">My back hurts.</div></div>
+<p><strong>Chinese Explanation:</strong> 身體痛用 <span class="thai">ปวด + body part</span>。</p>
+</details>
+<h3>Street Thai Conversion</h3>
+<details>
+<summary>把「หนังสืออยู่ที่ไหนคะ」改成更口語。</summary>
+<div class="triad"><div class="thai">หนังสืออยู่ไหนคะ</div><div class="roman">nǎng-sʉ̌ʉ yùu nǎi khá</div><div class="eng">Where is the book?</div></div>
+<p><strong>Chinese Explanation:</strong> 口語常省略 <span class="thai">ที่</span>。</p>
+</details>
+<details>
+<summary>把「วางไว้ตรงนี้ได้ค่ะ」改成更自然外送句。</summary>
+<div class="triad"><div class="thai">วางตรงนี้ได้เลยค่ะ</div><div class="roman">waang dtrong-níi dâai ləəy khâ</div><div class="eng">Just put it right here.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ได้เลย</span> 語氣自然，像「可以直接」。</p>
+</details>
+<h3>Practice Booster｜位置、動作與居家對話</h3>
+<details><summary>1. Complete: A: หนังสืออยู่ไหนคะ? B: ______ โต๊ะค่ะ</summary><div class="triad"><div class="thai">อยู่บน</div><div class="roman">yùu bon</div><div class="eng">It is on</div></div></details>
+<details><summary>2. Complete: A: โทรศัพท์อยู่ใต้โต๊ะหรือเปล่าคะ? B: ไม่ค่ะ อยู่______เก้าอี้ค่ะ</summary><div class="triad"><div class="thai">ข้าง ๆ</div><div class="roman">khâang-khâang</div><div class="eng">next to</div></div></details>
+<details><summary>3. Put the keys on the table.</summary><div class="triad"><div class="thai">วางกุญแจบนโต๊ะค่ะ</div><div class="roman">waang gun-jae bon dtó khâ</div><div class="eng">Put the keys on the table.</div></div></details>
+<details><summary>4. The refrigerator is inside the kitchen.</summary><div class="triad"><div class="thai">ตู้เย็นอยู่ข้างในครัวค่ะ</div><div class="roman">dtûu-yen yùu khâang-nai khrua khâ</div><div class="eng">The refrigerator is inside the kitchen.</div></div></details>
+<details><summary>5. I have a stomachache.</summary><div class="triad"><div class="thai">ฉันปวดท้องค่ะ</div><div class="roman">chǎn bpùat-thɔ́ɔng khâ</div><div class="eng">I have a stomachache.</div></div></details>
+<details><summary>6. Mini Role-play: ask where the shoe rack is.</summary><div class="triad"><div class="thai">ชั้นรองเท้าอยู่ข้างไหนคะ</div><div class="roman">chán rɔɔng-tháo yùu khâang nǎi khá</div><div class="eng">Where is the shoe rack?</div></div><div class="triad"><div class="thai">อยู่ข้างประตูค่ะ</div><div class="roman">yùu khâang bprà-dtuu khâ</div><div class="eng">It is next to the door.</div></div></details>
+</section>
+<section class="tab-content" id="top10">
+<h2>今日最重要 10 句</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thai / Romanization / English</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><div class="triad"><div class="thai">โทรศัพท์อยู่ไหนคะ</div><div class="roman">thoo-rá-sàp yùu nǎi khá</div><div class="eng">Where is the phone?</div></div></td><td>找東西</td></tr>
+<tr><td>2</td><td><div class="triad"><div class="thai">อยู่บนโต๊ะค่ะ</div><div class="roman">yùu bon dtó khâ</div><div class="eng">It’s on the table.</div></div></td><td>回答位置</td></tr>
+<tr><td>3</td><td><div class="triad"><div class="thai">ช่วยหยิบให้หน่อยค่ะ</div><div class="roman">chûai yìp hâi nòi khâ</div><div class="eng">Please pick it up for me.</div></div></td><td>請人幫拿</td></tr>
+<tr><td>4</td><td><div class="triad"><div class="thai">วางไว้ตรงนี้ได้เลยค่ะ</div><div class="roman">waang wái dtrong-níi dâai ləəy khâ</div><div class="eng">You can put it right here.</div></div></td><td>外送 / 搬東西</td></tr>
+<tr><td>5</td><td><div class="triad"><div class="thai">พัสดุอยู่ข้างล่างที่ล็อบบี้ค่ะ</div><div class="roman">phát-sà-dù yùu khâang-lâang thîi lɔ́p-bîi khâ</div><div class="eng">The parcel is downstairs at the lobby.</div></div></td><td>公寓生活</td></tr>
+<tr><td>6</td><td><div class="triad"><div class="thai">ช่วยเอาน้ำขึ้นมาข้างบนหน่อยค่ะ</div><div class="roman">chûai ao náam khʉ̂n maa khâang-bon nòi khâ</div><div class="eng">Please bring water upstairs for me.</div></div></td><td>樓上樓下</td></tr>
+<tr><td>7</td><td><div class="triad"><div class="thai">เก็บไว้ในตู้เย็นนะคะ</div><div class="roman">gèp wái nai dtûu-yen ná khá</div><div class="eng">Keep it in the fridge.</div></div></td><td>整理 / 保存食物</td></tr>
+<tr><td>8</td><td><div class="triad"><div class="thai">ฉันปวดหลังค่ะ</div><div class="roman">chǎn bpùat lǎng khâ</div><div class="eng">My back hurts.</div></div></td><td>按摩 / 看醫生</td></tr>
+<tr><td>9</td><td><div class="triad"><div class="thai">ไหล่ตึงมากค่ะ</div><div class="roman">lài dtʉng mâak khâ</div><div class="eng">My shoulders are very tight.</div></div></td><td>按摩店</td></tr>
+<tr><td>10</td><td><div class="triad"><div class="thai">เราใช้ตาดูค่ะ</div><div class="roman">rao chái dtaa duu khâ</div><div class="eng">We use eyes to see.</div></div></td><td>身體部位功能</td></tr>
+</tbody>
+</table>
+<div class="tip yellow">
+<strong>今日背誦優先順序：</strong>
+      先背 1、3、4、5、8、9。這六句最容易在曼谷生活中直接用到：找東西、請人幫拿、外送放置、公寓包裹、按摩 / 看醫生表達身體不舒服。
+    </div>
+</section><section class="tab-content" id="favorites"><h2>♥｜收藏字卡</h2><p class="favorites-intro">收藏會儲存在目前瀏覽器。點 Vocabulary 表格右側的「♡ 收藏」即可加入。</p><div class="favorites-list" id="favoritesList"></div></section>
+</div>
+<script>
+  function openTab(event, tabId) {
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+    contents.forEach(content => content.classList.remove('active'));
+    buttons.forEach(button => button.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+
+// ── TTS ──────────────────────────────────────────────
+let thaiVoice = null;
+let activBtn  = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  thaiVoice = voices.find(v => v.lang === 'th-TH') ||
+              voices.find(v => v.lang.startsWith('th')) ||
+              null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function isCollocationPill(btn) {
+  return btn && btn.classList && (
+    btn.classList.contains('audio-pill') ||
+    btn.classList.contains('collocation-pill') ||
+    btn.classList.contains('colloc-chip')
+  );
+}
+
+function resetSpeakButton(btn) {
+  if (!btn) return;
+  btn.classList.remove('speaking');
+  if (!isCollocationPill(btn)) btn.textContent = '🔊';
+}
+
+function markSpeakButton(btn) {
+  if (!btn) return;
+  btn.classList.add('speaking');
+  if (!isCollocationPill(btn)) btn.textContent = '⏸';
+}
+
+function speakThai(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+  if (activBtn === btn && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    resetSpeakButton(btn);
+    activBtn = null;
+    return;
+  }
+  speechSynthesis.cancel();
+  if (activBtn) resetSpeakButton(activBtn);
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang  = 'th-TH';
+  utter.rate  = 0.85;
+  utter.pitch = 1.0;
+  if (thaiVoice) utter.voice = thaiVoice;
+  utter.onstart = () => {
+    markSpeakButton(btn);
+    activBtn = btn;
+  };
+  utter.onend = utter.onerror = () => {
+    resetSpeakButton(btn);
+    activBtn = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.audio-pill, .collocation-pill, .colloc-chip').forEach(pill => {
+    if (!pill.dataset.thai) {
+      const thaiEl = pill.querySelector('.pill-thai, .thai');
+      if (thaiEl) pill.dataset.thai = thaiEl.textContent.trim();
+    }
+    pill.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(pill.dataset.thai || pill.textContent.trim(), pill);
+    });
+  });
+
+  document.querySelectorAll('div.thai').forEach(el => {
+    if (el.closest('.audio-pill, .collocation-pill, .colloc-chip, .collocation-pills, .colloc-cell')) return;
+    if (el.querySelector('.speak-btn')) return;
+    const rawText = el.textContent.trim();
+    if (!rawText) return;
+    const span = document.createElement('span');
+    span.className = 'thai-text';
+    span.textContent = rawText;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '🔊';
+    btn.title = '唸出泰文';
+    btn.setAttribute('aria-label', '播放發音');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(rawText, btn);
+    });
+    el.textContent = '';
+    el.appendChild(span);
+    el.appendChild(btn);
+  });
+});
+</script>
+<script>
+(function () {
+  function speakText(text, el) {
+    if (!text || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.audio-pill.speaking, .colloc-chip.speaking').forEach(function (node) {
+      node.classList.remove('speaking');
+    });
+    if (el) el.classList.add('speaking');
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.82;
+    utterance.onend = function () { if (el) el.classList.remove('speaking'); };
+    utterance.onerror = function () { if (el) el.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  window.playCollocationThai = function (el) {
+    speakText(el && el.dataset ? el.dataset.thai : '', el);
+  };
+
+  document.addEventListener('click', function (event) {
+    var pill = event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var pill = event.target.closest && event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+})();
+</script>
+<script id="thai-book2-dailynotes-favorites-core">
+/* Daily Notes-style favorites: fixed card fields + explicit per-row data. */
+(function () {
+  const key = 'thaiBook2_day8_favorites';
+  const list = document.getElementById('favoritesList');
+
+  function idOf(f) {
+    return [f.thai || '', f.rom || '', f.eng || ''].join('\u241f');
+  }
+
+  function itemFromButton(btn) {
+    return {
+      thai: btn.dataset.thai || '',
+      rom: btn.dataset.rom || '',
+      eng: btn.dataset.eng || '',
+      cat: btn.dataset.cat || '',
+      exThai: btn.dataset.exThai || '',
+      exRom: btn.dataset.exRom || '',
+      exEng: btn.dataset.exEng || '',
+      grammar: btn.dataset.grammar || '',
+      colloc: btn.dataset.colloc || ''
+    };
+  }
+
+  function getRegistry() {
+    const registry = new Map();
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      registry.set(idOf(item), item);
+    });
+    return registry;
+  }
+
+  function hydrateItem(item, registry) {
+    const base = registry.get(idOf(item)) || {};
+    return {
+      thai: item.thai || base.thai || '',
+      rom: item.rom || base.rom || '',
+      eng: item.eng || base.eng || '',
+      cat: item.cat || base.cat || '',
+      exThai: item.exThai || base.exThai || '',
+      exRom: item.exRom || base.exRom || '',
+      exEng: item.exEng || base.exEng || '',
+      grammar: item.grammar || base.grammar || '',
+      colloc: item.colloc || base.colloc || ''
+    };
+  }
+
+  function getFavs() {
+    let items = [];
+    try {
+      items = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      items = [];
+    }
+    const registry = getRegistry();
+    const hydrated = items.map(function (item) { return hydrateItem(item || {}, registry); });
+    const unique = [];
+    const seen = new Set();
+    hydrated.forEach(function (item) {
+      const id = idOf(item);
+      if (item.thai && !seen.has(id)) {
+        seen.add(id);
+        unique.push(item);
+      }
+    });
+    return unique;
+  }
+
+  function saveFavs(items) {
+    localStorage.setItem(key, JSON.stringify(items));
+  }
+
+  function categoryClass(category) {
+    const text = (category || '').toLowerCase();
+    if (text.includes('textbook')) return 'textbook';
+    if (text.includes('local')) return 'local';
+    if (text.includes('review')) return 'review';
+    if (text.includes('mistake')) return 'warn';
+    return 'practical';
+  }
+
+  function speak(text, button) {
+    if (!text) return;
+    if (typeof window.speakThai === 'function') {
+      window.speakThai(text, button);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.85;
+    if (button) button.classList.add('speaking');
+    utterance.onend = utterance.onerror = function () {
+      if (button) button.classList.remove('speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function makeAudioButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'speak-btn';
+    button.textContent = '🔊';
+    button.title = '唸出泰文';
+    button.setAttribute('aria-label', '播放發音');
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      speak(text, button);
+    });
+    return button;
+  }
+
+  function updateButtons() {
+    const ids = new Set(getFavs().map(idOf));
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      const active = ids.has(idOf(item));
+      btn.classList.toggle('is-favorite', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '★ 已收藏' : '♡ 收藏';
+    });
+  }
+
+  function renderFavorites() {
+    if (!list) return;
+    const favorites = getFavs();
+    list.innerHTML = '';
+
+    if (!favorites.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = '目前還沒有收藏字卡，點 Vocabulary 裡的「♡ 收藏」來加入。';
+      list.appendChild(empty);
+      return;
+    }
+
+    favorites.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'favorite-card';
+
+      const thai = document.createElement('div');
+      thai.className = 'favorite-thai';
+      thai.append(document.createTextNode(item.thai || ''));
+      thai.appendChild(makeAudioButton(item.thai || ''));
+
+      const rom = document.createElement('div');
+      rom.className = 'roman';
+      rom.textContent = item.rom || '';
+
+      const eng = document.createElement('div');
+      eng.className = 'eng';
+      eng.textContent = item.eng || '';
+
+      const category = document.createElement('div');
+      category.className = 'favorite-category';
+      const tag = document.createElement('span');
+      tag.className = 'label ' + categoryClass(item.cat);
+      tag.textContent = item.cat || 'Vocabulary';
+      category.appendChild(tag);
+
+      const example = document.createElement('div');
+      example.className = 'favorite-example';
+      const exampleTitle = document.createElement('div');
+      exampleTitle.className = 'favorite-example-title';
+      exampleTitle.textContent = 'Example';
+      example.appendChild(exampleTitle);
+
+      const exampleThai = document.createElement('div');
+      exampleThai.className = 'thai';
+      exampleThai.append(document.createTextNode(item.exThai || '—'));
+      if (item.exThai) exampleThai.appendChild(makeAudioButton(item.exThai));
+      example.appendChild(exampleThai);
+
+      const exampleRom = document.createElement('div');
+      exampleRom.className = 'roman';
+      exampleRom.textContent = item.exRom || '';
+      example.appendChild(exampleRom);
+
+      const exampleEng = document.createElement('div');
+      exampleEng.className = 'eng';
+      exampleEng.textContent = item.exEng || '';
+      example.appendChild(exampleEng);
+
+      const expand = buildExpandSection(item);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-fav';
+      remove.textContent = '移除收藏';
+      remove.addEventListener('click', function () {
+        const updated = getFavs().filter(function (fav) { return idOf(fav) !== idOf(item); });
+        saveFavs(updated);
+        renderFavorites();
+        updateButtons();
+      });
+
+      card.append(thai, rom, eng, category, example);
+      if (expand) card.appendChild(expand);
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  function buildExpandSection(item) {
+    let collocList = [];
+    try { collocList = JSON.parse(item.colloc || '[]'); } catch (e) { collocList = []; }
+    const hasGrammar = !!(item.grammar && item.grammar.trim());
+    if (!hasGrammar && !collocList.length) return null;
+
+    const details = document.createElement('details');
+    details.className = 'fav-expand';
+    const summary = document.createElement('summary');
+    summary.textContent = '展開更多：用法 / 搭配詞';
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'fav-expand-body';
+
+    if (hasGrammar) {
+      const sec = document.createElement('div');
+      sec.className = 'fav-expand-section';
+      const title = document.createElement('div');
+      title.className = 'fav-expand-title';
+      title.textContent = 'Usage';
+      sec.appendChild(title);
+      const text = document.createElement('div');
+      text.className = 'fav-expand-usage';
+      text.innerHTML = item.grammar;
+      sec.appendChild(text);
+      body.appendChild(sec);
+    }
+
+    if (collocList.length) {
+      const sec2 = document.createElement('div');
+      sec2.className = 'fav-expand-section';
+      const title2 = document.createElement('div');
+      title2.className = 'fav-expand-title';
+      title2.textContent = 'Collocations';
+      sec2.appendChild(title2);
+      const pillWrap = document.createElement('div');
+      pillWrap.className = 'fav-expand-colloc';
+      collocList.forEach(function (c) {
+        const chip = document.createElement('span');
+        chip.className = 'colloc-chip';
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.dataset.thai = c.thai || '';
+        const t = document.createElement('span');
+        t.className = 'thai';
+        t.textContent = c.thai || '';
+        chip.appendChild(t);
+        if (c.en) {
+          const en = document.createElement('span');
+          en.className = 'en-colloc';
+          en.textContent = c.en;
+          chip.appendChild(en);
+        }
+        pillWrap.appendChild(chip);
+      });
+      sec2.appendChild(pillWrap);
+      body.appendChild(sec2);
+    }
+
+    details.appendChild(body);
+    return details;
+  }
+
+  function toggleFavorite(btn) {
+    const item = itemFromButton(btn);
+    if (!item.thai) return;
+    const favorites = getFavs();
+    const id = idOf(item);
+    const index = favorites.findIndex(function (fav) { return idOf(fav) === id; });
+    if (index >= 0) favorites.splice(index, 1);
+    else favorites.push(item);
+    saveFavs(favorites);
+    updateButtons();
+    renderFavorites();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavorite(btn);
+      });
+    });
+    const hydrated = getFavs();
+    if (hydrated.length) saveFavs(hydrated);
+    updateButtons();
+    renderFavorites();
+  });
+})();
+</script></body>
+</html>

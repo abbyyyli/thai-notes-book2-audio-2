@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Book 2｜Day 2 Study Guide</title>
+<style>
+    :root {
+      --text: var(--color-text-primary, #1f2937);
+      --muted: #6b7280;
+      --line: rgba(107,114,128,.28);
+      --card: rgba(255,255,255,.72);
+      --orange: #f97316;
+      --orange-soft: rgba(249,115,22,.13);
+      --green: #16a34a;
+      --green-soft: rgba(22,163,74,.13);
+      --blue: #2563eb;
+      --blue-soft: rgba(37,99,235,.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124,58,237,.12);
+      --yellow-soft: rgba(234,179,8,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      padding: 28px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(249,115,22,.10), rgba(22,163,74,.08), rgba(37,99,235,.06));
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+    h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 28px; font-size: 18px; }
+    h4 { margin: 18px 0 8px; font-size: 15px; }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 10px;
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.45);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .tab-btn {
+      border: .5px solid var(--line);
+      background: rgba(255,255,255,.65);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); background: rgba(249,250,251,.95); }
+
+    .tab-btn.active {
+      border-color: rgba(249,115,22,.55);
+      background: var(--orange-soft);
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 24px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.52);
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .label {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .label.textbook { background: var(--orange-soft); color: #c2410c; border: .5px solid rgba(249,115,22,.3); }
+    .label.local { background: var(--green-soft); color: #15803d; border: .5px solid rgba(22,163,74,.3); }
+    .label.review { background: var(--blue-soft); color: #1d4ed8; border: .5px solid rgba(37,99,235,.3); }
+    .label.warn { background: var(--red-soft); color: #b91c1c; border: .5px solid rgba(220,38,38,.3); }
+    .label.practical { background: var(--yellow-soft); color: #854d0e; border: .5px solid rgba(234,179,8,.35); }
+
+    .thai { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+    .roman { color: #6b7280; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .eng { font-size: 13px; color: var(--text); }
+
+    .triad { display: grid; gap: 2px; margin: 4px 0; }
+    .triad .thai::before { content: none; }
+    .triad .roman::before { content: none; }
+    .triad .eng::before { content: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: .5px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: rgba(243,244,246,.72); font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(249,250,251,.55); }
+
+    .tip {
+      border-left: 4px solid var(--green);
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .tip.orange { border-left-color: var(--orange); background: var(--orange-soft); }
+    .tip.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .tip.red { border-left-color: var(--red); background: var(--red-soft); }
+    .tip.yellow { border-left-color: #eab308; background: var(--yellow-soft); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      border: .5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .bubble-wrap { display: grid; gap: 10px; margin: 14px 0 24px; }
+
+    .bubble {
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 15px;
+      max-width: 84%;
+      background: rgba(255,255,255,.72);
+    }
+
+    .bubble.a { justify-self: start; border-left: 5px solid var(--blue); }
+    .bubble.b { justify-self: end; border-right: 5px solid var(--green); }
+
+    .speaker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .speaker.a { background: var(--blue-soft); color: #1d4ed8; }
+    .speaker.b { background: var(--green-soft); color: #15803d; }
+
+    .pattern {
+      padding: 12px;
+      border: .5px dashed rgba(107,114,128,.45);
+      border-radius: 12px;
+      background: rgba(255,255,255,.5);
+      margin: 12px 0;
+    }
+
+    .classifier-chip {
+      display: inline-block;
+      border: .5px solid rgba(124,58,237,.3);
+      background: var(--purple-soft);
+      color: #5b21b6;
+      padding: 3px 9px;
+      border-radius: 9px;
+      font-weight: 800;
+      margin: 2px 4px 2px 0;
+    }
+
+    details {
+      border: .5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.45);
+    }
+
+    summary { cursor: pointer; font-weight: 700; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+        .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: .5px solid rgba(37,99,235,.3);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all .15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+    .speak-btn:hover {
+      background: rgba(37,99,235,.22);
+      transform: scale(1.12);
+    }
+    .speak-btn.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.4);
+      color: #c2410c;
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.18); }
+    }
+    div.thai {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .thai-text { flex: 1; }
+
+
+
+    /* Collocations audio pills: Thai + English only */
+    .collocation-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+    }
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(22,163,74,.10);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 9px;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: all .15s ease;
+      font: inherit;
+      text-align: left;
+    }
+    .audio-pill:hover {
+      background: rgba(22,163,74,.16);
+      transform: translateY(-1px);
+    }
+    .audio-pill .pill-thai {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: var(--text);
+    }
+    .audio-pill .pill-eng {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .audio-pill.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.35);
+    }
+
+@media (max-width: 720px) {
+      body { padding: 14px; }
+      .tab-content { padding: 16px; }
+      table { font-size: 13px; }
+      .bubble { max-width: 100%; }
+    }
+  
+
+    /* ── ch1-19 clean triad + collocation pill patch ───────── */
+    .triad .thai::before,
+    .triad .roman::before,
+    .triad .eng::before { content: none !important; }
+
+    .collocation-pills,
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+      margin: 4px 0;
+    }
+
+    .audio-pill,
+    .colloc-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(240,253,244,.78);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 5px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color .12s ease, border-color .12s ease;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: none !important;
+      font: inherit;
+    }
+
+    .audio-pill:hover,
+    .audio-pill:focus-visible,
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(220,252,231,.86);
+      border-color: rgba(22,163,74,.32);
+      transform: none !important;
+      animation: none !important;
+      outline: none;
+    }
+
+    .audio-pill.speaking,
+    .colloc-chip.speaking {
+      background: rgba(220,252,231,.96) !important;
+      border-color: rgba(22,163,74,.38) !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill::before,
+    .audio-pill::after,
+    .colloc-chip::before,
+    .colloc-chip::after {
+      content: none !important;
+    }
+
+    .audio-pill .pill-thai,
+    .colloc-chip .thai {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .audio-pill .pill-eng,
+    .colloc-chip .en-colloc {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+  
+
+/* ── Daily Notes-style favorite cards ───────────────────────── */
+#favorites .favorites-intro{
+  color:var(--muted);
+  margin:0 0 14px;
+  font-size:13px;
+}
+.favorite-card{
+  position:relative;
+  border:.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  background:var(--card);
+  box-shadow:0 8px 20px rgba(0,0,0,.035);
+}
+.favorite-card .favorite-thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0 0 2px;
+  color:var(--text);
+  font-family:"Noto Sans Thai","Tahoma",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:1.35;
+}
+.favorite-card > .roman,
+.favorite-card > .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .favorite-category{
+  margin:10px 0 0;
+}
+.favorite-card .favorite-category .label{
+  font-size:11px;
+}
+.favorite-example{
+  margin-top:12px;
+  padding:11px;
+  border:.5px dashed var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.46);
+}
+.favorite-example-title{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.favorite-example .thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+}
+.favorite-example .roman,
+.favorite-example .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .remove-fav{
+  margin-top:12px;
+}
+.fav-expand{
+  margin-top:12px;
+  border:.5px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:rgba(255,255,255,.32);
+}
+.fav-expand > summary{
+  cursor:pointer;
+  list-style:none;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  user-select:none;
+}
+.fav-expand > summary::-webkit-details-marker{ display:none; }
+.fav-expand > summary::before{ content:"▸ "; }
+.fav-expand[open] > summary::before{ content:"▾ "; }
+.fav-expand-body{
+  padding:2px 12px 12px;
+}
+.fav-expand-section{ margin-top:10px; }
+.fav-expand-section:first-child{ margin-top:0; }
+.fav-expand-title{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:5px;
+}
+.fav-expand-usage{ font-size:13px; line-height:1.6; }
+.fav-expand-colloc{ display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+<style id="thai-book2-dailynotes-favorites">
+/* ── Fixed Daily Notes-style Favorites (Book 2) ── */
+#vocab .vocab-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0 24px; }
+#vocab .vocab-scroll table { min-width: 1040px; margin: 0; table-layout: fixed; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width: 11%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width: 21%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width: 17%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width: 7%; min-width: 104px; }
+.favorite-col,.fav-cell { text-align:center !important; vertical-align:middle !important; white-space:nowrap; }
+.fav-btn{border:.5px solid rgba(220,38,38,.30);border-radius:999px;padding:6px 10px;background:rgba(220,38,38,.07);color:#b91c1c;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.16s ease}
+.fav-btn:hover{background:rgba(220,38,38,.14);transform:translateY(-1px)}
+.fav-btn.is-favorite{background:rgba(234,179,8,.16);border-color:rgba(202,138,4,.40);color:#854d0e}
+#favorites .favorites-intro{color:var(--muted);font-size:13px;margin-bottom:14px}
+.favorites-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.favorites-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.favorites-list{grid-template-columns:1fr}}
+.favorite-card{position:relative;border:.5px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.favorite-card .favorite-thai{font-size:20px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.favorite-card .roman{display:block;margin-bottom:2px}.favorite-card .eng{display:block}
+.favorite-category{margin-top:8px}.favorite-example{margin-top:10px;padding:10px;border:.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+.favorite-example-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.remove-fav{margin-top:12px;border:.5px solid rgba(220,38,38,.28);border-radius:999px;background:transparent;color:#b91c1c;padding:5px 9px;cursor:pointer;font:inherit;font-size:12px}
+.empty-state{border:.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.35)}
+.classifier-note{margin-top:7px;padding-top:7px;border-top:.5px dashed var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:720px){#vocab .vocab-scroll table{min-width:980px}.fav-btn{padding:5px 8px}}
+</style><style id="lecture-clean-layout-style">
+/* ── Lecture layout cleanup ────────────────────────────────── */
+#vocab .vocab-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:12px 0 24px;
+  border-radius:12px;
+}
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:900px;
+  margin:0;
+  table-layout:fixed;
+}
+#vocab .vocab-scroll th,
+#vocab .vocab-scroll td { padding:8px 9px; overflow-wrap:anywhere; word-break:normal; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width:21%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width:10%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width:20%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width:15%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width:22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width:12%; min-width:96px; }
+#vocab .vocab-triad-header { white-space:normal; line-height:1.35; }
+#vocab .roman, #vocab .eng { overflow-wrap:anywhere; }
+#vocab .vocab-group-title {
+  margin:30px 0 8px;
+  padding-top:18px;
+  border-top:.5px solid var(--line);
+  font-size:17px;
+}
+#vocab .vocab-group-title:first-of-type { border-top:0; padding-top:0; }
+#supplement .supplement-section {
+  margin:26px 0 0;
+  padding-top:24px;
+  border-top:.5px solid var(--line);
+}
+#supplement .supplement-section:first-of-type { margin-top:0; padding-top:0; border-top:0; }
+#supplement .supplement-section-title {
+  margin:0 0 14px;
+  padding:0 0 8px;
+  font-size:18px;
+  border-bottom:.5px solid var(--line);
+}
+#supplement .supplement-section > h3:not(.supplement-section-title) { margin-top:22px; }
+#supplement .supplement-table-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:14px 0 22px;
+  border-radius:12px;
+}
+#supplement .supplement-table-scroll table { min-width:720px; margin:0; }
+#supplement .supplement-review-section { background:rgba(37,99,235,.035); border-radius:14px; padding:18px; }
+#supplement .supplement-review-section .supplement-section-title { margin-top:0; }
+@media(max-width:720px){
+  #vocab .vocab-scroll table { min-width:860px !important; }
+  #vocab .vocab-scroll th, #vocab .vocab-scroll td { padding:8px; }
+  #supplement .supplement-section { padding-top:20px; }
+}
+</style>
+<style id="vocab-column-balance-final">
+/* Vocabulary column balance｜preserve original lesson emphasis on Collocations */
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+}
+/* Thai / Romanization / English */
+#vocab .vocab-scroll th:nth-child(1),
+#vocab .vocab-scroll td:nth-child(1) { width:20%; }
+/* Category */
+#vocab .vocab-scroll th:nth-child(2),
+#vocab .vocab-scroll td:nth-child(2) { width:9%; }
+/* Grammar Notes */
+#vocab .vocab-scroll th:nth-child(3),
+#vocab .vocab-scroll td:nth-child(3) { width:17%; }
+/* Collocations — intentionally the widest learning column */
+#vocab .vocab-scroll th:nth-child(4),
+#vocab .vocab-scroll td:nth-child(4) { width:28%; }
+/* Example Sentence */
+#vocab .vocab-scroll th:nth-child(5),
+#vocab .vocab-scroll td:nth-child(5) { width:18%; }
+/* Favorite — compact utility column only */
+#vocab .vocab-scroll th:nth-child(6),
+#vocab .vocab-scroll td:nth-child(6) { width:8%; min-width:90px; }
+#vocab .favorite-col,
+#vocab .fav-cell { padding-left:7px !important; padding-right:7px !important; }
+#vocab .fav-btn { padding:5px 8px; font-size:11.5px; }
+@media (max-width:720px){
+  #vocab .vocab-scroll table { min-width:1120px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="hero">
+<h1>Thai Book 2｜Day 2 學習指南</h1>
+<p class="subtitle">主題：正在做什麼、ให้ 的多種用法、家事清潔、自己做、一天時段、比較級/最高級</p>
+<p>
+<span class="label textbook">Textbook-based</span>
+<span class="label local">Supplement / Local usage</span>
+<span class="label practical">Practical Usage</span>
+<span class="label review">Review</span>
+<span class="label warn">Common mistake</span>
+</p>
+</section>
+<nav class="tabs">
+
+
+
+
+
+
+
+
+<button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button><button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button><button class="tab-btn" onclick="openTab(event, 'classifiers')" type="button">Classifiers</button><button class="tab-btn" onclick="openTab(event, 'supplement')" type="button">Supplement</button><button class="tab-btn" onclick="openTab(event, 'structures')">Structures</button><button class="tab-btn" onclick="openTab(event, 'street')">Textbook vs Street</button><button class="tab-btn" onclick="openTab(event, 'bangkok')">Bangkok Expansion</button><button class="tab-btn" onclick="openTab(event, 'dialogues')">Dialogues</button><button class="tab-btn" onclick="openTab(event, 'mistakes')">Mistakes</button><button class="tab-btn" onclick="openTab(event, 'practice')">Practice</button><button class="tab-btn" onclick="openTab(event, 'top10')" type="button">Top 10</button><button aria-label="收藏" class="tab-btn" id="favoritesTab" onclick="openTab(event, 'favorites')" title="收藏" type="button">♥</button></nav>
+<section class="tab-content active" id="overview">
+<h2>Lesson Overview</h2>
+<p>
+<span class="label textbook">Textbook-based</span>
+      Day 2 有三條主線。第一條是「正在做什麼」：
+      <span class="thai">กำลัง...อยู่</span> / <span class="roman">gam-lang...yùu</span> / <span class="eng">be doing...right now</span>，
+      例如正在開車、正在讀書、正在做飯。第二條是 <span class="thai">ให้</span> / <span class="roman">hâi</span> / <span class="eng">give / for / let / make</span> 的多種用法。第三條是家事清潔與比較級：誰幫你做家事、你自己做嗎、什麼時候洗衣服、A 和 B 哪個比較乾淨/難/累、哪個最……。
+    </p>
+<div class="cards">
+<div class="card">
+<div class="mini-title">Doing right now</div>
+<div class="triad">
+<div class="thai">คุณกำลังทำอะไรอยู่คะ</div>
+<div class="roman">khun gam-lang tham à-rai yùu khá</div>
+<div class="eng">What are you doing right now?</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">For someone</div>
+<div class="triad">
+<div class="thai">พ่อครัวทำอาหารให้ฉันค่ะ</div>
+<div class="roman">phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ</div>
+<div class="eng">The chef cooks food for me.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">By myself</div>
+<div class="triad">
+<div class="thai">ฉันทำงานบ้านเองค่ะ</div>
+<div class="roman">chǎn tham-ngaan-bâan eeng khâ</div>
+<div class="eng">I do housework by myself.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Comparison</div>
+<div class="triad">
+<div class="thai">เรียนภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div>
+<div class="roman">riian phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div>
+<div class="eng">Studying Thai is harder than English.</div>
+</div>
+</div>
+</div>
+<div class="tip orange">
+<strong>Review：</strong>
+      第一冊 Day 18 已經學過 <span class="thai">ให้</span> / <span class="roman">hâi</span> / <span class="eng">give / for</span>，例如「送禮給某人、幫某人做某事」。第二冊 Day 2 把 <span class="thai">ให้</span> 擴大成 4 種結構：給、為某人做、讓某人做、使結果變得……。
+    </div>
+<div class="tip">
+<strong>Bangkok Practical Focus：</strong>
+      這課很適合用在：朋友問你現在在做什麼、室友/男友分工做家事、請打掃阿姨清潔房間、問飯店能不能幫忙擦桌子、說自己做家事、比較 BTS/MRT 哪個方便、比較泰文/英文哪個難。
+    </div>
+</section>
+<section class="tab-content" id="vocab">
+<h2>Vocabulary Table</h2>
+<h3>Actions &amp; Current Activity</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">กำลัง</div><div class="roman">gam-lang</div><div class="eng">currently / be in the process of</div></div></td><td>Aspect marker</td><td>放在動詞前面，表示「正在」。常和 <span class="thai">อยู่</span> 搭配。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กำลังอ่าน" role="button" tabindex="0"><span class="thai">กำลังอ่าน</span><span class="en-colloc">currently reading</span></span><span class="colloc-chip" data-thai="กำลังทำ" role="button" tabindex="0"><span class="thai">กำลังทำ</span><span class="en-colloc">doing</span></span><span class="colloc-chip" data-thai="กำลังขับ" role="button" tabindex="0"><span class="thai">กำลังขับ</span><span class="en-colloc">driving</span></span></div></td><td><div class="triad"><div class="thai">ฉันกำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">chǎn gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">I am reading a book right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Aspect marker" data-colloc='[{"thai": "กำลังอ่าน", "en": "currently reading"}, {"thai": "กำลังทำ", "en": "doing"}, {"thai": "กำลังขับ", "en": "driving"}]' data-eng="currently / be in the process of" data-ex-eng="I am reading a book right now." data-ex-rom="chǎn gam-lang àan nǎng-sʉ̌ʉ yùu khâ" data-ex-thai="ฉันกำลังอ่านหนังสืออยู่ค่ะ" data-grammar='放在動詞前面，表示「正在」。常和 &lt;span class="thai"&gt;อยู่&lt;/span&gt; 搭配。' data-rom="gam-lang" data-thai="กำลัง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">อยู่</div><div class="roman">yùu</div><div class="eng">be located / currently doing</div></div></td><td>Aspect / state</td><td><span class="label review">Review</span> 以前學過「在」。這課用在句尾，表示動作正在進行。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กำลัง...อยู่" role="button" tabindex="0"><span class="thai">กำลัง...อยู่</span><span class="en-colloc">be doing...right now</span></span></div></td><td><div class="triad"><div class="thai">เขากำลังขับรถอยู่ค่ะ</div><div class="roman">khǎo gam-lang khàp rót yùu khâ</div><div class="eng">He is driving right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Aspect / state" data-colloc='[{"thai": "กำลัง...อยู่", "en": "be doing...right now"}]' data-eng="be located / currently doing" data-ex-eng="He is driving right now." data-ex-rom="khǎo gam-lang khàp rót yùu khâ" data-ex-thai="เขากำลังขับรถอยู่ค่ะ" data-grammar='&lt;span class="label review"&gt;Review&lt;/span&gt; 以前學過「在」。這課用在句尾，表示動作正在進行。' data-rom="yùu" data-thai="อยู่" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">อ่านหนังสือ</div><div class="roman">àan nǎng-sʉ̌ʉ</div><div class="eng">read a book / study</div></div></td><td>Action</td><td>字面是讀書，也常表示念書。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กำลังอ่านหนังสือ" role="button" tabindex="0"><span class="thai">กำลังอ่านหนังสือ</span><span class="en-colloc">reading</span></span></div></td><td><div class="triad"><div class="thai">เด็กกำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">dèk gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">The child is reading a book right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action" data-colloc='[{"thai": "กำลังอ่านหนังสือ", "en": "reading"}]' data-eng="read a book / study" data-ex-eng="The child is reading a book right now." data-ex-rom="dèk gam-lang àan nǎng-sʉ̌ʉ yùu khâ" data-ex-thai="เด็กกำลังอ่านหนังสืออยู่ค่ะ" data-grammar="字面是讀書，也常表示念書。" data-rom="àan nǎng-sʉ̌ʉ" data-thai="อ่านหนังสือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ขับรถ</div><div class="roman">khàp rót</div><div class="eng">drive a car</div></div></td><td>Action / transport</td><td><span class="label review">Review</span> Day 1 已學交通動詞。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กำลังขับรถ" role="button" tabindex="0"><span class="thai">กำลังขับรถ</span><span class="en-colloc">driving right now</span></span></div></td><td><div class="triad"><div class="thai">เขากำลังขับรถอยู่ค่ะ</div><div class="roman">khǎo gam-lang khàp rót yùu khâ</div><div class="eng">He is driving right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action / transport" data-colloc='[{"thai": "กำลังขับรถ", "en": "driving right now"}]' data-eng="drive a car" data-ex-eng="He is driving right now." data-ex-rom="khǎo gam-lang khàp rót yùu khâ" data-ex-thai="เขากำลังขับรถอยู่ค่ะ" data-grammar='&lt;span class="label review"&gt;Review&lt;/span&gt; Day 1 已學交通動詞。' data-rom="khàp rót" data-thai="ขับรถ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทำอาหาร</div><div class="roman">tham aa-hǎan</div><div class="eng">cook / make food</div></div></td><td>Action / food</td><td><span class="thai">ทำ</span> = make/do；<span class="thai">อาหาร</span> = food。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กำลังทำอาหาร" role="button" tabindex="0"><span class="thai">กำลังทำอาหาร</span><span class="en-colloc">cooking now</span></span><span class="colloc-chip" data-thai="ทำอาหารให้ฉัน" role="button" tabindex="0"><span class="thai">ทำอาหารให้ฉัน</span><span class="en-colloc">cook for me</span></span></div></td><td><div class="triad"><div class="thai">พ่อครัวกำลังทำอาหารอยู่ค่ะ</div><div class="roman">phɔ̂ɔ-khrua gam-lang tham aa-hǎan yùu khâ</div><div class="eng">The chef is cooking right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Action / food" data-colloc='[{"thai": "กำลังทำอาหาร", "en": "cooking now"}, {"thai": "ทำอาหารให้ฉัน", "en": "cook for me"}]' data-eng="cook / make food" data-ex-eng="The chef is cooking right now." data-ex-rom="phɔ̂ɔ-khrua gam-lang tham aa-hǎan yùu khâ" data-ex-thai="พ่อครัวกำลังทำอาหารอยู่ค่ะ" data-grammar='&lt;span class="thai"&gt;ทำ&lt;/span&gt; = make/do；&lt;span class="thai"&gt;อาหาร&lt;/span&gt; = food。' data-rom="tham aa-hǎan" data-thai="ทำอาหาร" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>People &amp; Places</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">พ่อครัว</div><div class="roman">phɔ̂ɔ-khrua</div><div class="eng">male cook / chef</div></div></td><td>Person / job</td><td><span class="thai">ครัว</span> = kitchen；<span class="thai">พ่อครัว</span> 是男廚師。</td><td></td><td><div class="triad"><div class="thai">พ่อครัวทำอาหารให้ฉันค่ะ</div><div class="roman">phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ</div><div class="eng">The chef cooks food for me.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Person / job" data-eng="male cook / chef" data-ex-eng="The chef cooks food for me." data-ex-rom="phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ" data-ex-thai="พ่อครัวทำอาหารให้ฉันค่ะ" data-grammar='&lt;span class="thai"&gt;ครัว&lt;/span&gt; = kitchen；&lt;span class="thai"&gt;พ่อครัว&lt;/span&gt; 是男廚師。' data-rom="phɔ̂ɔ-khrua" data-thai="พ่อครัว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">แม่ครัว</div><div class="roman">mɛ̂ɛ-khrua</div><div class="eng">female cook / chef</div></div></td><td>Person / job</td><td>女廚師、煮飯阿姨也可以這樣說。</td><td></td><td><div class="triad"><div class="thai">แม่ครัวกำลังทำอาหารอยู่ค่ะ</div><div class="roman">mɛ̂ɛ-khrua gam-lang tham aa-hǎan yùu khâ</div><div class="eng">The female cook is cooking right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Person / job" data-eng="female cook / chef" data-ex-eng="The female cook is cooking right now." data-ex-rom="mɛ̂ɛ-khrua gam-lang tham aa-hǎan yùu khâ" data-ex-thai="แม่ครัวกำลังทำอาหารอยู่ค่ะ" data-grammar="女廚師、煮飯阿姨也可以這樣說。" data-rom="mɛ̂ɛ-khrua" data-thai="แม่ครัว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ห้องครัว</div><div class="roman">hɔ̂ng-khrua</div><div class="eng">kitchen room</div></div></td><td>Place</td><td>正式/完整說法，房間 + 廚房。</td><td></td><td><div class="triad"><div class="thai">แม่อยู่ในห้องครัวค่ะ</div><div class="roman">mɛ̂ɛ yùu nai hɔ̂ng-khrua khâ</div><div class="eng">Mom is in the kitchen.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Place" data-eng="kitchen room" data-ex-eng="Mom is in the kitchen." data-ex-rom="mɛ̂ɛ yùu nai hɔ̂ng-khrua khâ" data-ex-thai="แม่อยู่ในห้องครัวค่ะ" data-grammar="正式/完整說法，房間 + 廚房。" data-rom="hɔ̂ng-khrua" data-thai="ห้องครัว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ครัว</div><div class="roman">khrua</div><div class="eng">kitchen</div></div></td><td>Place</td><td>比 <span class="thai">ห้องครัว</span> 短，生活中很常用。</td><td></td><td><div class="triad"><div class="thai">อยู่ในครัวค่ะ</div><div class="roman">yùu nai khrua khâ</div><div class="eng">I’m in the kitchen.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Place" data-eng="kitchen" data-ex-eng="I’m in the kitchen." data-ex-rom="yùu nai khrua khâ" data-ex-thai="อยู่ในครัวค่ะ" data-grammar='比 &lt;span class="thai"&gt;ห้องครัว&lt;/span&gt; 短，生活中很常用。' data-rom="khrua" data-thai="ครัว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">พนักงาน</div><div class="roman">phá-nák-ngaan</div><div class="eng">employee / staff</div></div></td><td>Person / work</td><td>教材用於「員工工作得好」。</td><td></td><td><div class="triad"><div class="thai">พนักงานทำงานดีค่ะ</div><div class="roman">phá-nák-ngaan tham-ngaan dii khâ</div><div class="eng">The staff work well.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Person / work" data-eng="employee / staff" data-ex-eng="The staff work well." data-ex-rom="phá-nák-ngaan tham-ngaan dii khâ" data-ex-thai="พนักงานทำงานดีค่ะ" data-grammar="教材用於「員工工作得好」。" data-rom="phá-nák-ngaan" data-thai="พนักงาน" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Adjectives &amp; States</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">สะอาด</div><div class="roman">sà-àat</div><div class="eng">clean</div></div></td><td>Adjective</td><td>教材對比 <span class="thai">สกปรก</span>。</td><td></td><td><div class="triad"><div class="thai">ห้องนี้สะอาดค่ะ</div><div class="roman">hɔ̂ng níi sà-àat khâ</div><div class="eng">This room is clean.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="clean" data-ex-eng="This room is clean." data-ex-rom="hɔ̂ng níi sà-àat khâ" data-ex-thai="ห้องนี้สะอาดค่ะ" data-grammar='教材對比 &lt;span class="thai"&gt;สกปรก&lt;/span&gt;。' data-rom="sà-àat" data-thai="สะอาด" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">สกปรก</div><div class="roman">sòk-gà-bpròk</div><div class="eng">dirty</div></div></td><td>Adjective</td><td>不要和英文 dirty 直覺混成髒亂；它是髒、不乾淨。</td><td></td><td><div class="triad"><div class="thai">พื้นสกปรกค่ะ</div><div class="roman">phʉ́ʉn sòk-gà-bpròk khâ</div><div class="eng">The floor is dirty.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="dirty" data-ex-eng="The floor is dirty." data-ex-rom="phʉ́ʉn sòk-gà-bpròk khâ" data-ex-thai="พื้นสกปรกค่ะ" data-grammar="不要和英文 dirty 直覺混成髒亂；它是髒、不乾淨。" data-rom="sòk-gà-bpròk" data-thai="สกปรก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ดี</div><div class="roman">dii</div><div class="eng">good / well</div></div></td><td>Adjective / adverb</td><td>可形容人/東西好，也可說工作做得好。</td><td></td><td><div class="triad"><div class="thai">พนักงานทำงานดีค่ะ</div><div class="roman">phá-nák-ngaan tham-ngaan dii khâ</div><div class="eng">The staff work well.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective / adverb" data-eng="good / well" data-ex-eng="The staff work well." data-ex-rom="phá-nák-ngaan tham-ngaan dii khâ" data-ex-thai="พนักงานทำงานดีค่ะ" data-grammar="可形容人/東西好，也可說工作做得好。" data-rom="dii" data-thai="ดี" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">แห้ง</div><div class="roman">hɛ̂ɛng</div><div class="eng">dry</div></div></td><td>Adjective</td><td>教材對比 <span class="thai">น้ำ</span>、<span class="thai">เปียก</span>、<span class="thai">ชื้น</span>。</td><td></td><td><div class="triad"><div class="thai">เสื้อแห้งแล้วค่ะ</div><div class="roman">sʉ̂a hɛ̂ɛng lɛ́ɛw khâ</div><div class="eng">The shirt is dry now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="dry" data-ex-eng="The shirt is dry now." data-ex-rom="sʉ̂a hɛ̂ɛng lɛ́ɛw khâ" data-ex-thai="เสื้อแห้งแล้วค่ะ" data-grammar='教材對比 &lt;span class="thai"&gt;น้ำ&lt;/span&gt;、&lt;span class="thai"&gt;เปียก&lt;/span&gt;、&lt;span class="thai"&gt;ชื้น&lt;/span&gt;。' data-rom="hɛ̂ɛng" data-thai="แห้ง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เปียก</div><div class="roman">bpìak</div><div class="eng">wet</div></div></td><td>Adjective</td><td>濕掉，例如衣服被雨淋濕。</td><td></td><td><div class="triad"><div class="thai">เสื้อเปียกค่ะ</div><div class="roman">sʉ̂a bpìak khâ</div><div class="eng">The shirt is wet.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="wet" data-ex-eng="The shirt is wet." data-ex-rom="sʉ̂a bpìak khâ" data-ex-thai="เสื้อเปียกค่ะ" data-grammar="濕掉，例如衣服被雨淋濕。" data-rom="bpìak" data-thai="เปียก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ชื้น</div><div class="roman">chʉ́ʉn</div><div class="eng">humid / damp</div></div></td><td>Adjective</td><td>形容天氣潮濕、衣服沒乾透、房間濕氣重。</td><td></td><td><div class="triad"><div class="thai">อากาศร้อนชื้นค่ะ</div><div class="roman">aa-gàat rɔ́ɔn chʉ́ʉn khâ</div><div class="eng">The weather is hot and humid.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="humid / damp" data-ex-eng="The weather is hot and humid." data-ex-rom="aa-gàat rɔ́ɔn chʉ́ʉn khâ" data-ex-thai="อากาศร้อนชื้นค่ะ" data-grammar="形容天氣潮濕、衣服沒乾透、房間濕氣重。" data-rom="chʉ́ʉn" data-thai="ชื้น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ยาก</div><div class="roman">yâak</div><div class="eng">difficult</div></div></td><td>Adjective</td><td>比較級常用：<span class="thai">ยากกว่า</span>。</td><td></td><td><div class="triad"><div class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div><div class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div><div class="eng">Thai is harder than English.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="difficult" data-ex-eng="Thai is harder than English." data-ex-rom="phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ" data-ex-thai="ภาษาไทยยากกว่าภาษาอังกฤษค่ะ" data-grammar='比較級常用：&lt;span class="thai"&gt;ยากกว่า&lt;/span&gt;。' data-rom="yâak" data-thai="ยาก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ง่าย</div><div class="roman">ngâai</div><div class="eng">easy</div></div></td><td>Adjective</td><td>教材對比 <span class="thai">ยาก</span>。</td><td></td><td><div class="triad"><div class="thai">ภาษาอังกฤษง่ายกว่าภาษาไทยค่ะ</div><div class="roman">phaa-sǎa ang-grìt ngâai gwàa phaa-sǎa thai khâ</div><div class="eng">English is easier than Thai.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="easy" data-ex-eng="English is easier than Thai." data-ex-rom="phaa-sǎa ang-grìt ngâai gwàa phaa-sǎa thai khâ" data-ex-thai="ภาษาอังกฤษง่ายกว่าภาษาไทยค่ะ" data-grammar='教材對比 &lt;span class="thai"&gt;ยาก&lt;/span&gt;。' data-rom="ngâai" data-thai="ง่าย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เหนื่อย</div><div class="roman">nʉ̀ai</div><div class="eng">tired / tiring</div></div></td><td>Adjective</td><td>可說人很累，也可說工作很累。</td><td></td><td><div class="triad"><div class="thai">ทำงานเหนื่อยมากค่ะ</div><div class="roman">tham-ngaan nʉ̀ai mâak khâ</div><div class="eng">Working is very tiring.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-eng="tired / tiring" data-ex-eng="Working is very tiring." data-ex-rom="tham-ngaan nʉ̀ai mâak khâ" data-ex-thai="ทำงานเหนื่อยมากค่ะ" data-grammar="可說人很累，也可說工作很累。" data-rom="nʉ̀ai" data-thai="เหนื่อย" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3 class="vocab-group-title">Core Chunks｜正在進行與「給／讓」</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">กำลัง...อยู่</div><div class="roman">gam-lang ... yùu</div><div class="eng">be doing ... right now</div></div></td><td>Core activity chunk</td><td>固定框架：กำลัง + 動詞 + อยู่。口語常可省略句尾 อยู่。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กำลังเรียน" role="button" tabindex="0"><span class="thai">กำลังเรียน</span><span class="en-colloc">be studying</span></span><span class="colloc-chip" data-thai="ทำอะไรอยู่" role="button" tabindex="0"><span class="thai">ทำอะไรอยู่</span><span class="en-colloc">what are you doing?</span></span></div></td><td><div class="triad"><div class="thai">ฉันกำลังเรียนอยู่ค่ะ</div><div class="roman">chǎn gam-lang riian yùu khâ</div><div class="eng">I am studying right now.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Core activity chunk" data-colloc='[{"thai": "กำลังเรียน", "en": "be studying"}, {"thai": "ทำอะไรอยู่", "en": "what are you doing?"}]' data-eng="be doing ... right now" data-ex-eng="I am reading a book right now." data-ex-rom="chǎn gam-lang àan nǎng-sʉ̌ʉ yùu khâ" data-ex-thai="ฉันกำลังอ่านหนังสืออยู่ค่ะ" data-example="ฉันกำลังเรียนอยู่ค่ะ|chǎn gam-lang riian yùu khâ|I am studying right now." data-grammar="固定框架：กำลัง + 動詞 + อยู่。口語常可省略句尾 อยู่。" data-rom="gam-lang ... yùu" data-thai="กำลัง...อยู่" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ให้</div><div class="roman">hâi</div><div class="eng">give; for; let; make</div></div></td><td>Core multi-use word</td><td>四種功能的完整拆解留在 Supplement；先把它當作本課必背核心字。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ให้ฉัน" role="button" tabindex="0"><span class="thai">ให้ฉัน</span><span class="en-colloc">for me / give me</span></span><span class="colloc-chip" data-thai="ทำให้" role="button" tabindex="0"><span class="thai">ทำให้</span><span class="en-colloc">do / make for</span></span></div></td><td><div class="triad"><div class="thai">แม่บ้านทำความสะอาดให้ฉันค่ะ</div><div class="roman">mɛ̂ɛ-bâan tham khwaam sà-àat hâi chǎn khâ</div><div class="eng">The housekeeper cleans for me.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Core multi-use word" data-colloc='[{"thai": "ให้ฉัน", "en": "for me / give me"}, {"thai": "ทำให้", "en": "do / make for"}]' data-eng="give; for; let; make" data-ex-eng="The chef cooks food for me." data-ex-rom="phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ" data-ex-thai="พ่อครัวทำอาหารให้ฉันค่ะ" data-example="แม่บ้านทำความสะอาดให้ฉันค่ะ|mɛ̂ɛ-bâan tham khwaam sà-àat hâi chǎn khâ|The housekeeper cleans for me." data-grammar="四種功能的完整拆解留在 Supplement；先把它當作本課必背核心字。" data-rom="hâi" data-thai="ให้" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทำ...ให้...</div><div class="roman">tham ... hâi ...</div><div class="eng">do ... for ...</div></div></td><td>Service chunk</td><td>動作 + ให้ + 人：替某人做某事。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ทำอาหารให้" role="button" tabindex="0"><span class="thai">ทำอาหารให้</span><span class="en-colloc">cook for</span></span><span class="colloc-chip" data-thai="ทำความสะอาดให้" role="button" tabindex="0"><span class="thai">ทำความสะอาดให้</span><span class="en-colloc">clean for</span></span></div></td><td><div class="triad"><div class="thai">พ่อครัวทำอาหารให้ฉันค่ะ</div><div class="roman">phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ</div><div class="eng">The chef cooks for me.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Service chunk" data-colloc='[{"thai": "ทำอาหารให้", "en": "cook for"}, {"thai": "ทำความสะอาดให้", "en": "clean for"}]' data-eng="do ... for ..." data-ex-eng="No one does it for me." data-ex-rom="mâi mii khrai tham hâi chǎn khâ" data-ex-thai="ไม่มีใครทำให้ฉันค่ะ" data-example="พ่อครัวทำอาหารให้ฉันค่ะ|phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ|The chef cooks for me." data-grammar="動作 + ให้ + 人：替某人做某事。" data-rom="tham ... hâi ..." data-thai="ทำ...ให้..." type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ให้ + คน + กริยา</div><div class="roman">hâi + khon + gà-ri-yaa</div><div class="eng">let / tell someone to do</div></div></td><td>Command chunk</td><td>給某人一個要做的動作；語氣與完整規則請看 Supplement。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ให้ลูกล้างจาน" role="button" tabindex="0"><span class="thai">ให้ลูกล้างจาน</span><span class="en-colloc">have the child wash dishes</span></span></div></td><td><div class="triad"><div class="thai">แม่ให้ลูกล้างจานค่ะ</div><div class="roman">mɛ̂ɛ hâi lûuk láang jaan khâ</div><div class="eng">The mother has the child wash dishes.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Command chunk" data-colloc='[{"thai": "ให้ลูกล้างจาน", "en": "have the child wash dishes"}]' data-eng="let / tell someone to do" data-ex-eng="The mother has the child wash dishes." data-ex-rom="mɛ̂ɛ hâi lûuk láang jaan khâ" data-ex-thai="แม่ให้ลูกล้างจานค่ะ" data-example="แม่ให้ลูกล้างจานค่ะ|mɛ̂ɛ hâi lûuk láang jaan khâ|The mother has the child wash dishes." data-grammar="給某人一個要做的動作；語氣與完整規則請看 Supplement。" data-rom="hâi + khon + gà-ri-yaa" data-thai="ให้ + คน + กริยา" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Housework Vocabulary</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ทำงานบ้าน</div><div class="roman">tham-ngaan-bâan</div><div class="eng">do housework</div></div></td><td>Housework</td><td>General<br/>總稱：做家事。</td><td>—</td><td><div class="triad"><div class="thai">ใครทำงานบ้านให้คุณคะ</div><div class="roman">khrai tham-ngaan-bâan hâi khun khá</div><div class="eng">Who does housework for you?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Housework" data-eng="do housework" data-ex-eng="The housekeeper does housework for us." data-ex-rom="mɛ̂ɛ-bâan tham-ngaan-bâan hâi rao khâ" data-ex-thai="แม่บ้านทำงานบ้านให้เราค่ะ" data-example="ใครทำงานบ้านให้คุณคะ|khrai tham-ngaan-bâan hâi khun khá|Who does housework for you?" data-grammar="General&lt;br/&gt;總稱：做家事。" data-rom="tham-ngaan-bâan" data-thai="ทำงานบ้าน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทำความสะอาด</div><div class="roman">tham khwaam sà-àat</div><div class="eng">clean / do cleaning</div></div></td><td>Cleaning</td><td>Room / house / condo<br/><span class="thai">ความ + adjective</span> 變成名詞：<span class="thai">สะอาด</span> clean → <span class="thai">ความสะอาด</span> cleanliness。</td><td>—</td><td><div class="triad"><div class="thai">แม่บ้านทำความสะอาดห้องให้ฉันค่ะ</div><div class="roman">mɛ̂ɛ-bâan tham khwaam sà-àat hɔ̂ng hâi chǎn khâ</div><div class="eng">The housekeeper cleans the room for me.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Cleaning" data-eng="clean / do cleaning" data-ex-eng="Could you please clean the room for me?" data-ex-rom="chûai tham khwaam sà-àat hɔ̂ng hâi nɔ̀i dâai mái khá" data-ex-thai="ช่วยทำความสะอาดห้องให้หน่อยได้ไหมคะ" data-example="แม่บ้านทำความสะอาดห้องให้ฉันค่ะ|mɛ̂ɛ-bâan tham khwaam sà-àat hɔ̂ng hâi chǎn khâ|The housekeeper cleans the room for me." data-grammar='Room / house / condo&lt;br/&gt;&lt;span class="thai"&gt;ความ + adjective&lt;/span&gt; 變成名詞：&lt;span class="thai"&gt;สะอาด&lt;/span&gt; clean → &lt;span class="thai"&gt;ความสะอาด&lt;/span&gt; cleanliness。' data-rom="tham khwaam sà-àat" data-thai="ทำความสะอาด" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กวาดบ้าน</div><div class="roman">gwàat bâan</div><div class="eng">sweep the house</div></div></td><td>Cleaning</td><td><div class="triad"><div class="thai">ไม้กวาด</div><div class="roman">mái-gwàat</div><div class="eng">broom</div></div><br/>也可說 <span class="thai">กวาดพื้น</span> / <span class="roman">gwàat phʉ́ʉn</span> / <span class="eng">sweep the floor</span>。</td><td>—</td><td><div class="triad"><div class="thai">ฉันกวาดพื้นตอนเช้าค่ะ</div><div class="roman">chǎn gwàat phʉ́ʉn dtɔɔn cháo khâ</div><div class="eng">I sweep the floor in the morning.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Cleaning" data-eng="sweep the house" data-ex-eng="I sweep the house in the morning." data-ex-rom="chǎn gwàat bâan dtɔɔn cháo khâ" data-ex-thai="ฉันกวาดบ้านตอนเช้าค่ะ" data-example="ฉันกวาดพื้นตอนเช้าค่ะ|chǎn gwàat phʉ́ʉn dtɔɔn cháo khâ|I sweep the floor in the morning." data-grammar='&lt;div class="triad"&gt;&lt;div class="thai"&gt;ไม้กวาด&lt;/div&gt;&lt;div class="roman"&gt;mái-gwàat&lt;/div&gt;&lt;div class="eng"&gt;broom&lt;/div&gt;&lt;/div&gt;&lt;br/&gt;也可說 &lt;span class="thai"&gt;กวาดพื้น&lt;/span&gt; / &lt;span class="roman"&gt;gwàat phʉ́ʉn&lt;/span&gt; / &lt;span class="eng"&gt;sweep the floor&lt;/span&gt;。' data-rom="gwàat bâan" data-thai="กวาดบ้าน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ถูบ้าน</div><div class="roman">thǔu bâan</div><div class="eng">mop the house</div></div></td><td>Cleaning</td><td><div class="triad"><div class="thai">ไม้ถู</div><div class="roman">mái-thǔu</div><div class="eng">mop</div></div><br/>也可說 <span class="thai">ถูพื้น</span> / <span class="roman">thǔu phʉ́ʉn</span> / <span class="eng">mop the floor</span>。</td><td>—</td><td><div class="triad"><div class="thai">ช่วยถูพื้นให้สะอาดหน่อยค่ะ</div><div class="roman">chûai thǔu phʉ́ʉn hâi sà-àat nɔ̀i khâ</div><div class="eng">Please help mop the floor clean.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Cleaning" data-eng="mop the house" data-ex-eng="I mop the house in the afternoon." data-ex-rom="chǎn thǔu bâan dtɔɔn bàai khâ" data-ex-thai="ฉันถูบ้านตอนบ่ายค่ะ" data-example="ช่วยถูพื้นให้สะอาดหน่อยค่ะ|chûai thǔu phʉ́ʉn hâi sà-àat nɔ̀i khâ|Please help mop the floor clean." data-grammar='&lt;div class="triad"&gt;&lt;div class="thai"&gt;ไม้ถู&lt;/div&gt;&lt;div class="roman"&gt;mái-thǔu&lt;/div&gt;&lt;div class="eng"&gt;mop&lt;/div&gt;&lt;/div&gt;&lt;br/&gt;也可說 &lt;span class="thai"&gt;ถูพื้น&lt;/span&gt; / &lt;span class="roman"&gt;thǔu phʉ́ʉn&lt;/span&gt; / &lt;span class="eng"&gt;mop the floor&lt;/span&gt;。' data-rom="thǔu bâan" data-thai="ถูบ้าน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ล้างจาน</div><div class="roman">láang jaan</div><div class="eng">wash dishes</div></div></td><td>Housework</td><td>Dishes<br/><span class="thai">ล้าง</span> = wash；<span class="thai">จาน</span> = plate/dish。</td><td>—</td><td><div class="triad"><div class="thai">ลูกล้างจานให้สะอาดค่ะ</div><div class="roman">lûuk láang jaan hâi sà-àat khâ</div><div class="eng">The child washes the dishes clean.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Housework" data-eng="wash dishes" data-ex-eng="The child washes the dishes clean." data-ex-rom="lûuk láang jaan hâi sà-àat khâ" data-ex-thai="ลูกล้างจานให้สะอาดค่ะ" data-example="ลูกล้างจานให้สะอาดค่ะ|lûuk láang jaan hâi sà-àat khâ|The child washes the dishes clean." data-grammar='Dishes&lt;br/&gt;&lt;span class="thai"&gt;ล้าง&lt;/span&gt; = wash；&lt;span class="thai"&gt;จาน&lt;/span&gt; = plate/dish。' data-rom="láang jaan" data-thai="ล้างจาน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ล้างมือ</div><div class="roman">láang mʉʉ</div><div class="eng">wash hands</div></div></td><td>Hygiene</td><td>Hands<br/>和 <span class="thai">ล้างจาน</span> 同一個 <span class="thai">ล้าง</span>。</td><td>—</td><td><div class="triad"><div class="thai">ล้างมือก่อนกินข้าวนะคะ</div><div class="roman">láang mʉʉ gɔ̀ɔn gin khâaw ná khá</div><div class="eng">Wash your hands before eating.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Hygiene" data-eng="wash hands" data-ex-eng="Wash your hands before eating." data-ex-rom="láang mʉʉ gɔ̀ɔn gin khâaw ná khá" data-ex-thai="ล้างมือก่อนกินข้าวนะคะ" data-example="ล้างมือก่อนกินข้าวนะคะ|láang mʉʉ gɔ̀ɔn gin khâaw ná khá|Wash your hands before eating." data-grammar='Hands&lt;br/&gt;和 &lt;span class="thai"&gt;ล้างจาน&lt;/span&gt; 同一個 &lt;span class="thai"&gt;ล้าง&lt;/span&gt;。' data-rom="láang mʉʉ" data-thai="ล้างมือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เช็ดโต๊ะ</div><div class="roman">chét dtó</div><div class="eng">wipe the table</div></div></td><td>Cleaning</td><td>Table / surface<br/>教材有 <span class="thai">เช็ดโต๊ะหน่อยค่ะ</span>，很像真實請人幫忙。</td><td>—</td><td><div class="triad"><div class="thai">เช็ดโต๊ะหน่อยค่ะ</div><div class="roman">chét dtó nɔ̀i khâ</div><div class="eng">Please wipe the table a bit.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Cleaning" data-eng="wipe the table" data-ex-eng="Could you please wipe the table for me?" data-ex-rom="chûai chét dtó hâi nɔ̀i dâai mái khá" data-ex-thai="ช่วยเช็ดโต๊ะให้หน่อยได้ไหมคะ" data-example="เช็ดโต๊ะหน่อยค่ะ|chét dtó nɔ̀i khâ|Please wipe the table a bit." data-grammar='Table / surface&lt;br/&gt;教材有 &lt;span class="thai"&gt;เช็ดโต๊ะหน่อยค่ะ&lt;/span&gt;，很像真實請人幫忙。' data-rom="chét dtó" data-thai="เช็ดโต๊ะ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ดูดฝุ่น</div><div class="roman">dùut fùn</div><div class="eng">vacuum</div></div></td><td>Cleaning</td><td><div class="triad"><div class="thai">เครื่องดูดฝุ่น</div><div class="roman">khrʉ̂ang dùut fùn</div><div class="eng">vacuum cleaner</div></div><br/><span class="thai">ดูด</span> = suck；<span class="thai">ฝุ่น</span> = dust。</td><td>—</td><td><div class="triad"><div class="thai">ฉันดูดฝุ่นตอนบ่ายค่ะ</div><div class="roman">chǎn dùut fùn dtɔɔn bàai khâ</div><div class="eng">I vacuum in the afternoon.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Cleaning" data-eng="vacuum" data-ex-eng="I vacuum in the afternoon." data-ex-rom="chǎn dùut fùn dtɔɔn bàai khâ" data-ex-thai="ฉันดูดฝุ่นตอนบ่ายค่ะ" data-example="ฉันดูดฝุ่นตอนบ่ายค่ะ|chǎn dùut fùn dtɔɔn bàai khâ|I vacuum in the afternoon." data-grammar='&lt;div class="triad"&gt;&lt;div class="thai"&gt;เครื่องดูดฝุ่น&lt;/div&gt;&lt;div class="roman"&gt;khrʉ̂ang dùut fùn&lt;/div&gt;&lt;div class="eng"&gt;vacuum cleaner&lt;/div&gt;&lt;/div&gt;&lt;br/&gt;&lt;span class="thai"&gt;ดูด&lt;/span&gt; = suck；&lt;span class="thai"&gt;ฝุ่น&lt;/span&gt; = dust。' data-rom="dùut fùn" data-thai="ดูดฝุ่น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ซักผ้า</div><div class="roman">sák phâa</div><div class="eng">wash clothes / do laundry</div></div></td><td>Laundry</td><td>Clothes<br/>用洗衣機或手洗都可說。</td><td>—</td><td><div class="triad"><div class="thai">ฉันซักผ้าตอนเช้าค่ะ</div><div class="roman">chǎn sák phâa dtɔɔn cháo khâ</div><div class="eng">I do laundry in the morning.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Laundry" data-eng="wash clothes / do laundry" data-ex-eng="I do laundry in the morning and hang it to dry late in the morning." data-ex-rom="sák phâa dtɔɔn cháo khâ, lɛ́ɛw dtàak phâa dtɔɔn sǎai khâ" data-ex-thai="ซักผ้าตอนเช้าค่ะ แล้วตากผ้าตอนสายค่ะ" data-example="ฉันซักผ้าตอนเช้าค่ะ|chǎn sák phâa dtɔɔn cháo khâ|I do laundry in the morning." data-grammar="Clothes&lt;br/&gt;用洗衣機或手洗都可說。" data-rom="sák phâa" data-thai="ซักผ้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตากผ้า</div><div class="roman">dtàak phâa</div><div class="eng">hang clothes to dry</div></div></td><td>Laundry</td><td>Clothes<br/>洗完衣服拿去曬/晾。</td><td>—</td><td><div class="triad"><div class="thai">ฉันตากผ้าตอนสายค่ะ</div><div class="roman">chǎn dtàak phâa dtɔɔn sǎai khâ</div><div class="eng">I hang clothes to dry late in the morning.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Laundry" data-eng="hang clothes to dry" data-ex-eng="I do laundry in the morning and hang it to dry late in the morning." data-ex-rom="sák phâa dtɔɔn cháo khâ, lɛ́ɛw dtàak phâa dtɔɔn sǎai khâ" data-ex-thai="ซักผ้าตอนเช้าค่ะ แล้วตากผ้าตอนสายค่ะ" data-example="ฉันตากผ้าตอนสายค่ะ|chǎn dtàak phâa dtɔɔn sǎai khâ|I hang clothes to dry late in the morning." data-grammar="Clothes&lt;br/&gt;洗完衣服拿去曬/晾。" data-rom="dtàak phâa" data-thai="ตากผ้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">รีดผ้า</div><div class="roman">rîit phâa</div><div class="eng">iron clothes</div></div></td><td>Laundry</td><td><div class="triad"><div class="thai">เตารีด</div><div class="roman">dtao-rîit</div><div class="eng">iron</div></div><br/>教材第 6 頁補充 <span class="thai">เตารีด</span> 是熨斗。</td><td>—</td><td><div class="triad"><div class="thai">ฉันรีดผ้าตอนเย็นค่ะ</div><div class="roman">chǎn rîit phâa dtɔɔn yen khâ</div><div class="eng">I iron clothes in the evening.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Laundry" data-eng="iron clothes" data-ex-eng="I iron clothes in the evening." data-ex-rom="chǎn rîit phâa dtɔɔn yen khâ" data-ex-thai="ฉันรีดผ้าตอนเย็นค่ะ" data-example="ฉันรีดผ้าตอนเย็นค่ะ|chǎn rîit phâa dtɔɔn yen khâ|I iron clothes in the evening." data-grammar='&lt;div class="triad"&gt;&lt;div class="thai"&gt;เตารีด&lt;/div&gt;&lt;div class="roman"&gt;dtao-rîit&lt;/div&gt;&lt;div class="eng"&gt;iron&lt;/div&gt;&lt;/div&gt;&lt;br/&gt;教材第 6 頁補充 &lt;span class="thai"&gt;เตารีด&lt;/span&gt; 是熨斗。' data-rom="rîit phâa" data-thai="รีดผ้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">พับผ้า</div><div class="roman">pháp phâa</div><div class="eng">fold clothes</div></div></td><td>Laundry</td><td>Clothes<br/>晾乾後折衣服。</td><td>—</td><td><div class="triad"><div class="thai">ฉันพับผ้าตอนกลางคืนค่ะ</div><div class="roman">chǎn pháp phâa dtɔɔn glaang-khʉʉn khâ</div><div class="eng">I fold clothes at night.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Laundry" data-eng="fold clothes" data-ex-eng="I fold clothes at night." data-ex-rom="chǎn pháp phâa dtɔɔn glaang-khʉʉn khâ" data-ex-thai="ฉันพับผ้าตอนกลางคืนค่ะ" data-example="ฉันพับผ้าตอนกลางคืนค่ะ|chǎn pháp phâa dtɔɔn glaang-khʉʉn khâ|I fold clothes at night." data-grammar="Clothes&lt;br/&gt;晾乾後折衣服。" data-rom="pháp phâa" data-thai="พับผ้า" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Time Words｜一天時段</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ตอนเช้า</div><div class="roman">dtɔɔn cháo</div><div class="eng">in the morning</div></div></td><td>Time word</td><td>早上</td><td>—</td><td><div class="triad"><div class="thai">ฉันซักผ้าตอนเช้าค่ะ</div><div class="roman">chǎn sák phâa dtɔɔn cháo khâ</div><div class="eng">I do laundry in the morning.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="in the morning" data-ex-eng="I do laundry in the morning and hang it to dry late in the morning." data-ex-rom="sák phâa dtɔɔn cháo khâ, lɛ́ɛw dtàak phâa dtɔɔn sǎai khâ" data-ex-thai="ซักผ้าตอนเช้าค่ะ แล้วตากผ้าตอนสายค่ะ" data-example="ฉันซักผ้าตอนเช้าค่ะ|chǎn sák phâa dtɔɔn cháo khâ|I do laundry in the morning." data-grammar="早上" data-rom="dtɔɔn cháo" data-thai="ตอนเช้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตอนสาย</div><div class="roman">dtɔɔn sǎai</div><div class="eng">late morning</div></div></td><td>Time word</td><td>上午較晚，約 9–11 點感覺</td><td>—</td><td><div class="triad"><div class="thai">ฉันตากผ้าตอนสายค่ะ</div><div class="roman">chǎn dtàak phâa dtɔɔn sǎai khâ</div><div class="eng">I hang clothes to dry late in the morning.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="late morning" data-ex-eng="I do laundry in the morning and hang it to dry late in the morning." data-ex-rom="sák phâa dtɔɔn cháo khâ, lɛ́ɛw dtàak phâa dtɔɔn sǎai khâ" data-ex-thai="ซักผ้าตอนเช้าค่ะ แล้วตากผ้าตอนสายค่ะ" data-example="ฉันตากผ้าตอนสายค่ะ|chǎn dtàak phâa dtɔɔn sǎai khâ|I hang clothes to dry late in the morning." data-grammar="上午較晚，約 9–11 點感覺" data-rom="dtɔɔn sǎai" data-thai="ตอนสาย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตอนเที่ยง</div><div class="roman">dtɔɔn thîang</div><div class="eng">at noon</div></div></td><td>Time word</td><td>中午</td><td>—</td><td><div class="triad"><div class="thai">ฉันกินข้าวตอนเที่ยงค่ะ</div><div class="roman">chǎn gin khâaw dtɔɔn thîang khâ</div><div class="eng">I eat at noon.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="at noon" data-ex-eng="I eat at noon." data-ex-rom="chǎn gin khâaw dtɔɔn thîang khâ" data-ex-thai="ฉันกินข้าวตอนเที่ยงค่ะ" data-example="ฉันกินข้าวตอนเที่ยงค่ะ|chǎn gin khâaw dtɔɔn thîang khâ|I eat at noon." data-grammar="中午" data-rom="dtɔɔn thîang" data-thai="ตอนเที่ยง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตอนบ่าย</div><div class="roman">dtɔɔn bàai</div><div class="eng">in the afternoon</div></div></td><td>Time word</td><td>下午</td><td>—</td><td><div class="triad"><div class="thai">ฉันดูดฝุ่นตอนบ่ายค่ะ</div><div class="roman">chǎn dùut fùn dtɔɔn bàai khâ</div><div class="eng">I vacuum in the afternoon.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="in the afternoon" data-ex-eng="I vacuum in the afternoon." data-ex-rom="chǎn dùut fùn dtɔɔn bàai khâ" data-ex-thai="ฉันดูดฝุ่นตอนบ่ายค่ะ" data-example="ฉันดูดฝุ่นตอนบ่ายค่ะ|chǎn dùut fùn dtɔɔn bàai khâ|I vacuum in the afternoon." data-grammar="下午" data-rom="dtɔɔn bàai" data-thai="ตอนบ่าย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตอนเย็น</div><div class="roman">dtɔɔn yen</div><div class="eng">in the evening</div></div></td><td>Time word</td><td>傍晚/晚上早一點</td><td>—</td><td><div class="triad"><div class="thai">ฉันรีดผ้าตอนเย็นค่ะ</div><div class="roman">chǎn rîit phâa dtɔɔn yen khâ</div><div class="eng">I iron clothes in the evening.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="in the evening" data-ex-eng="I iron clothes in the evening." data-ex-rom="chǎn rîit phâa dtɔɔn yen khâ" data-ex-thai="ฉันรีดผ้าตอนเย็นค่ะ" data-example="ฉันรีดผ้าตอนเย็นค่ะ|chǎn rîit phâa dtɔɔn yen khâ|I iron clothes in the evening." data-grammar="傍晚/晚上早一點" data-rom="dtɔɔn yen" data-thai="ตอนเย็น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตอนค่ำ</div><div class="roman">dtɔɔn khâm</div><div class="eng">in the evening / nightfall</div></div></td><td>Time word</td><td>天黑後，晚上</td><td>—</td><td><div class="triad"><div class="thai">ฉันทำงานบ้านตอนค่ำค่ะ</div><div class="roman">chǎn tham-ngaan-bâan dtɔɔn khâm khâ</div><div class="eng">I do housework in the evening.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="in the evening / nightfall" data-ex-eng="I do housework in the evening." data-ex-rom="chǎn tham-ngaan-bâan dtɔɔn khâm khâ" data-ex-thai="ฉันทำงานบ้านตอนค่ำค่ะ" data-example="ฉันทำงานบ้านตอนค่ำค่ะ|chǎn tham-ngaan-bâan dtɔɔn khâm khâ|I do housework in the evening." data-grammar="天黑後，晚上" data-rom="dtɔɔn khâm" data-thai="ตอนค่ำ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตอนดึก</div><div class="roman">dtɔɔn dʉ̀k</div><div class="eng">late at night</div></div></td><td>Time word</td><td>深夜</td><td>—</td><td><div class="triad"><div class="thai">ฉันอ่านหนังสือตอนดึกค่ะ</div><div class="roman">chǎn àan nǎng-sʉ̌ʉ dtɔɔn dʉ̀k khâ</div><div class="eng">I read late at night.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time word" data-eng="late at night" data-ex-eng="I read late at night." data-ex-rom="chǎn àan nǎng-sʉ̌ʉ dtɔɔn dʉ̀k khâ" data-ex-thai="ฉันอ่านหนังสือตอนดึกค่ะ" data-example="ฉันอ่านหนังสือตอนดึกค่ะ|chǎn àan nǎng-sʉ̌ʉ dtɔɔn dʉ̀k khâ|I read late at night." data-grammar="深夜" data-rom="dtɔɔn dʉ̀k" data-thai="ตอนดึก" type="button">♡ 收藏</button></td></tr></tbody></table></div></section><section class="tab-content" id="classifiers">
+<h2>Classifier Table｜量詞整理</h2>
+<div class="tip blue"><strong>本課重點：</strong>家事、人物與日常物品最適合從「名詞＋量詞」一起背；不需要把所有量詞一次背完。</div>
+<table><thead><tr><th>Classifier</th><th>Used For</th><th>Why this classifier is used</th><th>Correct Example</th><th>Common Mistake</th></tr></thead><tbody>
+<tr><td><div class="triad"><div class="thai">คน</div><div class="roman">khon</div><div class="eng">person classifier</div></div></td><td><div class="triad"><div class="thai">พ่อครัว</div><div class="roman">phɔ̂ɔ-khrua</div><div class="eng">cook / chef</div></div></td><td>用於人。</td><td><div class="triad"><div class="thai">พ่อครัวหนึ่งคน</div><div class="roman">phɔ̂ɔ-khrua nʉ̀ng khon</div><div class="eng">one cook</div></div></td><td>人不要用 <span class="thai">อัน</span>。</td></tr>
+<tr><td><div class="triad"><div class="thai">เล่ม</div><div class="roman">lêm</div><div class="eng">volume classifier</div></div></td><td><div class="triad"><div class="thai">หนังสือ</div><div class="roman">nǎng-sʉ̌ʉ</div><div class="eng">book</div></div></td><td>用於書、本子、雜誌等有裝訂的讀物。</td><td><div class="triad"><div class="thai">หนังสือหนึ่งเล่ม</div><div class="roman">nǎng-sʉ̌ʉ nʉ̀ng lêm</div><div class="eng">one book</div></div></td><td>不要說 <span class="thai">หนังสือหนึ่งอัน</span>。</td></tr>
+<tr><td><div class="triad"><div class="thai">คัน</div><div class="roman">khan</div><div class="eng">vehicle classifier</div></div></td><td><div class="triad"><div class="thai">รถ</div><div class="roman">rót</div><div class="eng">car / vehicle</div></div></td><td>用於有輪子的車輛。</td><td><div class="triad"><div class="thai">รถหนึ่งคัน</div><div class="roman">rót nʉ̀ng khan</div><div class="eng">one car</div></div></td><td>一般車輛不要用 <span class="thai">ตัว</span>。</td></tr>
+<tr><td><div class="triad"><div class="thai">อย่าง</div><div class="roman">yàang</div><div class="eng">kind / item classifier</div></div></td><td><div class="triad"><div class="thai">งานบ้าน</div><div class="roman">ngaan-bâan</div><div class="eng">housework chore</div></div></td><td>用於泛指一件事、一個項目或一種家事。</td><td><div class="triad"><div class="thai">งานบ้านอย่างหนึ่ง</div><div class="roman">ngaan-bâan yàang nʉ̀ng</div><div class="eng">one household task</div></div></td><td>不需要所有抽象事物都用 <span class="thai">อัน</span>。</td></tr>
+</tbody></table>
+</section><section class="tab-content" id="supplement"><h2>Supplement</h2><div class="supplement-section">
+<h3 class="supplement-section-title">Housework｜家事清潔</h3>
+<h3>Housework Vocabulary</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Category</th>
+<th>Object / Tool</th>
+<th>Usage Notes</th>
+<th>Example Sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ทำงานบ้าน</div><div class="roman">tham-ngaan-bâan</div><div class="eng">do housework</div></div></td>
+<td>Housework</td>
+<td>General</td>
+<td>總稱：做家事。</td>
+<td><div class="triad"><div class="thai">ใครทำงานบ้านให้คุณคะ</div><div class="roman">khrai tham-ngaan-bâan hâi khun khá</div><div class="eng">Who does housework for you?</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ทำความสะอาด</div><div class="roman">tham khwaam sà-àat</div><div class="eng">clean / do cleaning</div></div></td>
+<td>Cleaning</td>
+<td>Room / house / condo</td>
+<td><span class="thai">ความ + adjective</span> 變成名詞：<span class="thai">สะอาด</span> clean → <span class="thai">ความสะอาด</span> cleanliness。</td>
+<td><div class="triad"><div class="thai">แม่บ้านทำความสะอาดห้องให้ฉันค่ะ</div><div class="roman">mɛ̂ɛ-bâan tham khwaam sà-àat hɔ̂ng hâi chǎn khâ</div><div class="eng">The housekeeper cleans the room for me.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">กวาดบ้าน</div><div class="roman">gwàat bâan</div><div class="eng">sweep the house</div></div></td>
+<td>Cleaning</td>
+<td><div class="triad"><div class="thai">ไม้กวาด</div><div class="roman">mái-gwàat</div><div class="eng">broom</div></div></td>
+<td>也可說 <span class="thai">กวาดพื้น</span> / <span class="roman">gwàat phʉ́ʉn</span> / <span class="eng">sweep the floor</span>。</td>
+<td><div class="triad"><div class="thai">ฉันกวาดพื้นตอนเช้าค่ะ</div><div class="roman">chǎn gwàat phʉ́ʉn dtɔɔn cháo khâ</div><div class="eng">I sweep the floor in the morning.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ถูบ้าน</div><div class="roman">thǔu bâan</div><div class="eng">mop the house</div></div></td>
+<td>Cleaning</td>
+<td><div class="triad"><div class="thai">ไม้ถู</div><div class="roman">mái-thǔu</div><div class="eng">mop</div></div></td>
+<td>也可說 <span class="thai">ถูพื้น</span> / <span class="roman">thǔu phʉ́ʉn</span> / <span class="eng">mop the floor</span>。</td>
+<td><div class="triad"><div class="thai">ช่วยถูพื้นให้สะอาดหน่อยค่ะ</div><div class="roman">chûai thǔu phʉ́ʉn hâi sà-àat nɔ̀i khâ</div><div class="eng">Please help mop the floor clean.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ล้างจาน</div><div class="roman">láang jaan</div><div class="eng">wash dishes</div></div></td>
+<td>Housework</td>
+<td>Dishes</td>
+<td><span class="thai">ล้าง</span> = wash；<span class="thai">จาน</span> = plate/dish。</td>
+<td><div class="triad"><div class="thai">ลูกล้างจานให้สะอาดค่ะ</div><div class="roman">lûuk láang jaan hâi sà-àat khâ</div><div class="eng">The child washes the dishes clean.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ล้างมือ</div><div class="roman">láang mʉʉ</div><div class="eng">wash hands</div></div></td>
+<td>Hygiene</td>
+<td>Hands</td>
+<td>和 <span class="thai">ล้างจาน</span> 同一個 <span class="thai">ล้าง</span>。</td>
+<td><div class="triad"><div class="thai">ล้างมือก่อนกินข้าวนะคะ</div><div class="roman">láang mʉʉ gɔ̀ɔn gin khâaw ná khá</div><div class="eng">Wash your hands before eating.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">เช็ดโต๊ะ</div><div class="roman">chét dtó</div><div class="eng">wipe the table</div></div></td>
+<td>Cleaning</td>
+<td>Table / surface</td>
+<td>教材有 <span class="thai">เช็ดโต๊ะหน่อยค่ะ</span>，很像真實請人幫忙。</td>
+<td><div class="triad"><div class="thai">เช็ดโต๊ะหน่อยค่ะ</div><div class="roman">chét dtó nɔ̀i khâ</div><div class="eng">Please wipe the table a bit.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ดูดฝุ่น</div><div class="roman">dùut fùn</div><div class="eng">vacuum</div></div></td>
+<td>Cleaning</td>
+<td><div class="triad"><div class="thai">เครื่องดูดฝุ่น</div><div class="roman">khrʉ̂ang dùut fùn</div><div class="eng">vacuum cleaner</div></div></td>
+<td><span class="thai">ดูด</span> = suck；<span class="thai">ฝุ่น</span> = dust。</td>
+<td><div class="triad"><div class="thai">ฉันดูดฝุ่นตอนบ่ายค่ะ</div><div class="roman">chǎn dùut fùn dtɔɔn bàai khâ</div><div class="eng">I vacuum in the afternoon.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ซักผ้า</div><div class="roman">sák phâa</div><div class="eng">wash clothes / do laundry</div></div></td>
+<td>Laundry</td>
+<td>Clothes</td>
+<td>用洗衣機或手洗都可說。</td>
+<td><div class="triad"><div class="thai">ฉันซักผ้าตอนเช้าค่ะ</div><div class="roman">chǎn sák phâa dtɔɔn cháo khâ</div><div class="eng">I do laundry in the morning.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตากผ้า</div><div class="roman">dtàak phâa</div><div class="eng">hang clothes to dry</div></div></td>
+<td>Laundry</td>
+<td>Clothes</td>
+<td>洗完衣服拿去曬/晾。</td>
+<td><div class="triad"><div class="thai">ฉันตากผ้าตอนสายค่ะ</div><div class="roman">chǎn dtàak phâa dtɔɔn sǎai khâ</div><div class="eng">I hang clothes to dry late in the morning.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">รีดผ้า</div><div class="roman">rîit phâa</div><div class="eng">iron clothes</div></div></td>
+<td>Laundry</td>
+<td><div class="triad"><div class="thai">เตารีด</div><div class="roman">dtao-rîit</div><div class="eng">iron</div></div></td>
+<td>教材第 6 頁補充 <span class="thai">เตารีด</span> 是熨斗。</td>
+<td><div class="triad"><div class="thai">ฉันรีดผ้าตอนเย็นค่ะ</div><div class="roman">chǎn rîit phâa dtɔɔn yen khâ</div><div class="eng">I iron clothes in the evening.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">พับผ้า</div><div class="roman">pháp phâa</div><div class="eng">fold clothes</div></div></td>
+<td>Laundry</td>
+<td>Clothes</td>
+<td>晾乾後折衣服。</td>
+<td><div class="triad"><div class="thai">ฉันพับผ้าตอนกลางคืนค่ะ</div><div class="roman">chǎn pháp phâa dtɔɔn glaang-khʉʉn khâ</div><div class="eng">I fold clothes at night.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>ใคร...ให้คุณ? / 自己做</h3>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Question / Answer</th><th>Thai / Romanization / English</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td>Who does housework for you?</td>
+<td><div class="triad"><div class="thai">ใครทำงานบ้านให้คุณคะ</div><div class="roman">khrai tham-ngaan-bâan hâi khun khá</div><div class="eng">Who does housework for you?</div></div></td>
+<td>教材第 4 頁核心問句。</td>
+</tr>
+<tr>
+<td>Housekeeper does it.</td>
+<td><div class="triad"><div class="thai">แม่บ้านทำงานบ้านให้เราค่ะ</div><div class="roman">mɛ̂ɛ-bâan tham-ngaan-bâan hâi rao khâ</div><div class="eng">The housekeeper does housework for us.</div></div></td>
+<td><span class="thai">เรา</span> 可以是 we，也可口語當 I。</td>
+</tr>
+<tr>
+<td>No one does it for me.</td>
+<td><div class="triad"><div class="thai">ไม่มีใครทำให้ฉันค่ะ</div><div class="roman">mâi mii khrai tham hâi chǎn khâ</div><div class="eng">No one does it for me.</div></div></td>
+<td>教材第 4 頁概念。</td>
+</tr>
+<tr>
+<td>I do it myself.</td>
+<td><div class="triad"><div class="thai">ฉันทำงานบ้านเองค่ะ</div><div class="roman">chǎn tham-ngaan-bâan eeng khâ</div><div class="eng">I do housework by myself.</div></div></td>
+<td><span class="thai">เอง</span> = by oneself。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Time Words｜一天時段</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Subject + Verb + ตอน + ไหน + คะ</div>
+<div class="roman">Subject + Verb + dtɔɔn + nǎi + khá</div>
+<div class="eng">When / at what time period does subject do something?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Time Sense</th>
+<th>Example Sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ตอนเช้า</div><div class="roman">dtɔɔn cháo</div><div class="eng">in the morning</div></div></td>
+<td>早上</td>
+<td><div class="triad"><div class="thai">ฉันซักผ้าตอนเช้าค่ะ</div><div class="roman">chǎn sák phâa dtɔɔn cháo khâ</div><div class="eng">I do laundry in the morning.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตอนสาย</div><div class="roman">dtɔɔn sǎai</div><div class="eng">late morning</div></div></td>
+<td>上午較晚，約 9–11 點感覺</td>
+<td><div class="triad"><div class="thai">ฉันตากผ้าตอนสายค่ะ</div><div class="roman">chǎn dtàak phâa dtɔɔn sǎai khâ</div><div class="eng">I hang clothes to dry late in the morning.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตอนเที่ยง</div><div class="roman">dtɔɔn thîang</div><div class="eng">at noon</div></div></td>
+<td>中午</td>
+<td><div class="triad"><div class="thai">ฉันกินข้าวตอนเที่ยงค่ะ</div><div class="roman">chǎn gin khâaw dtɔɔn thîang khâ</div><div class="eng">I eat at noon.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตอนบ่าย</div><div class="roman">dtɔɔn bàai</div><div class="eng">in the afternoon</div></div></td>
+<td>下午</td>
+<td><div class="triad"><div class="thai">ฉันดูดฝุ่นตอนบ่ายค่ะ</div><div class="roman">chǎn dùut fùn dtɔɔn bàai khâ</div><div class="eng">I vacuum in the afternoon.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตอนเย็น</div><div class="roman">dtɔɔn yen</div><div class="eng">in the evening</div></div></td>
+<td>傍晚/晚上早一點</td>
+<td><div class="triad"><div class="thai">ฉันรีดผ้าตอนเย็นค่ะ</div><div class="roman">chǎn rîit phâa dtɔɔn yen khâ</div><div class="eng">I iron clothes in the evening.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตอนค่ำ</div><div class="roman">dtɔɔn khâm</div><div class="eng">in the evening / nightfall</div></div></td>
+<td>天黑後，晚上</td>
+<td><div class="triad"><div class="thai">ฉันทำงานบ้านตอนค่ำค่ะ</div><div class="roman">chǎn tham-ngaan-bâan dtɔɔn khâm khâ</div><div class="eng">I do housework in the evening.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ตอนดึก</div><div class="roman">dtɔɔn dʉ̀k</div><div class="eng">late at night</div></div></td>
+<td>深夜</td>
+<td><div class="triad"><div class="thai">ฉันอ่านหนังสือตอนดึกค่ะ</div><div class="roman">chǎn àan nǎng-sʉ̌ʉ dtɔɔn dʉ̀k khâ</div><div class="eng">I read late at night.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip blue">
+<strong>小撇步：</strong>
+<span class="thai">ตอนเย็น</span> 比較像傍晚/晚餐前後；<span class="thai">ตอนค่ำ</span> 是天黑後；<span class="thai">ตอนดึก</span> 是很晚、深夜。跟泰國朋友約時間時，若怕模糊，最好加具體時間。
+    </div>
+</div></section><section class="tab-content" id="structures"><h2>Sentence Structures</h2>
+<div class="supplement-section">
+<h3>1. Doing something right now｜กำลัง...อยู่</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Subject + กำลัง + Verb + Object + อยู่ + ค่ะ/ครับ</div>
+<div class="roman">Subject + gam-lang + Verb + Object + yùu + khâ/khráp</div>
+<div class="eng">Subject is doing something right now.</div>
+</div>
+</div>
+<div class="tip blue">
+<strong>文法感覺：</strong>
+<span class="thai">กำลัง</span> 放動詞前，表示「正在」；<span class="thai">อยู่</span> 放句尾，加強「現在正在進行」。口語有時只說 <span class="thai">กำลัง + Verb</span>，也很自然。
+    </div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Question / Answer</th>
+<th>Thai / Romanization / English</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td><div class="triad"><div class="thai">คุณกำลังทำอะไรอยู่คะ</div><div class="roman">khun gam-lang tham à-rai yùu khá</div><div class="eng">What are you doing right now?</div></div></td>
+<td>問對方現在正在做什麼。</td>
+</tr>
+<tr>
+<td>Driving</td>
+<td><div class="triad"><div class="thai">เขากำลังขับรถอยู่ค่ะ</div><div class="roman">khǎo gam-lang khàp rót yùu khâ</div><div class="eng">He is driving right now.</div></div></td>
+<td>教材第 2 頁例句。</td>
+</tr>
+<tr>
+<td>Reading</td>
+<td><div class="triad"><div class="thai">เขากำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">khǎo gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">She is reading a book right now.</div></div></td>
+<td>教材第 2 頁例句。</td>
+</tr>
+<tr>
+<td>Cooking</td>
+<td><div class="triad"><div class="thai">พ่อครัวกำลังทำอาหารอยู่ค่ะ</div><div class="roman">phɔ̂ɔ-khrua gam-lang tham aa-hǎan yùu khâ</div><div class="eng">The chef is cooking right now.</div></div></td>
+<td>廚房情境。</td>
+</tr>
+<tr>
+<td>Cleaning</td>
+<td><div class="triad"><div class="thai">แม่บ้านกำลังทำความสะอาดอยู่ค่ะ</div><div class="roman">mɛ̂ɛ-bâan gam-lang tham khwaam sà-àat yùu khâ</div><div class="eng">The housekeeper is cleaning right now.</div></div></td>
+<td><span class="label local">Local</span> 公寓/飯店清潔情境。</td>
+</tr>
+<tr>
+<td>Doing homework</td>
+<td><div class="triad"><div class="thai">นักเรียนกำลังทำการบ้านอยู่ค่ะ</div><div class="roman">nák-riian gam-lang tham gaan-bâan yùu khâ</div><div class="eng">The student is doing homework right now.</div></div></td>
+<td>和 <span class="thai">ให้</span> 結構可連動。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Bangkok Practical Variations</h3>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Situation</th><th>Sentence</th><th>Use</th></tr></thead>
+<tbody>
+<tr>
+<td>LINE 問朋友現在在幹嘛</td>
+<td><div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing right now?</div></div></td>
+<td>比完整教材句更自然。</td>
+</tr>
+<tr>
+<td>說我正在上課</td>
+<td><div class="triad"><div class="thai">กำลังเรียนอยู่ค่ะ</div><div class="roman">gam-lang riian yùu khâ</div><div class="eng">I’m studying / in class right now.</div></div></td>
+<td>不能聊天時可用。</td>
+</tr>
+<tr>
+<td>說我正在吃飯</td>
+<td><div class="triad"><div class="thai">กำลังกินข้าวอยู่ค่ะ</div><div class="roman">gam-lang gin khâaw yùu khâ</div><div class="eng">I’m eating right now.</div></div></td>
+<td><span class="label review">Review</span> <span class="thai">กินข้าว</span> = eat a meal。</td>
+</tr>
+<tr>
+<td>說我正在去 BTS</td>
+<td><div class="triad"><div class="thai">กำลังไปสถานีบีทีเอสอยู่ค่ะ</div><div class="roman">gam-lang bpai sà-thǎa-nii BTS yùu khâ</div><div class="eng">I’m on my way to the BTS station.</div></div></td>
+<td>曼谷約人見面很實用。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title" style="margin-top:0">ให้｜give / for / let / make</h3>
+<div class="tip orange">
+<strong>Review + New：</strong>
+      第一冊 Day 18 學過 <span class="thai">ให้</span> 是「給」或「為某人」。第二冊 Day 2 補上更完整的四種結構。
+    </div>
+<h3>2. A ให้ N + B｜A gives N to B</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + ให้ + Noun + B</div>
+<div class="roman">A + hâi + Noun + B</div>
+<div class="eng">A gives noun to B.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Example</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">เพื่อนให้ของขวัญแฟนค่ะ</div><div class="roman">phʉ̂an hâi khɔ̌ɔng-khwǎn fɛɛn khâ</div><div class="eng">My friend gives a gift to his/her partner.</div></div></td>
+<td><span class="thai">ให้</span> 後面接物品，再接接受者。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. A + Verb + ให้ + B｜A does something for B</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + Verb + Object + ให้ + B</div>
+<div class="roman">A + Verb + Object + hâi + B</div>
+<div class="eng">A does something for B.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Example</th><th>Practical Variation</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">พ่อครัวทำอาหารให้ฉันค่ะ</div><div class="roman">phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ</div><div class="eng">The chef cooks food for me.</div></div></td>
+<td><div class="triad"><div class="thai">แม่บ้านทำความสะอาดให้ฉันค่ะ</div><div class="roman">mɛ̂ɛ-bâan tham khwaam sà-àat hâi chǎn khâ</div><div class="eng">The housekeeper cleans for me.</div></div></td>
+<td>這個 <span class="thai">ให้</span> 是「為了某人」。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4. A ให้ B + Verb｜A lets / tells B to do something</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + ให้ + B + Verb</div>
+<div class="roman">A + hâi + B + Verb</div>
+<div class="eng">A lets / has / tells B do something.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Example</th><th>Practical Variation</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ครูให้นักเรียนทำการบ้านค่ะ</div><div class="roman">khruu hâi nák-riian tham gaan-bâan khâ</div><div class="eng">The teacher has the students do homework.</div></div></td>
+<td><div class="triad"><div class="thai">แม่ให้ลูกล้างจานค่ะ</div><div class="roman">mɛ̂ɛ hâi lûuk láang jaan khâ</div><div class="eng">The mother has the child wash the dishes.</div></div></td>
+<td>這個 <span class="thai">ให้</span> 是「讓/叫/要某人做」。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5. S + V + ให้ + Adj / Adv｜Do something until it becomes...</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Subject + Verb + ให้ + Adjective / Adverb</div>
+<div class="roman">Subject + Verb + hâi + Adjective / Adverb</div>
+<div class="eng">Do something so that it becomes adjective / do it in an adjective way.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Example</th><th>Meaning</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ทำอาหารให้อร่อยค่ะ</div><div class="roman">tham aa-hǎan hâi arɔ̀i khâ</div><div class="eng">Cook it deliciously / make the food delicious.</div></div></td>
+<td>把飯做得好吃。</td>
+<td><span class="thai">ให้</span> 後面接結果狀態。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ลูกล้างจานให้สะอาดค่ะ</div><div class="roman">lûuk láang jaan hâi sà-àat khâ</div><div class="eng">The child washes the dishes clean.</div></div></td>
+<td>把盤子洗乾淨。</td>
+<td>教材第 3 頁例句。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">พนักงานทำงานให้ดีค่ะ</div><div class="roman">phá-nák-ngaan tham-ngaan hâi dii khâ</div><div class="eng">The staff work well / do the job well.</div></div></td>
+<td>把工作做好。</td>
+<td>比單純 <span class="thai">ทำงานดี</span> 更有「做得好」的目標感。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">เช็ดโต๊ะให้สะอาดหน่อยค่ะ</div><div class="roman">chét dtó hâi sà-àat nɔ̀i khâ</div><div class="eng">Please wipe the table clean.</div></div></td>
+<td>請把桌子擦乾淨。</td>
+<td><span class="label practical">Practical</span> 飯店/餐廳/公寓清潔超實用。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title" style="margin-top:0">Comparison｜比較級與最高級</h3>
+<h3>6. A is more adjective than B</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + Adjective + กว่า + B</div>
+<div class="roman">A + Adjective + gwàa + B</div>
+<div class="eng">A is more adjective than B.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Sentence</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div><div class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div><div class="eng">Thai is harder than English.</div></div></td>
+<td><span class="thai">กว่า</span> 放在形容詞後面。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ห้องนี้สะอาดกว่าห้องนั้นค่ะ</div><div class="roman">hɔ̂ng níi sà-àat gwàa hɔ̂ng nán khâ</div><div class="eng">This room is cleaner than that room.</div></div></td>
+<td>清潔情境可直接使用。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ทำงานเหนื่อยกว่าเรียนภาษาไทยค่ะ</div><div class="roman">tham-ngaan nʉ̀ai gwàa riian phaa-sǎa thai khâ</div><div class="eng">Working is more tiring than studying Thai.</div></div></td>
+<td>教材第 9 頁比較動作。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7. A and B are the same</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + กับ + B + Adjective + เหมือนกัน</div>
+<div class="roman">A + gàp + B + Adjective + mʉ̌an-gan</div>
+<div class="eng">A and B are equally adjective / the same.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Sentence</th><th>Chinese Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทยกับภาษาอังกฤษยากเหมือนกันค่ะ</div><div class="roman">phaa-sǎa thai gàp phaa-sǎa ang-grìt yâak mʉ̌an-gan khâ</div><div class="eng">Thai and English are equally difficult.</div></div></td>
+<td><span class="thai">เหมือนกัน</span> = same / alike。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ห้องนี้กับห้องนั้นสะอาดเหมือนกันค่ะ</div><div class="roman">hɔ̂ng níi gàp hɔ̂ng nán sà-àat mʉ̌an-gan khâ</div><div class="eng">This room and that room are equally clean.</div></div></td>
+<td>回答「兩個一樣」時使用。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>8. Which one is more adjective?</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + กับ + B + ที่ไหน / อะไร / ใคร + Adjective + กว่ากัน + คะ</div>
+<div class="roman">A + gàp + B + thîi-nǎi / à-rai / khrai + Adjective + gwàa-gan + khá</div>
+<div class="eng">Between A and B, which/what/who is more adjective?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Question</th><th>Answer</th><th>Use</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทยกับภาษาอังกฤษ อะไรยากกว่ากันคะ</div><div class="roman">phaa-sǎa thai gàp phaa-sǎa ang-grìt à-rai yâak gwàa-gan khá</div><div class="eng">Between Thai and English, which is harder?</div></div></td>
+<td><div class="triad"><div class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div><div class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div><div class="eng">Thai is harder than English.</div></div></td>
+<td>學語言聊天。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ห้องนี้กับห้องนั้น ที่ไหนสะอาดกว่ากันคะ</div><div class="roman">hɔ̂ng níi gàp hɔ̂ng nán thîi-nǎi sà-àat gwàa-gan khá</div><div class="eng">Between this room and that room, which place is cleaner?</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนี้สะอาดกว่าค่ะ</div><div class="roman">hɔ̂ng níi sà-àat gwàa khâ</div><div class="eng">This room is cleaner.</div></div></td>
+<td>看房/飯店/公寓。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>9. Who likes it more?</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A + กับ + B + ใคร + Verb + Adjective + มากกว่า + กัน + คะ</div>
+<div class="roman">A + gàp + B + khrai + Verb + Adjective + mâak-gwàa + gan + khá</div>
+<div class="eng">Between A and B, who does something more?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">คุณกับแฟน ใครชอบทำอาหารมากกว่ากันคะ</div><div class="roman">khun gàp fɛɛn khrai chɔ̂ɔp tham aa-hǎan mâak-gwàa gan khá</div><div class="eng">Between you and your partner, who likes cooking more?</div></div></td>
+<td><div class="triad"><div class="thai">แฟนชอบทำอาหารมากกว่าฉันค่ะ</div><div class="roman">fɛɛn chɔ̂ɔp tham aa-hǎan mâak-gwàa chǎn khâ</div><div class="eng">My partner likes cooking more than I do.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>10. What is the most adjective?</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">A, B, C กับ D + ที่ไหน / อะไร / ใคร + Adjective + ที่สุด + คะ</div>
+<div class="roman">A, B, C gàp D + thîi-nǎi / à-rai / khrai + Adjective + thîi-sùt + khá</div>
+<div class="eng">Among A, B, C, and D, which/what/who is the most adjective?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead><tr><th>Question</th><th>Answer</th><th>Note</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทย ภาษาอังกฤษ กับภาษาจีน อะไรยากที่สุดคะ</div><div class="roman">phaa-sǎa thai phaa-sǎa ang-grìt gàp phaa-sǎa jiin à-rai yâak thîi-sùt khá</div><div class="eng">Among Thai, English, and Chinese, which is the most difficult?</div></div></td>
+<td><div class="triad"><div class="thai">ภาษาไทยยากที่สุดค่ะ</div><div class="roman">phaa-sǎa thai yâak thîi-sùt khâ</div><div class="eng">Thai is the most difficult.</div></div></td>
+<td><span class="label review">Review</span> Day 19 已學 <span class="thai">ที่สุด</span>。</td>
+</tr>
+</tbody>
+</table></div>
+</div></section>
+<section class="tab-content" id="street">
+<h2>Textbook vs Street Thai</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Textbook / Polite</th>
+<th>Street / Local Bangkok</th>
+<th>小撇步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問現在在做什麼</td>
+<td><div class="triad"><div class="thai">คุณกำลังทำอะไรอยู่คะ</div><div class="roman">khun gam-lang tham à-rai yùu khá</div><div class="eng">What are you doing right now?</div></div></td>
+<td><div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing now?</div></div></td>
+<td>口語常省略 <span class="thai">กำลัง</span>，用 <span class="thai">ตอนนี้...อยู่</span> 很自然。</td>
+</tr>
+<tr>
+<td>說我正在忙</td>
+<td><div class="triad"><div class="thai">ฉันกำลังยุ่งอยู่ค่ะ</div><div class="roman">chǎn gam-lang yûng yùu khâ</div><div class="eng">I’m busy right now.</div></div></td>
+<td><div class="triad"><div class="thai">ยุ่งอยู่นิดหน่อยค่ะ</div><div class="roman">yûng yùu nít-nɔ̀i khâ</div><div class="eng">I’m a little busy right now.</div></div></td>
+<td>回 LINE 比較柔和。</td>
+</tr>
+<tr>
+<td>請人擦桌子</td>
+<td><div class="triad"><div class="thai">เช็ดโต๊ะหน่อยค่ะ</div><div class="roman">chét dtó nɔ̀i khâ</div><div class="eng">Please wipe the table.</div></div></td>
+<td><div class="triad"><div class="thai">ช่วยเช็ดโต๊ะให้หน่อยได้ไหมคะ</div><div class="roman">chûai chét dtó hâi nɔ̀i dâai mái khá</div><div class="eng">Could you please wipe the table for me?</div></div></td>
+<td><span class="thai">ช่วย...ให้หน่อยได้ไหม</span> 更禮貌。</td>
+</tr>
+<tr>
+<td>說自己做家事</td>
+<td><div class="triad"><div class="thai">ฉันทำงานบ้านเองค่ะ</div><div class="roman">chǎn tham-ngaan-bâan eeng khâ</div><div class="eng">I do housework by myself.</div></div></td>
+<td><div class="triad"><div class="thai">ทำเองหมดเลยค่ะ</div><div class="roman">tham eeng mòt ləəy khâ</div><div class="eng">I do everything myself.</div></div></td>
+<td><span class="thai">หมดเลย</span> 強調全部都自己做。</td>
+</tr>
+<tr>
+<td>問什麼時候洗衣服</td>
+<td><div class="triad"><div class="thai">คุณซักผ้าตอนไหนคะ</div><div class="roman">khun sák phâa dtɔɔn nǎi khá</div><div class="eng">When do you do laundry?</div></div></td>
+<td><div class="triad"><div class="thai">ปกติซักผ้าตอนไหนคะ</div><div class="roman">bpòk-gà-dtì sák phâa dtɔɔn nǎi khá</div><div class="eng">When do you usually do laundry?</div></div></td>
+<td>加 <span class="thai">ปกติ</span> 比較像聊天。</td>
+</tr>
+<tr>
+<td>比較哪個比較難</td>
+<td><div class="triad"><div class="thai">ภาษาไทยกับภาษาอังกฤษ อะไรยากกว่ากันคะ</div><div class="roman">phaa-sǎa thai gàp phaa-sǎa ang-grìt à-rai yâak gwàa-gan khá</div><div class="eng">Between Thai and English, which is harder?</div></div></td>
+<td><div class="triad"><div class="thai">ไทยกับอังกฤษ อันไหนยากกว่าคะ</div><div class="roman">thai gàp ang-grìt an nǎi yâak gwàa khá</div><div class="eng">Thai and English, which one is harder?</div></div></td>
+<td>口語更短，但正式練習先用教材句。</td>
+</tr>
+<tr>
+<td>說一樣</td>
+<td><div class="triad"><div class="thai">ยากเหมือนกันค่ะ</div><div class="roman">yâak mʉ̌an-gan khâ</div><div class="eng">They are equally difficult.</div></div></td>
+<td><div class="triad"><div class="thai">พอ ๆ กันค่ะ</div><div class="roman">phɔɔ-phɔɔ gan khâ</div><div class="eng">They’re about the same.</div></div></td>
+<td><span class="thai">พอ ๆ กัน</span> 是口語「差不多」。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="bangkok">
+<h2>Practical Usage Bank｜實戰用法補充</h2>
+<h3>1. LINE / Chat：現在在幹嘛？</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問朋友現在在做什麼</td>
+<td><div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing now?</div></div></td>
+<td>最自然、最常用。</td>
+</tr>
+<tr>
+<td>說正在上課</td>
+<td><div class="triad"><div class="thai">กำลังเรียนอยู่ค่ะ</div><div class="roman">gam-lang riian yùu khâ</div><div class="eng">I’m in class / studying right now.</div></div></td>
+<td>不方便回訊息時可用。</td>
+</tr>
+<tr>
+<td>說正在做家事</td>
+<td><div class="triad"><div class="thai">กำลังทำงานบ้านอยู่ค่ะ</div><div class="roman">gam-lang tham-ngaan-bâan yùu khâ</div><div class="eng">I’m doing housework right now.</div></div></td>
+<td>家事主題連動。</td>
+</tr>
+<tr>
+<td>說正在開車</td>
+<td><div class="triad"><div class="thai">กำลังขับรถอยู่ค่ะ เดี๋ยวตอบนะคะ</div><div class="roman">gam-lang khàp rót yùu khâ, dǐaw dtɔ̀ɔp ná khá</div><div class="eng">I’m driving right now. I’ll reply later.</div></div></td>
+<td>很實用的安全回覆。</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Apartment / Hotel：請清潔或擦桌子</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>請幫忙打掃房間</td>
+<td><div class="triad"><div class="thai">ช่วยทำความสะอาดห้องให้หน่อยได้ไหมคะ</div><div class="roman">chûai tham khwaam sà-àat hɔ̂ng hâi nɔ̀i dâai mái khá</div><div class="eng">Could you please clean the room for me?</div></div></td>
+<td>飯店、公寓、清潔阿姨可用。</td>
+</tr>
+<tr>
+<td>請把地拖乾淨</td>
+<td><div class="triad"><div class="thai">ช่วยถูพื้นให้สะอาดหน่อยค่ะ</div><div class="roman">chûai thǔu phʉ́ʉn hâi sà-àat nɔ̀i khâ</div><div class="eng">Please mop the floor clean.</div></div></td>
+<td><span class="thai">ให้สะอาด</span> = 到乾淨為止。</td>
+</tr>
+<tr>
+<td>請擦桌子</td>
+<td><div class="triad"><div class="thai">ช่วยเช็ดโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai chét dtó hâi nɔ̀i khâ</div><div class="eng">Please wipe the table for me.</div></div></td>
+<td>比直接命令柔和。</td>
+</tr>
+<tr>
+<td>說地板很髒</td>
+<td><div class="triad"><div class="thai">พื้นสกปรกมากค่ะ</div><div class="roman">phʉ́ʉn sòk-gà-bpròk mâak khâ</div><div class="eng">The floor is very dirty.</div></div></td>
+<td>投訴房間或請人清潔時可用。</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Laundry｜洗衣、曬衣、摺衣服</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問平常什麼時候洗衣服</td>
+<td><div class="triad"><div class="thai">ปกติซักผ้าตอนไหนคะ</div><div class="roman">bpòk-gà-dtì sák phâa dtɔɔn nǎi khá</div><div class="eng">When do you usually do laundry?</div></div></td>
+<td>聊天自然。</td>
+</tr>
+<tr>
+<td>說我早上洗衣服</td>
+<td><div class="triad"><div class="thai">ซักผ้าตอนเช้าค่ะ</div><div class="roman">sák phâa dtɔɔn cháo khâ</div><div class="eng">I do laundry in the morning.</div></div></td>
+<td>可省略主詞。</td>
+</tr>
+<tr>
+<td>說衣服還沒乾</td>
+<td><div class="triad"><div class="thai">ผ้ายังไม่แห้งค่ะ</div><div class="roman">phâa yang mâi hɛ̂ɛng khâ</div><div class="eng">The clothes are not dry yet.</div></div></td>
+<td>泰國雨季超實用。</td>
+</tr>
+<tr>
+<td>說房間很潮濕</td>
+<td><div class="triad"><div class="thai">ห้องชื้นมากค่ะ</div><div class="roman">hɔ̂ng chʉ́ʉn mâak khâ</div><div class="eng">The room is very damp/humid.</div></div></td>
+<td>租屋、公寓問題可用。</td>
+</tr>
+</tbody>
+</table>
+<h3>4. Comparison｜生活比較句</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>比較 BTS 和 MRT 哪個方便</td>
+<td><div class="triad"><div class="thai">บีทีเอสกับเอ็มอาร์ที อะไรสะดวกกว่ากันคะ</div><div class="roman">BTS gàp em-aa-thii à-rai sà-dùak gwàa-gan khá</div><div class="eng">Between BTS and MRT, which is more convenient?</div></div></td>
+<td>曼谷生活超實用。</td>
+</tr>
+<tr>
+<td>說 BTS 比公車快</td>
+<td><div class="triad"><div class="thai">บีทีเอสเร็วกว่ารถเมล์ค่ะ</div><div class="roman">BTS rew gwàa rót-mee khâ</div><div class="eng">BTS is faster than the bus.</div></div></td>
+<td>交通比較。</td>
+</tr>
+<tr>
+<td>比較泰文和英文</td>
+<td><div class="triad"><div class="thai">ภาษาไทยกับภาษาอังกฤษ อะไรยากกว่ากันคะ</div><div class="roman">phaa-sǎa thai gàp phaa-sǎa ang-grìt à-rai yâak gwàa-gan khá</div><div class="eng">Between Thai and English, which is harder?</div></div></td>
+<td>語言交換很好用。</td>
+</tr>
+<tr>
+<td>說兩個差不多</td>
+<td><div class="triad"><div class="thai">ยากพอ ๆ กันค่ะ</div><div class="roman">yâak phɔɔ-phɔɔ gan khâ</div><div class="eng">They are about equally difficult.</div></div></td>
+<td><span class="label local">Local</span> 比 <span class="thai">เหมือนกัน</span> 更像口語。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="dialogues">
+<h2>Real-life Dialogues｜真實場景對話</h2>
+<h3>1. LINE 聊天：你現在在幹嘛？</h3>
+<p><span class="label textbook">Textbook-based</span> + <span class="label local">Supplement / Local usage</span></p>
+<div class="bubble-wrap">
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing now?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">กำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">I’m reading / studying right now.</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">อ่านอะไรคะ</div><div class="roman">àan à-rai khá</div><div class="eng">What are you reading?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">อ่านหนังสือภาษาไทยค่ะ</div><div class="roman">àan nǎng-sʉ̌ʉ phaa-sǎa thai khâ</div><div class="eng">I’m reading a Thai book.</div></div>
+</div>
+</div>
+<h3>2. 開車中：等一下回你</h3>
+<p><span class="label practical">Practical Usage</span> 安全又自然的訊息回覆。</p>
+<div class="bubble-wrap">
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">โทรได้ไหมคะ</div><div class="roman">thoo dâai mái khá</div><div class="eng">Can I call you?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ตอนนี้กำลังขับรถอยู่ค่ะ</div><div class="roman">dtɔɔn-níi gam-lang khàp rót yùu khâ</div><div class="eng">I’m driving right now.</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">เดี๋ยวโทรกลับนะคะ</div><div class="roman">dǐaw thoo glàp ná khá</div><div class="eng">I’ll call back later.</div></div>
+</div>
+</div>
+<h3>3. 飯店/公寓：請幫忙打掃</h3>
+<p><span class="label practical">Practical Usage</span> 清潔阿姨、飯店櫃檯、公寓管理可用。</p>
+<div class="bubble-wrap">
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ช่วยทำความสะอาดห้องให้หน่อยได้ไหมคะ</div><div class="roman">chûai tham khwaam sà-àat hɔ̂ng hâi nɔ̀i dâai mái khá</div><div class="eng">Could you please clean the room for me?</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Staff</span>
+<div class="triad"><div class="thai">ได้ค่ะ</div><div class="roman">dâai khâ</div><div class="eng">Sure.</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ช่วยถูพื้นให้สะอาดด้วยนะคะ</div><div class="roman">chûai thǔu phʉ́ʉn hâi sà-àat dûai ná khá</div><div class="eng">Please also mop the floor clean.</div></div>
+</div>
+</div>
+<h3>4. 室友/男友分工：誰做家事？</h3>
+<p><span class="label textbook">Textbook-based</span> + <span class="label practical">Practical Usage</span></p>
+<div class="bubble-wrap">
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">ใครทำงานบ้านให้คุณคะ</div><div class="roman">khrai tham-ngaan-bâan hâi khun khá</div><div class="eng">Who does housework for you?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ไม่มีใครทำให้ฉันค่ะ</div><div class="roman">mâi mii khrai tham hâi chǎn khâ</div><div class="eng">No one does it for me.</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ฉันทำงานบ้านเองค่ะ</div><div class="roman">chǎn tham-ngaan-bâan eeng khâ</div><div class="eng">I do housework by myself.</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">เหนื่อยไหมคะ</div><div class="roman">nʉ̀ai mái khá</div><div class="eng">Is it tiring?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">เหนื่อยนิดหน่อยค่ะ</div><div class="roman">nʉ̀ai nít-nɔ̀i khâ</div><div class="eng">A little tiring.</div></div>
+</div>
+</div>
+<h3>5. 洗衣服：什麼時候洗？衣服還沒乾</h3>
+<p><span class="label practical">Practical Usage</span> 曼谷雨季、住公寓很實用。</p>
+<div class="bubble-wrap">
+<div class="bubble a">
+<span class="speaker a">Roommate</span>
+<div class="triad"><div class="thai">ปกติซักผ้าตอนไหนคะ</div><div class="roman">bpòk-gà-dtì sák phâa dtɔɔn nǎi khá</div><div class="eng">When do you usually do laundry?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ซักผ้าตอนเช้าค่ะ แล้วตากผ้าตอนสายค่ะ</div><div class="roman">sák phâa dtɔɔn cháo khâ, lɛ́ɛw dtàak phâa dtɔɔn sǎai khâ</div><div class="eng">I do laundry in the morning and hang it to dry late in the morning.</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Roommate</span>
+<div class="triad"><div class="thai">แห้งเร็วไหมคะ</div><div class="roman">hɛ̂ɛng rew mái khá</div><div class="eng">Does it dry quickly?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ไม่ค่อยเร็วค่ะ ห้องชื้นมากค่ะ</div><div class="roman">mâi khɔ̂i rew khâ, hɔ̂ng chʉ́ʉn mâak khâ</div><div class="eng">Not very quickly. The room is very humid.</div></div>
+</div>
+</div>
+<h3>6. 比較泰文和英文：哪個比較難？</h3>
+<p><span class="label textbook">Textbook-based</span> 比較級核心句。</p>
+<div class="bubble-wrap">
+<div class="bubble a">
+<span class="speaker a">Thai Friend</span>
+<div class="triad"><div class="thai">ภาษาไทยกับภาษาอังกฤษ อะไรยากกว่ากันคะ</div><div class="roman">phaa-sǎa thai gàp phaa-sǎa ang-grìt à-rai yâak gwàa-gan khá</div><div class="eng">Between Thai and English, which is harder?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div><div class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div><div class="eng">Thai is harder than English.</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Thai Friend</span>
+<div class="triad"><div class="thai">ทำไมคะ</div><div class="roman">tham-mai khá</div><div class="eng">Why?</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">เพราะว่าเสียงวรรณยุกต์ยากค่ะ</div><div class="roman">phrɔ́-wâa sǐang wan-ná-yúk yâak khâ</div><div class="eng">Because the tones are difficult.</div></div>
+</div>
+</div>
+<h3>7. 比較交通：BTS 和公車哪個比較方便？</h3>
+<p><span class="label local">Supplement / Local usage</span> 曼谷生活補充。</p>
+<div class="bubble-wrap">
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">บีทีเอสกับรถเมล์ อะไรสะดวกกว่ากันคะ</div><div class="roman">BTS gàp rót-mee à-rai sà-dùak gwàa-gan khá</div><div class="eng">Between BTS and bus, which is more convenient?</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">บีทีเอสสะดวกกว่ารถเมล์ค่ะ</div><div class="roman">BTS sà-dùak gwàa rót-mee khâ</div><div class="eng">BTS is more convenient than the bus.</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Friend</span>
+<div class="triad"><div class="thai">แต่แพงกว่าด้วยค่ะ</div><div class="roman">dtɛ̀ɛ phɛɛng gwàa dûai khâ</div><div class="eng">But it is also more expensive.</div></div>
+</div>
+</div>
+<h3>8. 看房/住處：哪個房間比較乾淨？</h3>
+<p><span class="label practical">Practical Usage</span> 租屋、飯店、看公寓情境。</p>
+<div class="bubble-wrap">
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">ห้องนี้กับห้องนั้น ที่ไหนสะอาดกว่ากันคะ</div><div class="roman">hɔ̂ng níi gàp hɔ̂ng nán thîi-nǎi sà-àat gwàa-gan khá</div><div class="eng">Between this room and that room, which is cleaner?</div></div>
+</div>
+<div class="bubble a">
+<span class="speaker a">Agent</span>
+<div class="triad"><div class="thai">ห้องนี้สะอาดกว่าค่ะ</div><div class="roman">hɔ̂ng níi sà-àat gwàa khâ</div><div class="eng">This room is cleaner.</div></div>
+</div>
+<div class="bubble b">
+<span class="speaker b">You</span>
+<div class="triad"><div class="thai">แต่ห้องนี้ชื้นไหมคะ</div><div class="roman">dtɛ̀ɛ hɔ̂ng níi chʉ́ʉn mái khá</div><div class="eng">But is this room humid?</div></div>
+</div>
+</div>
+</section>
+<section class="tab-content" id="mistakes">
+<h2>Common Mistakes &amp; Quick Review</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why It’s Wrong / Risky</th>
+<th>Better Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">กำลัง 和 อยู่ 不知道放哪</div><div class="roman">gam-lang / yùu</div><div class="eng">currently / progressive marker</div></div></td>
+<td><span class="thai">กำลัง</span> 放動詞前；<span class="thai">อยู่</span> 放句尾。</td>
+<td><div class="triad"><div class="thai">ฉันกำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">chǎn gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">I am reading a book right now.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ให้ 只記成 give</div><div class="roman">hâi</div><div class="eng">give / for / let / make</div></div></td>
+<td>本課 <span class="thai">ให้</span> 有四種結構：給、為某人做、讓某人做、做到某種狀態。</td>
+<td>
+<div class="triad"><div class="thai">ให้ของขวัญแฟน</div><div class="roman">hâi khɔ̌ɔng-khwǎn fɛɛn</div><div class="eng">give a gift to partner</div></div>
+<div class="triad"><div class="thai">ทำอาหารให้ฉัน</div><div class="roman">tham aa-hǎan hâi chǎn</div><div class="eng">cook for me</div></div>
+<div class="triad"><div class="thai">ให้นักเรียนทำการบ้าน</div><div class="roman">hâi nák-riian tham gaan-bâan</div><div class="eng">have students do homework</div></div>
+<div class="triad"><div class="thai">ล้างจานให้สะอาด</div><div class="roman">láang jaan hâi sà-àat</div><div class="eng">wash dishes clean</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ทำความสะอาด vs สะอาด</div><div class="roman">tham khwaam sà-àat vs sà-àat</div><div class="eng">cleaning vs clean</div></div></td>
+<td><span class="thai">สะอาด</span> 是形容詞；<span class="thai">ทำความสะอาด</span> 是動詞片語「打掃」。</td>
+<td>
+<div class="triad"><div class="thai">ห้องสะอาดค่ะ</div><div class="roman">hɔ̂ng sà-àat khâ</div><div class="eng">The room is clean.</div></div>
+<div class="triad"><div class="thai">แม่บ้านทำความสะอาดห้องค่ะ</div><div class="roman">mɛ̂ɛ-bâan tham khwaam sà-àat hɔ̂ng khâ</div><div class="eng">The housekeeper cleans the room.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">แห้ง / เปียก / ชื้น 混用</div><div class="roman">hɛ̂ɛng / bpìak / chʉ́ʉn</div><div class="eng">dry / wet / humid-damp</div></div></td>
+<td><span class="thai">แห้ง</span> 是乾；<span class="thai">เปียก</span> 是濕掉；<span class="thai">ชื้น</span> 是潮濕、有濕氣。</td>
+<td>
+<div class="triad"><div class="thai">ผ้าแห้งแล้วค่ะ</div><div class="roman">phâa hɛ̂ɛng lɛ́ɛw khâ</div><div class="eng">The clothes are dry now.</div></div>
+<div class="triad"><div class="thai">เสื้อเปียกค่ะ</div><div class="roman">sʉ̂a bpìak khâ</div><div class="eng">The shirt is wet.</div></div>
+<div class="triad"><div class="thai">ห้องชื้นมากค่ะ</div><div class="roman">hɔ̂ng chʉ́ʉn mâak khâ</div><div class="eng">The room is very humid/damp.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">กว่า 放錯位置</div><div class="roman">gwàa</div><div class="eng">more than</div></div></td>
+<td><span class="thai">กว่า</span> 放在形容詞或程度詞後面。</td>
+<td><div class="triad"><div class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div><div class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div><div class="eng">Thai is harder than English.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">มากกว่า vs กว่า</div><div class="roman">mâak-gwàa vs gwàa</div><div class="eng">more / more than</div></div></td>
+<td>形容詞比較通常用 <span class="thai">Adj + กว่า</span>；動詞程度比較常用 <span class="thai">V + Adj/Adv + มากกว่า</span>。</td>
+<td>
+<div class="triad"><div class="thai">ห้องนี้สะอาดกว่าค่ะ</div><div class="roman">hɔ̂ng níi sà-àat gwàa khâ</div><div class="eng">This room is cleaner.</div></div>
+<div class="triad"><div class="thai">แฟนชอบทำอาหารมากกว่าฉันค่ะ</div><div class="roman">fɛɛn chɔ̂ɔp tham aa-hǎan mâak-gwàa chǎn khâ</div><div class="eng">My partner likes cooking more than I do.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">เหมือนกัน vs พอ ๆ กัน</div><div class="roman">mʉ̌an-gan vs phɔɔ-phɔɔ gan</div><div class="eng">same vs about the same</div></div></td>
+<td><span class="thai">เหมือนกัน</span> 是一樣；<span class="thai">พอ ๆ กัน</span> 是差不多，口語很常用。</td>
+<td>
+<div class="triad"><div class="thai">ยากเหมือนกันค่ะ</div><div class="roman">yâak mʉ̌an-gan khâ</div><div class="eng">They are equally difficult.</div></div>
+<div class="triad"><div class="thai">ยากพอ ๆ กันค่ะ</div><div class="roman">yâak phɔɔ-phɔɔ gan khâ</div><div class="eng">They are about equally difficult.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="tip red">
+<strong>本課最重要記憶點：</strong>
+<p>1. <span class="thai">กำลัง...อยู่</span> / <span class="roman">gam-lang...yùu</span> / <span class="eng">be doing...right now</span></p>
+<p>2. <span class="thai">ทำอาหารให้ฉัน</span> / <span class="roman">tham aa-hǎan hâi chǎn</span> / <span class="eng">cook for me</span></p>
+<p>3. <span class="thai">ล้างจานให้สะอาด</span> / <span class="roman">láang jaan hâi sà-àat</span> / <span class="eng">wash dishes clean</span></p>
+<p>4. <span class="thai">ฉันทำงานบ้านเองค่ะ</span> / <span class="roman">chǎn tham-ngaan-bâan eeng khâ</span> / <span class="eng">I do housework by myself</span></p>
+<p>5. <span class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</span> / <span class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</span> / <span class="eng">Thai is harder than English</span></p>
+</div>
+</section>
+<section class="tab-content" id="practice">
+<h2>Practice Questions</h2>
+<h3>A. Vocabulary Recall</h3>
+<details>
+<summary>1. currently / be doing</summary>
+<div class="triad"><div class="thai">กำลัง</div><div class="roman">gam-lang</div><div class="eng">currently / be doing</div></div>
+<p>Chinese Explanation: 放動詞前，表示正在。</p>
+</details>
+<details>
+<summary>2. do housework</summary>
+<div class="triad"><div class="thai">ทำงานบ้าน</div><div class="roman">tham-ngaan-bâan</div><div class="eng">do housework</div></div>
+<p>Chinese Explanation: 家事總稱。</p>
+</details>
+<details>
+<summary>3. clean / do cleaning</summary>
+<div class="triad"><div class="thai">ทำความสะอาด</div><div class="roman">tham khwaam sà-àat</div><div class="eng">clean / do cleaning</div></div>
+<p>Chinese Explanation: 動詞片語，不是形容詞。</p>
+</details>
+<details>
+<summary>4. wash dishes</summary>
+<div class="triad"><div class="thai">ล้างจาน</div><div class="roman">láang jaan</div><div class="eng">wash dishes</div></div>
+<p>Chinese Explanation: <span class="thai">ล้าง</span> = wash。</p>
+</details>
+<details>
+<summary>5. by oneself</summary>
+<div class="triad"><div class="thai">เอง</div><div class="roman">eeng</div><div class="eng">by oneself</div></div>
+<p>Chinese Explanation: 放在動作後，表示自己做。</p>
+</details>
+<h3>B. Translation Practice</h3>
+<details>
+<summary>1. What are you doing right now?</summary>
+<div class="triad"><div class="thai">คุณกำลังทำอะไรอยู่คะ</div><div class="roman">khun gam-lang tham à-rai yùu khá</div><div class="eng">What are you doing right now?</div></div>
+<p>Chinese Explanation: 教材完整句。</p>
+</details>
+<details>
+<summary>2. I am reading a book right now.</summary>
+<div class="triad"><div class="thai">ฉันกำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">chǎn gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">I am reading a book right now.</div></div>
+<p>Chinese Explanation: <span class="thai">กำลัง...อยู่</span> 表示正在進行。</p>
+</details>
+<details>
+<summary>3. The chef cooks food for me.</summary>
+<div class="triad"><div class="thai">พ่อครัวทำอาหารให้ฉันค่ะ</div><div class="roman">phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ</div><div class="eng">The chef cooks food for me.</div></div>
+<p>Chinese Explanation: <span class="thai">ให้</span> = for me。</p>
+</details>
+<details>
+<summary>4. The teacher has the students do homework.</summary>
+<div class="triad"><div class="thai">ครูให้นักเรียนทำการบ้านค่ะ</div><div class="roman">khruu hâi nák-riian tham gaan-bâan khâ</div><div class="eng">The teacher has the students do homework.</div></div>
+<p>Chinese Explanation: <span class="thai">ให้</span> = let / have someone do。</p>
+</details>
+<details>
+<summary>5. Please wipe the table clean.</summary>
+<div class="triad"><div class="thai">เช็ดโต๊ะให้สะอาดหน่อยค่ะ</div><div class="roman">chét dtó hâi sà-àat nɔ̀i khâ</div><div class="eng">Please wipe the table clean.</div></div>
+<p>Chinese Explanation: <span class="thai">ให้สะอาด</span> = 到乾淨為止。</p>
+</details>
+<details>
+<summary>6. I do housework by myself.</summary>
+<div class="triad"><div class="thai">ฉันทำงานบ้านเองค่ะ</div><div class="roman">chǎn tham-ngaan-bâan eeng khâ</div><div class="eng">I do housework by myself.</div></div>
+<p>Chinese Explanation: <span class="thai">เอง</span> = by oneself。</p>
+</details>
+<details>
+<summary>7. Thai is harder than English.</summary>
+<div class="triad"><div class="thai">ภาษาไทยยากกว่าภาษาอังกฤษค่ะ</div><div class="roman">phaa-sǎa thai yâak gwàa phaa-sǎa ang-grìt khâ</div><div class="eng">Thai is harder than English.</div></div>
+<p>Chinese Explanation: <span class="thai">กว่า</span> 放在形容詞後。</p>
+</details>
+<h3>C. Street Thai Conversion</h3>
+<details>
+<summary>1. Textbook: คุณกำลังทำอะไรอยู่คะ → Local version?</summary>
+<div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing now?</div></div>
+<p>Chinese Explanation: 口語常省略 <span class="thai">กำลัง</span>。</p>
+</details>
+<details>
+<summary>2. Textbook: ภาษาไทยกับภาษาอังกฤษ อะไรยากกว่ากันคะ → Short local version?</summary>
+<div class="triad"><div class="thai">ไทยกับอังกฤษ อันไหนยากกว่าคะ</div><div class="roman">thai gàp ang-grìt an nǎi yâak gwàa khá</div><div class="eng">Thai and English, which one is harder?</div></div>
+<p>Chinese Explanation: 更口語、更短。</p>
+</details>
+<h3>D. Mini Role-play</h3>
+<div class="tip blue">
+      情境：朋友問你現在在做什麼。你要說你正在做家事，正在洗衣服，等一下會回訊息。
+    </div>
+<details>
+<summary>Suggested Answer</summary>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing now?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">กำลังทำงานบ้านอยู่ค่ะ</div><div class="roman">gam-lang tham-ngaan-bâan yùu khâ</div><div class="eng">I’m doing housework right now.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">กำลังซักผ้าอยู่ค่ะ</div><div class="roman">gam-lang sák phâa yùu khâ</div><div class="eng">I’m doing laundry right now.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">เดี๋ยวตอบนะคะ</div><div class="roman">dǐaw dtɔ̀ɔp ná khá</div><div class="eng">I’ll reply later.</div></div></div>
+</div>
+</details>
+<div class="tip blue">
+      情境：你要請清潔阿姨幫忙打掃房間、拖地、擦桌子。
+    </div>
+<details>
+<summary>Suggested Answer</summary>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ช่วยทำความสะอาดห้องให้หน่อยได้ไหมคะ</div><div class="roman">chûai tham khwaam sà-àat hɔ̂ng hâi nɔ̀i dâai mái khá</div><div class="eng">Could you please clean the room for me?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ช่วยถูพื้นให้สะอาดหน่อยค่ะ</div><div class="roman">chûai thǔu phʉ́ʉn hâi sà-àat nɔ̀i khâ</div><div class="eng">Please mop the floor clean.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ช่วยเช็ดโต๊ะให้หน่อยค่ะ</div><div class="roman">chûai chét dtó hâi nɔ̀i khâ</div><div class="eng">Please wipe the table for me.</div></div></div>
+</div>
+</details>
+
+
+</section><section class="tab-content" id="top10"><h2>今日最重要 10 句</h2><table>
+<thead><tr><th>#</th><th>Thai / Romanization / English</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><div class="triad"><div class="thai">ตอนนี้ทำอะไรอยู่คะ</div><div class="roman">dtɔɔn-níi tham à-rai yùu khá</div><div class="eng">What are you doing now?</div></div></td><td>LINE 聊天</td></tr>
+<tr><td>2</td><td><div class="triad"><div class="thai">กำลังอ่านหนังสืออยู่ค่ะ</div><div class="roman">gam-lang àan nǎng-sʉ̌ʉ yùu khâ</div><div class="eng">I’m reading / studying right now.</div></div></td><td>正在讀書</td></tr>
+<tr><td>3</td><td><div class="triad"><div class="thai">กำลังขับรถอยู่ค่ะ เดี๋ยวโทรกลับนะคะ</div><div class="roman">gam-lang khàp rót yùu khâ, dǐaw thoo glàp ná khá</div><div class="eng">I’m driving right now. I’ll call back later.</div></div></td><td>開車中回覆</td></tr>
+<tr><td>4</td><td><div class="triad"><div class="thai">พ่อครัวทำอาหารให้ฉันค่ะ</div><div class="roman">phɔ̂ɔ-khrua tham aa-hǎan hâi chǎn khâ</div><div class="eng">The chef cooks food for me.</div></div></td><td>ให้ = for someone</td></tr>
+<tr><td>5</td><td><div class="triad"><div class="thai">ช่วยทำความสะอาดห้องให้หน่อยได้ไหมคะ</div><div class="roman">chûai tham khwaam sà-àat hɔ̂ng hâi nɔ̀i dâai mái khá</div><div class="eng">Could you please clean the room for me?</div></div></td><td>飯店/公寓</td></tr>
+<tr><td>6</td><td><div class="triad"><div class="thai">เช็ดโต๊ะให้สะอาดหน่อยค่ะ</div><div class="roman">chét dtó hâi sà-àat nɔ̀i khâ</div><div class="eng">Please wipe the table clean.</div></div></td><td>請擦桌子</td></tr>
+<tr><td>7</td><td><div class="triad"><div class="thai">ฉันทำงานบ้านเองค่ะ</div><div class="roman">chǎn tham-ngaan-bâan eeng khâ</div><div class="eng">I do housework by myself.</div></div></td><td>自己做家事</td></tr>
+<tr><td>8</td><td><div class="triad"><div class="thai">ผ้ายังไม่แห้งค่ะ</div><div class="roman">phâa yang mâi hɛ̂ɛng khâ</div><div class="eng">The clothes are not dry yet.</div></div></td><td>洗衣/曬衣</td></tr>
+<tr><td>9</td><td><div class="triad"><div class="thai">ภาษาไทยกับภาษาอังกฤษ อะไรยากกว่ากันคะ</div><div class="roman">phaa-sǎa thai gàp phaa-sǎa ang-grìt à-rai yâak gwàa-gan khá</div><div class="eng">Between Thai and English, which is harder?</div></div></td><td>比較句</td></tr>
+<tr><td>10</td><td><div class="triad"><div class="thai">ยากพอ ๆ กันค่ะ</div><div class="roman">yâak phɔɔ-phɔɔ gan khâ</div><div class="eng">They are about equally difficult.</div></div></td><td>口語回答差不多</td></tr>
+</tbody>
+</table></section><section class="tab-content" id="favorites"><h2>♥｜收藏字卡</h2><p class="favorites-intro">收藏會儲存在目前瀏覽器。點 Vocabulary 表格右側的「♡ 收藏」即可加入。</p><div class="favorites-list" id="favoritesList"></div></section>
+</div>
+<script>
+  function openTab(event, tabId) {
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+
+    contents.forEach(content => content.classList.remove('active'));
+    buttons.forEach(button => button.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+// ── TTS ──────────────────────────────────────────────
+let thaiVoice = null;
+let activBtn  = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  thaiVoice = voices.find(v => v.lang === 'th-TH') ||
+              voices.find(v => v.lang.startsWith('th')) ||
+              null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakThai(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+  if (activBtn === btn && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+    activBtn = null;
+    return;
+  }
+  speechSynthesis.cancel();
+  if (activBtn) {
+    activBtn.classList.remove('speaking');
+    activBtn.textContent = '🔊';
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang  = 'th-TH';
+  utter.rate  = 0.85;
+  utter.pitch = 1.0;
+  if (thaiVoice) utter.voice = thaiVoice;
+  utter.onstart = () => {
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    activBtn = btn;
+  };
+  utter.onend = utter.onerror = () => {
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+    activBtn = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div.thai').forEach(el => {
+    const rawText = el.textContent.trim();
+    if (!rawText) return;
+    const span = document.createElement('span');
+    span.className = 'thai-text';
+    span.textContent = rawText;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '🔊';
+    btn.title = '唸出泰文';
+    btn.setAttribute('aria-label', '播放發音');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(rawText, btn);
+    });
+    el.textContent = '';
+    el.appendChild(span);
+    el.appendChild(btn);
+  });
+});
+</script>
+<script>
+(function () {
+  function speakText(text, el) {
+    if (!text || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.audio-pill.speaking, .colloc-chip.speaking').forEach(function (node) {
+      node.classList.remove('speaking');
+    });
+    if (el) el.classList.add('speaking');
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.82;
+    utterance.onend = function () { if (el) el.classList.remove('speaking'); };
+    utterance.onerror = function () { if (el) el.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  window.playCollocationThai = function (el) {
+    speakText(el && el.dataset ? el.dataset.thai : '', el);
+  };
+
+  document.addEventListener('click', function (event) {
+    var pill = event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var pill = event.target.closest && event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+})();
+</script>
+<script id="thai-book2-dailynotes-favorites-core">
+/* Daily Notes-style favorites: fixed card fields + explicit per-row data. */
+(function () {
+  const key = 'thaiBook2_day2_favorites';
+  const list = document.getElementById('favoritesList');
+
+  function idOf(f) {
+    return [f.thai || '', f.rom || '', f.eng || ''].join('\u241f');
+  }
+
+  function itemFromButton(btn) {
+    return {
+      thai: btn.dataset.thai || '',
+      rom: btn.dataset.rom || '',
+      eng: btn.dataset.eng || '',
+      cat: btn.dataset.cat || '',
+      exThai: btn.dataset.exThai || '',
+      exRom: btn.dataset.exRom || '',
+      exEng: btn.dataset.exEng || '',
+      grammar: btn.dataset.grammar || '',
+      colloc: btn.dataset.colloc || ''
+    };
+  }
+
+  function getRegistry() {
+    const registry = new Map();
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      registry.set(idOf(item), item);
+    });
+    return registry;
+  }
+
+  function hydrateItem(item, registry) {
+    const base = registry.get(idOf(item)) || {};
+    return {
+      thai: item.thai || base.thai || '',
+      rom: item.rom || base.rom || '',
+      eng: item.eng || base.eng || '',
+      cat: item.cat || base.cat || '',
+      exThai: item.exThai || base.exThai || '',
+      exRom: item.exRom || base.exRom || '',
+      exEng: item.exEng || base.exEng || '',
+      grammar: item.grammar || base.grammar || '',
+      colloc: item.colloc || base.colloc || ''
+    };
+  }
+
+  function getFavs() {
+    let items = [];
+    try {
+      items = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      items = [];
+    }
+    const registry = getRegistry();
+    const hydrated = items.map(function (item) { return hydrateItem(item || {}, registry); });
+    const unique = [];
+    const seen = new Set();
+    hydrated.forEach(function (item) {
+      const id = idOf(item);
+      if (item.thai && !seen.has(id)) {
+        seen.add(id);
+        unique.push(item);
+      }
+    });
+    return unique;
+  }
+
+  function saveFavs(items) {
+    localStorage.setItem(key, JSON.stringify(items));
+  }
+
+  function categoryClass(category) {
+    const text = (category || '').toLowerCase();
+    if (text.includes('textbook')) return 'textbook';
+    if (text.includes('local')) return 'local';
+    if (text.includes('review')) return 'review';
+    if (text.includes('mistake')) return 'warn';
+    return 'practical';
+  }
+
+  function speak(text, button) {
+    if (!text) return;
+    if (typeof window.speakThai === 'function') {
+      window.speakThai(text, button);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.85;
+    if (button) button.classList.add('speaking');
+    utterance.onend = utterance.onerror = function () {
+      if (button) button.classList.remove('speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function makeAudioButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'speak-btn';
+    button.textContent = '🔊';
+    button.title = '唸出泰文';
+    button.setAttribute('aria-label', '播放發音');
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      speak(text, button);
+    });
+    return button;
+  }
+
+  function updateButtons() {
+    const ids = new Set(getFavs().map(idOf));
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      const active = ids.has(idOf(item));
+      btn.classList.toggle('is-favorite', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '★ 已收藏' : '♡ 收藏';
+    });
+  }
+
+  function renderFavorites() {
+    if (!list) return;
+    const favorites = getFavs();
+    list.innerHTML = '';
+
+    if (!favorites.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = '目前還沒有收藏字卡，點 Vocabulary 裡的「♡ 收藏」來加入。';
+      list.appendChild(empty);
+      return;
+    }
+
+    favorites.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'favorite-card';
+
+      const thai = document.createElement('div');
+      thai.className = 'favorite-thai';
+      thai.append(document.createTextNode(item.thai || ''));
+      thai.appendChild(makeAudioButton(item.thai || ''));
+
+      const rom = document.createElement('div');
+      rom.className = 'roman';
+      rom.textContent = item.rom || '';
+
+      const eng = document.createElement('div');
+      eng.className = 'eng';
+      eng.textContent = item.eng || '';
+
+      const category = document.createElement('div');
+      category.className = 'favorite-category';
+      const tag = document.createElement('span');
+      tag.className = 'label ' + categoryClass(item.cat);
+      tag.textContent = item.cat || 'Vocabulary';
+      category.appendChild(tag);
+
+      const example = document.createElement('div');
+      example.className = 'favorite-example';
+      const exampleTitle = document.createElement('div');
+      exampleTitle.className = 'favorite-example-title';
+      exampleTitle.textContent = 'Example';
+      example.appendChild(exampleTitle);
+
+      const exampleThai = document.createElement('div');
+      exampleThai.className = 'thai';
+      exampleThai.append(document.createTextNode(item.exThai || '—'));
+      if (item.exThai) exampleThai.appendChild(makeAudioButton(item.exThai));
+      example.appendChild(exampleThai);
+
+      const exampleRom = document.createElement('div');
+      exampleRom.className = 'roman';
+      exampleRom.textContent = item.exRom || '';
+      example.appendChild(exampleRom);
+
+      const exampleEng = document.createElement('div');
+      exampleEng.className = 'eng';
+      exampleEng.textContent = item.exEng || '';
+      example.appendChild(exampleEng);
+
+      const expand = buildExpandSection(item);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-fav';
+      remove.textContent = '移除收藏';
+      remove.addEventListener('click', function () {
+        const updated = getFavs().filter(function (fav) { return idOf(fav) !== idOf(item); });
+        saveFavs(updated);
+        renderFavorites();
+        updateButtons();
+      });
+
+      card.append(thai, rom, eng, category, example);
+      if (expand) card.appendChild(expand);
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  function buildExpandSection(item) {
+    let collocList = [];
+    try { collocList = JSON.parse(item.colloc || '[]'); } catch (e) { collocList = []; }
+    const hasGrammar = !!(item.grammar && item.grammar.trim());
+    if (!hasGrammar && !collocList.length) return null;
+
+    const details = document.createElement('details');
+    details.className = 'fav-expand';
+    const summary = document.createElement('summary');
+    summary.textContent = '展開更多：用法 / 搭配詞';
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'fav-expand-body';
+
+    if (hasGrammar) {
+      const sec = document.createElement('div');
+      sec.className = 'fav-expand-section';
+      const title = document.createElement('div');
+      title.className = 'fav-expand-title';
+      title.textContent = 'Usage';
+      sec.appendChild(title);
+      const text = document.createElement('div');
+      text.className = 'fav-expand-usage';
+      text.innerHTML = item.grammar;
+      sec.appendChild(text);
+      body.appendChild(sec);
+    }
+
+    if (collocList.length) {
+      const sec2 = document.createElement('div');
+      sec2.className = 'fav-expand-section';
+      const title2 = document.createElement('div');
+      title2.className = 'fav-expand-title';
+      title2.textContent = 'Collocations';
+      sec2.appendChild(title2);
+      const pillWrap = document.createElement('div');
+      pillWrap.className = 'fav-expand-colloc';
+      collocList.forEach(function (c) {
+        const chip = document.createElement('span');
+        chip.className = 'colloc-chip';
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.dataset.thai = c.thai || '';
+        const t = document.createElement('span');
+        t.className = 'thai';
+        t.textContent = c.thai || '';
+        chip.appendChild(t);
+        if (c.en) {
+          const en = document.createElement('span');
+          en.className = 'en-colloc';
+          en.textContent = c.en;
+          chip.appendChild(en);
+        }
+        pillWrap.appendChild(chip);
+      });
+      sec2.appendChild(pillWrap);
+      body.appendChild(sec2);
+    }
+
+    details.appendChild(body);
+    return details;
+  }
+
+  function toggleFavorite(btn) {
+    const item = itemFromButton(btn);
+    if (!item.thai) return;
+    const favorites = getFavs();
+    const id = idOf(item);
+    const index = favorites.findIndex(function (fav) { return idOf(fav) === id; });
+    if (index >= 0) favorites.splice(index, 1);
+    else favorites.push(item);
+    saveFavs(favorites);
+    updateButtons();
+    renderFavorites();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavorite(btn);
+      });
+    });
+    const hydrated = getFavs();
+    if (hydrated.length) saveFavs(hydrated);
+    updateButtons();
+    renderFavorites();
+  });
+})();
+</script></body>
+</html>
