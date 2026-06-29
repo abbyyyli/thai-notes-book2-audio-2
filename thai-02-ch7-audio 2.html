@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Book 2｜Day 7 學習指南</title>
+<style>
+    :root {
+      --text: var(--color-text-primary, #1f2937);
+      --muted: #6b7280;
+      --line: rgba(107,114,128,.28);
+      --card: rgba(255,255,255,.72);
+      --orange: #f97316;
+      --orange-soft: rgba(249,115,22,.13);
+      --green: #16a34a;
+      --green-soft: rgba(22,163,74,.13);
+      --blue: #2563eb;
+      --blue-soft: rgba(37,99,235,.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124,58,237,.12);
+      --yellow: #ca8a04;
+      --yellow-soft: rgba(234,179,8,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      padding: 28px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(249,115,22,.10), rgba(22,163,74,.08), rgba(37,99,235,.06));
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+    h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 28px; font-size: 18px; }
+    h4 { margin: 18px 0 8px; font-size: 15px; }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 10px;
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.45);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .tab-btn {
+      border: .5px solid var(--line);
+      background: rgba(255,255,255,.65);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); background: rgba(249,250,251,.95); }
+
+    .tab-btn.active {
+      border-color: rgba(249,115,22,.55);
+      background: var(--orange-soft);
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 24px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.52);
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .label {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .label.textbook { background: var(--orange-soft); color: #c2410c; border: .5px solid rgba(249,115,22,.3); }
+    .label.local { background: var(--green-soft); color: #15803d; border: .5px solid rgba(22,163,74,.3); }
+    .label.review { background: var(--blue-soft); color: #1d4ed8; border: .5px solid rgba(37,99,235,.3); }
+    .label.warn { background: var(--red-soft); color: #b91c1c; border: .5px solid rgba(220,38,38,.3); }
+    .label.practical { background: var(--yellow-soft); color: #854d0e; border: .5px solid rgba(234,179,8,.35); }
+
+    .thai { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+    .roman { color: #6b7280; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .eng { font-size: 13px; color: var(--text); }
+
+    .triad { display: grid; gap: 2px; margin: 4px 0; }
+    .triad .thai::before { content: none; color: var(--muted); font-weight: 400; }
+    .triad .roman::before { content: none; color: var(--muted); font-family: inherit; }
+    .triad .eng::before { content: none; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: .5px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: rgba(243,244,246,.72); font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(249,250,251,.55); }
+
+    .tip {
+      border-left: 4px solid var(--green);
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .tip.orange { border-left-color: var(--orange); background: var(--orange-soft); }
+    .tip.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .tip.red { border-left-color: var(--red); background: var(--red-soft); }
+    .tip.yellow { border-left-color: var(--yellow); background: var(--yellow-soft); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      border: .5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .bubble-wrap { display: grid; gap: 10px; margin: 14px 0 24px; }
+
+    .bubble {
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 15px;
+      max-width: 84%;
+      background: rgba(255,255,255,.72);
+    }
+
+    .bubble.a { justify-self: start; border-left: 5px solid var(--blue); }
+    .bubble.b { justify-self: end; border-right: 5px solid var(--green); }
+    .bubble.c { justify-self: start; border-left: 5px solid var(--orange); }
+
+    .speaker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .speaker.a { background: var(--blue-soft); color: #1d4ed8; }
+    .speaker.b { background: var(--green-soft); color: #15803d; }
+    .speaker.c { background: var(--orange-soft); color: #c2410c; }
+
+    .pattern {
+      padding: 12px;
+      border: .5px dashed rgba(107,114,128,.45);
+      border-radius: 12px;
+      background: rgba(255,255,255,.5);
+      margin: 12px 0;
+    }
+
+    .classifier-chip {
+      display: inline-block;
+      border: .5px solid rgba(124,58,237,.3);
+      background: var(--purple-soft);
+      color: #5b21b6;
+      padding: 3px 9px;
+      border-radius: 9px;
+      font-weight: 800;
+      margin: 2px 4px 2px 0;
+    }
+
+    details {
+      border: .5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.45);
+    }
+
+    summary { cursor: pointer; font-weight: 700; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+        .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: .5px solid rgba(37,99,235,.3);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all .15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+    .speak-btn:hover {
+      background: rgba(37,99,235,.22);
+      transform: scale(1.12);
+    }
+    .speak-btn.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.4);
+      color: #c2410c;
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.18); }
+    }
+    div.thai {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .thai-text { flex: 1; }
+
+@media (max-width: 720px) {
+      body { padding: 14px; }
+      .tab-content { padding: 16px; }
+      table { font-size: 13px; }
+      .bubble { max-width: 100%; }
+    }
+  
+
+    /* ── ch1-19 clean triad + collocation pill patch ───────── */
+    .triad .thai::before,
+    .triad .roman::before,
+    .triad .eng::before { content: none !important; }
+
+    .collocation-pills,
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+      margin: 4px 0;
+    }
+
+    .audio-pill,
+    .colloc-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(240,253,244,.78);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 5px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color .12s ease, border-color .12s ease;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: none !important;
+      font: inherit;
+    }
+
+    .audio-pill:hover,
+    .audio-pill:focus-visible,
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(220,252,231,.86);
+      border-color: rgba(22,163,74,.32);
+      transform: none !important;
+      animation: none !important;
+      outline: none;
+    }
+
+    .audio-pill.speaking,
+    .colloc-chip.speaking {
+      background: rgba(220,252,231,.96) !important;
+      border-color: rgba(22,163,74,.38) !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill::before,
+    .audio-pill::after,
+    .colloc-chip::before,
+    .colloc-chip::after {
+      content: none !important;
+    }
+
+    .audio-pill .pill-thai,
+    .colloc-chip .thai {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .audio-pill .pill-eng,
+    .colloc-chip .en-colloc {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+  
+
+/* ── Daily Notes-style favorite cards ───────────────────────── */
+#favorites .favorites-intro{
+  color:var(--muted);
+  margin:0 0 14px;
+  font-size:13px;
+}
+.favorite-card{
+  position:relative;
+  border:.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  background:var(--card);
+  box-shadow:0 8px 20px rgba(0,0,0,.035);
+}
+.favorite-card .favorite-thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0 0 2px;
+  color:var(--text);
+  font-family:"Noto Sans Thai","Tahoma",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:1.35;
+}
+.favorite-card > .roman,
+.favorite-card > .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .favorite-category{
+  margin:10px 0 0;
+}
+.favorite-card .favorite-category .label{
+  font-size:11px;
+}
+.favorite-example{
+  margin-top:12px;
+  padding:11px;
+  border:.5px dashed var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.46);
+}
+.favorite-example-title{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.favorite-example .thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+}
+.favorite-example .roman,
+.favorite-example .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .remove-fav{
+  margin-top:12px;
+}
+.fav-expand{
+  margin-top:12px;
+  border:.5px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:rgba(255,255,255,.32);
+}
+.fav-expand > summary{
+  cursor:pointer;
+  list-style:none;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  user-select:none;
+}
+.fav-expand > summary::-webkit-details-marker{ display:none; }
+.fav-expand > summary::before{ content:"▸ "; }
+.fav-expand[open] > summary::before{ content:"▾ "; }
+.fav-expand-body{
+  padding:2px 12px 12px;
+}
+.fav-expand-section{ margin-top:10px; }
+.fav-expand-section:first-child{ margin-top:0; }
+.fav-expand-title{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:5px;
+}
+.fav-expand-usage{ font-size:13px; line-height:1.6; }
+.fav-expand-colloc{ display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+<style id="thai-book2-dailynotes-favorites">
+/* ── Fixed Daily Notes-style Favorites (Book 2) ── */
+#vocab .vocab-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0 24px; }
+#vocab .vocab-scroll table { min-width: 1040px; margin: 0; table-layout: fixed; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width: 11%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width: 21%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width: 17%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width: 7%; min-width: 104px; }
+.favorite-col,.fav-cell { text-align:center !important; vertical-align:middle !important; white-space:nowrap; }
+.fav-btn{border:.5px solid rgba(220,38,38,.30);border-radius:999px;padding:6px 10px;background:rgba(220,38,38,.07);color:#b91c1c;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.16s ease}
+.fav-btn:hover{background:rgba(220,38,38,.14);transform:translateY(-1px)}
+.fav-btn.is-favorite{background:rgba(234,179,8,.16);border-color:rgba(202,138,4,.40);color:#854d0e}
+#favorites .favorites-intro{color:var(--muted);font-size:13px;margin-bottom:14px}
+.favorites-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.favorites-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.favorites-list{grid-template-columns:1fr}}
+.favorite-card{position:relative;border:.5px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.favorite-card .favorite-thai{font-size:20px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.favorite-card .roman{display:block;margin-bottom:2px}.favorite-card .eng{display:block}
+.favorite-category{margin-top:8px}.favorite-example{margin-top:10px;padding:10px;border:.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+.favorite-example-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.remove-fav{margin-top:12px;border:.5px solid rgba(220,38,38,.28);border-radius:999px;background:transparent;color:#b91c1c;padding:5px 9px;cursor:pointer;font:inherit;font-size:12px}
+.empty-state{border:.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.35)}
+.classifier-note{margin-top:7px;padding-top:7px;border-top:.5px dashed var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:720px){#vocab .vocab-scroll table{min-width:980px}.fav-btn{padding:5px 8px}}
+</style><style id="lecture-clean-layout-style">
+/* ── Lecture layout cleanup ────────────────────────────────── */
+#vocab .vocab-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:12px 0 24px;
+  border-radius:12px;
+}
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:900px;
+  margin:0;
+  table-layout:fixed;
+}
+#vocab .vocab-scroll th,
+#vocab .vocab-scroll td { padding:8px 9px; overflow-wrap:anywhere; word-break:normal; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width:21%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width:10%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width:20%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width:15%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width:22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width:12%; min-width:96px; }
+#vocab .vocab-triad-header { white-space:normal; line-height:1.35; }
+#vocab .roman, #vocab .eng { overflow-wrap:anywhere; }
+#vocab .vocab-group-title {
+  margin:30px 0 8px;
+  padding-top:18px;
+  border-top:.5px solid var(--line);
+  font-size:17px;
+}
+#vocab .vocab-group-title:first-of-type { border-top:0; padding-top:0; }
+#supplement .supplement-section {
+  margin:26px 0 0;
+  padding-top:24px;
+  border-top:.5px solid var(--line);
+}
+#supplement .supplement-section:first-of-type { margin-top:0; padding-top:0; border-top:0; }
+#supplement .supplement-section-title {
+  margin:0 0 14px;
+  padding:0 0 8px;
+  font-size:18px;
+  border-bottom:.5px solid var(--line);
+}
+#supplement .supplement-section > h3:not(.supplement-section-title) { margin-top:22px; }
+#supplement .supplement-table-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:14px 0 22px;
+  border-radius:12px;
+}
+#supplement .supplement-table-scroll table { min-width:720px; margin:0; }
+#supplement .supplement-review-section { background:rgba(37,99,235,.035); border-radius:14px; padding:18px; }
+#supplement .supplement-review-section .supplement-section-title { margin-top:0; }
+@media(max-width:720px){
+  #vocab .vocab-scroll table { min-width:860px !important; }
+  #vocab .vocab-scroll th, #vocab .vocab-scroll td { padding:8px; }
+  #supplement .supplement-section { padding-top:20px; }
+}
+</style>
+<style id="vocab-column-balance-final">
+/* Vocabulary column balance｜preserve original lesson emphasis on Collocations */
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+}
+/* Thai / Romanization / English */
+#vocab .vocab-scroll th:nth-child(1),
+#vocab .vocab-scroll td:nth-child(1) { width:20%; }
+/* Category */
+#vocab .vocab-scroll th:nth-child(2),
+#vocab .vocab-scroll td:nth-child(2) { width:9%; }
+/* Grammar Notes */
+#vocab .vocab-scroll th:nth-child(3),
+#vocab .vocab-scroll td:nth-child(3) { width:17%; }
+/* Collocations — intentionally the widest learning column */
+#vocab .vocab-scroll th:nth-child(4),
+#vocab .vocab-scroll td:nth-child(4) { width:28%; }
+/* Example Sentence */
+#vocab .vocab-scroll th:nth-child(5),
+#vocab .vocab-scroll td:nth-child(5) { width:18%; }
+/* Favorite — compact utility column only */
+#vocab .vocab-scroll th:nth-child(6),
+#vocab .vocab-scroll td:nth-child(6) { width:8%; min-width:90px; }
+#vocab .favorite-col,
+#vocab .fav-cell { padding-left:7px !important; padding-right:7px !important; }
+#vocab .fav-btn { padding:5px 8px; font-size:11.5px; }
+@media (max-width:720px){
+  #vocab .vocab-scroll table { min-width:1120px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="hero">
+<h1>Thai Book 2｜Day 7 學習指南</h1>
+<p class="subtitle">主題：地址、郵局與文件、行政區、國家與首都、方向與地區、從哪裡來、哪裡有名、第一次來/去的時間</p>
+<p>
+<span class="label textbook">Textbook-based</span>
+<span class="label local">Supplement / Local usage</span>
+<span class="label practical">Practical Usage</span>
+<span class="label review">Review</span>
+<span class="label warn">Common mistake</span>
+</p>
+</section>
+<nav class="tabs">
+<button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button><button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button><button class="tab-btn" onclick="openTab(event, 'classifiers')">Classifiers</button><button class="tab-btn" onclick="openTab(event, 'supplement')" type="button">Supplement</button><button class="tab-btn" onclick="openTab(event, 'structures')">Structures</button><button class="tab-btn" onclick="openTab(event, 'street')">Textbook vs Street</button><button class="tab-btn" onclick="openTab(event, 'bangkok')">Bangkok Expansion</button><button class="tab-btn" onclick="openTab(event, 'dialogues')">Dialogues</button><button class="tab-btn" onclick="openTab(event, 'mistakes')">Mistakes</button><button class="tab-btn" onclick="openTab(event, 'practice')">Practice</button><button class="tab-btn" onclick="openTab(event, 'top10')">Top 10</button><button aria-label="收藏" class="tab-btn" id="favoritesTab" onclick="openTab(event, 'favorites')" title="收藏" type="button">♥</button></nav>
+<section class="tab-content active" id="overview">
+<h2>Lesson Overview</h2>
+<p>
+      Day 7 的核心是「地點資訊」。這課先從郵件、文件、地址欄開始，學會看懂泰國地址裡常出現的詞，例如：
+    </p>
+<div class="cards">
+<div class="card">
+<div class="mini-title">Address</div>
+<div class="triad">
+<div class="thai">ที่อยู่</div>
+<div class="roman">thîi-yùu</div>
+<div class="eng">address</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Document</div>
+<div class="triad">
+<div class="thai">เอกสาร</div>
+<div class="roman">èek-gà-sǎan</div>
+<div class="eng">document</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Country / Capital</div>
+<div class="triad">
+<div class="thai">ประเทศ / เมืองหลวง</div>
+<div class="roman">bprà-thêet / mʉang-lǔang</div>
+<div class="eng">country / capital city</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">From where?</div>
+<div class="triad">
+<div class="thai">มาจากที่ไหนคะ</div>
+<div class="roman">maa jàak thîi-nǎi khá</div>
+<div class="eng">Where are you from?</div>
+</div>
+</div>
+</div>
+<p>
+      之後教材進入地理詞：國家、首都、省、城市、地區、方向。你會開始能說：
+    </p>
+<div class="pattern">
+<div class="triad">
+<div class="thai">ฉันมาจากไต้หวันค่ะ</div>
+<div class="roman">chǎn maa jàak tâai-wǎn khâ</div>
+<div class="eng">I am from Taiwan.</div>
+</div>
+<div class="triad">
+<div class="thai">กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ</div>
+<div class="roman">grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ</div>
+<div class="eng">Bangkok is the capital of Thailand.</div>
+</div>
+<div class="triad">
+<div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div>
+<div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div>
+<div class="eng">Chiang Mai is in the northern region.</div>
+</div>
+</div>
+<div class="tip orange">
+<strong>Review：</strong>
+      Day 6 已經學過
+      <span class="thai">มาจาก</span> /
+      <span class="roman">maa jàak</span> /
+      <span class="eng">come from</span>
+      的方向感。Day 7 把它用在「你是哪裡人？」、「從哪個國家/城市來？」。
+    </div>
+<div class="tip blue">
+<strong>曼谷生活連結：</strong>
+      這課非常適合用在填表、收包裹、問地址、跟房仲確認公寓地址、跟朋友聊天問來自哪裡、介紹台灣/曼谷/清邁，以及聽懂泰國人說「這個地方在哪一區、哪一省、哪個地區」。
+    </div>
+</section>
+<section class="tab-content" id="vocab">
+<h2>Vocabulary Table</h2>
+<h3>Mail, Address &amp; Documents</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">จดหมาย</div><div class="roman">jòt-mǎai</div><div class="eng">letter / mail</div></div></td><td>Mail</td><td>信件類常用 <span class="thai">ฉบับ</span>。口語如果只是說「有信」，不一定要加量詞。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ฉบับ</span><div class="roman">chà-bàp</div><div class="eng">copy / piece of written document</div></div></td><td><div class="colloc-cell"><button aria-label="播放 ส่งจดหมาย" class="colloc-chip" data-thai="ส่งจดหมาย"><span class="thai">ส่งจดหมาย</span><span class="en-colloc">send a letter</span></button><button aria-label="播放 ได้รับจดหมาย" class="colloc-chip" data-thai="ได้รับจดหมาย"><span class="thai">ได้รับจดหมาย</span><span class="en-colloc">receive a letter</span></button><button aria-label="播放 จดหมายสองฉบับ" class="colloc-chip" data-thai="จดหมายสองฉบับ"><span class="thai">จดหมายสองฉบับ</span><span class="en-colloc">two letters</span></button></div></td><td><div class="triad"><div class="thai">ฉันได้รับจดหมายจากมหาวิทยาลัยค่ะ</div><div class="roman">chǎn dâai-ráp jòt-mǎai jàak má-hǎa-wít-thá-yaa-lai khâ</div><div class="eng">I received a letter from the university.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Mail" data-eng="letter / mail" data-ex-eng="I received a letter from the university." data-ex-rom="chǎn dâai-ráp jòt-mǎai jàak má-hǎa-wít-thá-yaa-lai khâ" data-ex-thai="ฉันได้รับจดหมายจากมหาวิทยาลัยค่ะ" data-grammar='信件類常用 &lt;span class="thai"&gt;ฉบับ&lt;/span&gt;。口語如果只是說「有信」，不一定要加量詞。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ฉบับ&lt;/span&gt;&lt;div class="roman"&gt;chà-bàp&lt;/div&gt;&lt;div class="eng"&gt;copy / piece of written document&lt;/div&gt;&lt;/div&gt;' data-rom="jòt-mǎai" data-thai="จดหมาย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ซองจดหมาย</div><div class="roman">sɔɔng jòt-mǎai</div><div class="eng">envelope</div></div></td><td>Mail</td><td><span class="thai">ซอง</span> 本身可以是「信封」，也可以當信封類的量詞。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ซอง</span><div class="roman">sɔɔng</div><div class="eng">envelope / classifier for envelopes</div></div></td><td><div class="colloc-cell"><button aria-label="播放 ใส่ซองจดหมาย" class="colloc-chip" data-thai="ใส่ซองจดหมาย"><span class="thai">ใส่ซองจดหมาย</span><span class="en-colloc">put in an envelope</span></button><button aria-label="播放 ซองจดหมายหนึ่งซอง" class="colloc-chip" data-thai="ซองจดหมายหนึ่งซอง"><span class="thai">ซองจดหมายหนึ่งซอง</span><span class="en-colloc">one envelope</span></button></div></td><td><div class="triad"><div class="thai">ช่วยใส่เอกสารในซองจดหมายให้หน่อยค่ะ</div><div class="roman">chûai sài èek-gà-sǎan nai sɔɔng jòt-mǎai hâi nòi khâ</div><div class="eng">Please help put the documents in the envelope.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Mail" data-eng="envelope" data-ex-eng="Please help put the documents in the envelope." data-ex-rom="chûai sài èek-gà-sǎan nai sɔɔng jòt-mǎai hâi nòi khâ" data-ex-thai="ช่วยใส่เอกสารในซองจดหมายให้หน่อยค่ะ" data-grammar='&lt;span class="thai"&gt;ซอง&lt;/span&gt; 本身可以是「信封」，也可以當信封類的量詞。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ซอง&lt;/span&gt;&lt;div class="roman"&gt;sɔɔng&lt;/div&gt;&lt;div class="eng"&gt;envelope / classifier for envelopes&lt;/div&gt;&lt;/div&gt;' data-rom="sɔɔng jòt-mǎai" data-thai="ซองจดหมาย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เอกสาร</div><div class="roman">èek-gà-sǎan</div><div class="eng">document</div></div></td><td>Document</td><td><span class="label review">Review</span> Day 6 已學。單份文件用 <span class="thai">ฉบับ</span>；一套文件用 <span class="thai">ชุด</span>。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-plain">ฉบับ / ชุด</span><div class="roman">chà-bàp / chút</div><div class="eng">copy / set</div></div></td><td><div class="colloc-cell"><button aria-label="播放 เตรียมเอกสาร" class="colloc-chip" data-thai="เตรียมเอกสาร"><span class="thai">เตรียมเอกสาร</span><span class="en-colloc">prepare documents</span></button><button aria-label="播放 เอกสารครบ" class="colloc-chip" data-thai="เอกสารครบ"><span class="thai">เอกสารครบ</span><span class="en-colloc">documents complete</span></button><button aria-label="播放 เอกสารไม่ครบ" class="colloc-chip" data-thai="เอกสารไม่ครบ"><span class="thai">เอกสารไม่ครบ</span><span class="en-colloc">documents incomplete</span></button></div></td><td><div class="triad"><div class="thai">ต้องกรอกที่อยู่ในเอกสารค่ะ</div><div class="roman">dtɔ̂ng grɔ̀ɔk thîi-yùu nai èek-gà-sǎan khâ</div><div class="eng">You have to fill in the address on the document.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Document" data-eng="document" data-ex-eng="You have to fill in the address on the document." data-ex-rom="dtɔ̂ng grɔ̀ɔk thîi-yùu nai èek-gà-sǎan khâ" data-ex-thai="ต้องกรอกที่อยู่ในเอกสารค่ะ" data-grammar='&lt;span class="label review"&gt;Review&lt;/span&gt; Day 6 已學。單份文件用 &lt;span class="thai"&gt;ฉบับ&lt;/span&gt;；一套文件用 &lt;span class="thai"&gt;ชุด&lt;/span&gt;。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-plain"&gt;ฉบับ / ชุด&lt;/span&gt;&lt;div class="roman"&gt;chà-bàp / chút&lt;/div&gt;&lt;div class="eng"&gt;copy / set&lt;/div&gt;&lt;/div&gt;' data-rom="èek-gà-sǎan" data-thai="เอกสาร" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไปรษณีย์</div><div class="roman">bprai-sà-nii</div><div class="eng">post office / postal service</div></div></td><td>Place / service</td><td>可以指「郵局」或「郵政」。郵局完整可說 <span class="thai">ที่ทำการไปรษณีย์</span>。</td><td><div class="colloc-cell"><button aria-label="播放 ส่งไปรษณีย์" class="colloc-chip" data-thai="ส่งไปรษณีย์"><span class="thai">ส่งไปรษณีย์</span><span class="en-colloc">send by post</span></button><button aria-label="播放 ไปไปรษณีย์" class="colloc-chip" data-thai="ไปไปรษณีย์"><span class="thai">ไปไปรษณีย์</span><span class="en-colloc">go to the post office</span></button><button aria-label="播放 รหัสไปรษณีย์" class="colloc-chip" data-thai="รหัสไปรษณีย์"><span class="thai">รหัสไปรษณีย์</span><span class="en-colloc">postal code</span></button></div></td><td><div class="triad"><div class="thai">ฉันจะไปไปรษณีย์เพื่อส่งเอกสารค่ะ</div><div class="roman">chǎn jà bpai bprai-sà-nii phʉ̂a sòng èek-gà-sǎan khâ</div><div class="eng">I will go to the post office to send documents.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Place / service" data-eng="post office / postal service" data-ex-eng="I will go to the post office to send documents." data-ex-rom="chǎn jà bpai bprai-sà-nii phʉ̂a sòng èek-gà-sǎan khâ" data-ex-thai="ฉันจะไปไปรษณีย์เพื่อส่งเอกสารค่ะ" data-grammar='可以指「郵局」或「郵政」。郵局完整可說 &lt;span class="thai"&gt;ที่ทำการไปรษณีย์&lt;/span&gt;。' data-rom="bprai-sà-nii" data-thai="ไปรษณีย์" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ชื่อ-นามสกุล</div><div class="roman">chʉ̂ʉ naam-sà-gun</div><div class="eng">first name and last name</div></div></td><td>Form / identity</td><td><span class="thai">ชื่อ</span> 是名字；<span class="thai">นามสกุล</span> 是姓氏。填表很常見。</td><td><div class="colloc-cell"><button aria-label="播放 กรอกชื่อ-นามสกุล" class="colloc-chip" data-thai="กรอกชื่อ-นามสกุล"><span class="thai">กรอกชื่อ-นามสกุล</span><span class="en-colloc">fill in full name</span></button><button aria-label="播放 เขียนชื่อ-นามสกุล" class="colloc-chip" data-thai="เขียนชื่อ-นามสกุล"><span class="thai">เขียนชื่อ-นามสกุล</span><span class="en-colloc">write full name</span></button></div></td><td><div class="triad"><div class="thai">กรุณาเขียนชื่อ-นามสกุลให้ชัดเจนค่ะ</div><div class="roman">gà-rú-naa khǐian chʉ̂ʉ naam-sà-gun hâi chát-jeen khâ</div><div class="eng">Please write your full name clearly.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Form / identity" data-eng="first name and last name" data-ex-eng="Please write your full name clearly." data-ex-rom="gà-rú-naa khǐian chʉ̂ʉ naam-sà-gun hâi chát-jeen khâ" data-ex-thai="กรุณาเขียนชื่อ-นามสกุลให้ชัดเจนค่ะ" data-grammar='&lt;span class="thai"&gt;ชื่อ&lt;/span&gt; 是名字；&lt;span class="thai"&gt;นามสกุล&lt;/span&gt; 是姓氏。填表很常見。' data-rom="chʉ̂ʉ naam-sà-gun" data-thai="ชื่อ-นามสกุล" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ที่อยู่</div><div class="roman">thîi-yùu</div><div class="eng">address</div></div></td><td>Address</td><td>字面是「居住的地方」。填表、叫外送、收包裹都會用。</td><td><div class="colloc-cell"><button aria-label="播放 กรอกที่อยู่" class="colloc-chip" data-thai="กรอกที่อยู่"><span class="thai">กรอกที่อยู่</span><span class="en-colloc">fill in address</span></button><button aria-label="播放 ขอที่อยู่" class="colloc-chip" data-thai="ขอที่อยู่"><span class="thai">ขอที่อยู่</span><span class="en-colloc">ask for address</span></button><button aria-label="播放 ส่งของไปที่อยู่" class="colloc-chip" data-thai="ส่งของไปที่อยู่"><span class="thai">ส่งของไปที่อยู่</span><span class="en-colloc">send items to an address</span></button></div></td><td><div class="triad"><div class="thai">ขอที่อยู่ภาษาไทยได้ไหมคะ</div><div class="roman">khɔ̌ɔ thîi-yùu phaa-sǎa-thai dâai mái khá</div><div class="eng">Can I have the address in Thai?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address" data-eng="address" data-ex-eng="Can I have the address in Thai?" data-ex-rom="khɔ̌ɔ thîi-yùu phaa-sǎa-thai dâai mái khá" data-ex-thai="ขอที่อยู่ภาษาไทยได้ไหมคะ" data-grammar="字面是「居住的地方」。填表、叫外送、收包裹都會用。" data-rom="thîi-yùu" data-thai="ที่อยู่" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">รหัสไปรษณีย์</div><div class="roman">rá-hàt bprai-sà-nii</div><div class="eng">postal code / zip code</div></div></td><td>Address</td><td><span class="thai">รหัส</span> 是 code；常在地址最後一格。</td><td><div class="colloc-cell"><button aria-label="播放 ใส่รหัสไปรษณีย์" class="colloc-chip" data-thai="ใส่รหัสไปรษณีย์"><span class="thai">ใส่รหัสไปรษณีย์</span><span class="en-colloc">enter postal code</span></button><button aria-label="播放 รหัสไปรษณีย์อะไร" class="colloc-chip" data-thai="รหัสไปรษณีย์อะไร"><span class="thai">รหัสไปรษณีย์อะไร</span><span class="en-colloc">what postal code</span></button></div></td><td><div class="triad"><div class="thai">รหัสไปรษณีย์ของเขตนี้คืออะไรคะ</div><div class="roman">rá-hàt bprai-sà-nii khɔ̌ɔng khèet níi khʉʉ à-rai khá</div><div class="eng">What is the postal code of this district?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address" data-eng="postal code / zip code" data-ex-eng="What is the postal code of this district?" data-ex-rom="rá-hàt bprai-sà-nii khɔ̌ɔng khèet níi khʉʉ à-rai khá" data-ex-thai="รหัสไปรษณีย์ของเขตนี้คืออะไรคะ" data-grammar='&lt;span class="thai"&gt;รหัส&lt;/span&gt; 是 code；常在地址最後一格。' data-rom="rá-hàt bprai-sà-nii" data-thai="รหัสไปรษณีย์" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Administrative Divisions</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">บ้านเลขที่</div><div class="roman">bâan-lêek-thîi</div><div class="eng">house number</div></div></td><td>Address</td><td>填地址第一層常見欄位，例如 888/104。</td><td><div class="colloc-cell"><button aria-label="播放 บ้านเลขที่อะไร" class="colloc-chip" data-thai="บ้านเลขที่อะไร"><span class="thai">บ้านเลขที่อะไร</span><span class="en-colloc">what house number</span></button><button aria-label="播放 เขียนบ้านเลขที่" class="colloc-chip" data-thai="เขียนบ้านเลขที่"><span class="thai">เขียนบ้านเลขที่</span><span class="en-colloc">write house number</span></button></div></td><td><div class="triad"><div class="thai">บ้านเลขที่ของคอนโดคือ 888/104 ค่ะ</div><div class="roman">bâan-lêek-thîi khɔ̌ɔng khɔɔn-doo khʉʉ bpɛ̀ɛt-rɔ́ɔi-bpɛ̀ɛt-sìp-sìi khâ</div><div class="eng">The condo’s house number is 888/104.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address" data-eng="house number" data-ex-eng="The condo’s house number is 888/104." data-ex-rom="bâan-lêek-thîi khɔ̌ɔng khɔɔn-doo khʉʉ bpɛ̀ɛt-rɔ́ɔi-bpɛ̀ɛt-sìp-sìi khâ" data-ex-thai="บ้านเลขที่ของคอนโดคือ 888/104 ค่ะ" data-grammar="填地址第一層常見欄位，例如 888/104。" data-rom="bâan-lêek-thîi" data-thai="บ้านเลขที่" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หมู่บ้าน</div><div class="roman">mùu-bâan</div><div class="eng">village / housing estate</div></div></td><td>Address / place</td><td>可以是鄉村的村，也可指住宅社區。</td><td><div class="colloc-cell"><button aria-label="播放 อยู่หมู่บ้านไหน" class="colloc-chip" data-thai="อยู่หมู่บ้านไหน"><span class="thai">อยู่หมู่บ้านไหน</span><span class="en-colloc">which village</span></button><button aria-label="播放 ชื่อหมู่บ้าน" class="colloc-chip" data-thai="ชื่อหมู่บ้าน"><span class="thai">ชื่อหมู่บ้าน</span><span class="en-colloc">estate do you live in</span></button></div></td><td><div class="triad"><div class="thai">เขาอยู่หมู่บ้านใกล้สถานีรถไฟฟ้าค่ะ</div><div class="roman">khǎo yùu mùu-bâan glâi sà-thǎa-nii rót-fai-fáa khâ</div><div class="eng">He lives in a housing estate near the BTS station.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address / place" data-eng="village / housing estate" data-ex-eng="He lives in a housing estate near the BTS station." data-ex-rom="khǎo yùu mùu-bâan glâi sà-thǎa-nii rót-fai-fáa khâ" data-ex-thai="เขาอยู่หมู่บ้านใกล้สถานีรถไฟฟ้าค่ะ" data-grammar="可以是鄉村的村，也可指住宅社區。" data-rom="mùu-bâan" data-thai="หมู่บ้าน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตำบล</div><div class="roman">dtam-bon</div><div class="eng">subdistrict outside Bangkok</div></div></td><td>Administrative area</td><td>曼谷以外常用；曼谷通常用 <span class="thai">แขวง</span>。</td><td><div class="colloc-cell"><button aria-label="播放 ตำบลอะไร" class="colloc-chip" data-thai="ตำบลอะไร"><span class="thai">ตำบลอะไร</span><span class="en-colloc">which subdistrict</span></button><button aria-label="播放 อยู่ตำบลไหน" class="colloc-chip" data-thai="อยู่ตำบลไหน"><span class="thai">อยู่ตำบลไหน</span><span class="en-colloc">in which subdistrict</span></button></div></td><td><div class="triad"><div class="thai">บ้านคุณยายอยู่ตำบลเล็ก ๆ ในเชียงใหม่ค่ะ</div><div class="roman">bâan khun-yaai yùu dtam-bon lék-lék nai chiiang-mài khâ</div><div class="eng">Grandma’s house is in a small subdistrict in Chiang Mai.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Administrative area" data-eng="subdistrict outside Bangkok" data-ex-eng="Grandma’s house is in a small subdistrict in Chiang Mai." data-ex-rom="bâan khun-yaai yùu dtam-bon lék-lék nai chiiang-mài khâ" data-ex-thai="บ้านคุณยายอยู่ตำบลเล็ก ๆ ในเชียงใหม่ค่ะ" data-grammar='曼谷以外常用；曼谷通常用 &lt;span class="thai"&gt;แขวง&lt;/span&gt;。' data-rom="dtam-bon" data-thai="ตำบล" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">แขวง</div><div class="roman">khwɛ̌ɛng</div><div class="eng">subdistrict in Bangkok</div></div></td><td>Bangkok address</td><td>曼谷地址常用，對應外府的 <span class="thai">ตำบล</span>。</td><td><div class="colloc-cell"><button aria-label="播放 แขวงอะไร" class="colloc-chip" data-thai="แขวงอะไร"><span class="thai">แขวงอะไร</span><span class="en-colloc">which Bangkok subdistrict</span></button><button aria-label="播放 แขวงคลองตัน" class="colloc-chip" data-thai="แขวงคลองตัน"><span class="thai">แขวงคลองตัน</span><span class="en-colloc">Khlong Tan subdistrict</span></button><button aria-label="播放 แขวงปทุมวัน" class="colloc-chip" data-thai="แขวงปทุมวัน"><span class="thai">แขวงปทุมวัน</span><span class="en-colloc">Pathum Wan subdistrict</span></button></div></td><td><div class="triad"><div class="thai">คอนโดนี้อยู่แขวงคลองตันค่ะ</div><div class="roman">khɔɔn-doo níi yùu khwɛ̌ɛng khlɔɔng-dtan khâ</div><div class="eng">This condo is in Khlong Tan subdistrict.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bangkok address" data-eng="subdistrict in Bangkok" data-ex-eng="This condo is in Khlong Tan subdistrict." data-ex-rom="khɔɔn-doo níi yùu khwɛ̌ɛng khlɔɔng-dtan khâ" data-ex-thai="คอนโดนี้อยู่แขวงคลองตันค่ะ" data-grammar='曼谷地址常用，對應外府的 &lt;span class="thai"&gt;ตำบล&lt;/span&gt;。' data-rom="khwɛ̌ɛng" data-thai="แขวง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">อำเภอ</div><div class="roman">am-phəə</div><div class="eng">district outside Bangkok</div></div></td><td>Administrative area</td><td>曼谷以外常用；曼谷通常用 <span class="thai">เขต</span>。</td><td><div class="colloc-cell"><button aria-label="播放 อำเภออะไร" class="colloc-chip" data-thai="อำเภออะไร"><span class="thai">อำเภออะไร</span><span class="en-colloc">which district</span></button><button aria-label="播放 อยู่ อำเภอเมือง" class="colloc-chip" data-thai="อยู่ อำเภอเมือง"><span class="thai">อยู่ อำเภอเมือง</span><span class="en-colloc">in Mueang district</span></button></div></td><td><div class="triad"><div class="thai">โรงแรมนี้อยู่อำเภอเมืองเชียงใหม่ค่ะ</div><div class="roman">roong-rɛɛm níi yùu am-phəə mʉang chiiang-mài khâ</div><div class="eng">This hotel is in Mueang Chiang Mai district.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Administrative area" data-eng="district outside Bangkok" data-ex-eng="This hotel is in Mueang Chiang Mai district." data-ex-rom="roong-rɛɛm níi yùu am-phəə mʉang chiiang-mài khâ" data-ex-thai="โรงแรมนี้อยู่อำเภอเมืองเชียงใหม่ค่ะ" data-grammar='曼谷以外常用；曼谷通常用 &lt;span class="thai"&gt;เขต&lt;/span&gt;。' data-rom="am-phəə" data-thai="อำเภอ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เขต</div><div class="roman">khèet</div><div class="eng">district in Bangkok</div></div></td><td>Bangkok address</td><td>曼谷地址常用，對應外府的 <span class="thai">อำเภอ</span>。</td><td><div class="colloc-cell"><button aria-label="播放 เขตอะไร" class="colloc-chip" data-thai="เขตอะไร"><span class="thai">เขตอะไร</span><span class="en-colloc">which Bangkok district</span></button><button aria-label="播放 เขตปทุมวัน" class="colloc-chip" data-thai="เขตปทุมวัน"><span class="thai">เขตปทุมวัน</span><span class="en-colloc">Pathum Wan district</span></button><button aria-label="播放 เขตคลองเตย" class="colloc-chip" data-thai="เขตคลองเตย"><span class="thai">เขตคลองเตย</span><span class="en-colloc">Khlong Toei district</span></button></div></td><td><div class="triad"><div class="thai">ห้างนี้อยู่เขตปทุมวันค่ะ</div><div class="roman">hâang níi yùu khèet bpà-thum-wan khâ</div><div class="eng">This mall is in Pathum Wan district.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bangkok address" data-eng="district in Bangkok" data-ex-eng="This mall is in Pathum Wan district." data-ex-rom="hâang níi yùu khèet bpà-thum-wan khâ" data-ex-thai="ห้างนี้อยู่เขตปทุมวันค่ะ" data-grammar='曼谷地址常用，對應外府的 &lt;span class="thai"&gt;อำเภอ&lt;/span&gt;。' data-rom="khèet" data-thai="เขต" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">จังหวัด</div><div class="roman">jang-wàt</div><div class="eng">province</div></div></td><td>Administrative area</td><td>泰國省份，例如清邁府、普吉府。</td><td><div class="colloc-cell"><button aria-label="播放 จังหวัดอะไร" class="colloc-chip" data-thai="จังหวัดอะไร"><span class="thai">จังหวัดอะไร</span><span class="en-colloc">which province</span></button><button aria-label="播放 จังหวัดเชียงใหม่" class="colloc-chip" data-thai="จังหวัดเชียงใหม่"><span class="thai">จังหวัดเชียงใหม่</span><span class="en-colloc">Chiang Mai Province</span></button><button aria-label="播放 จังหวัดภูเก็ต" class="colloc-chip" data-thai="จังหวัดภูเก็ต"><span class="thai">จังหวัดภูเก็ต</span><span class="en-colloc">Phuket Province</span></button></div></td><td><div class="triad"><div class="thai">เชียงใหม่เป็นจังหวัดทางภาคเหนือค่ะ</div><div class="roman">chiiang-mài bpen jang-wàt thaang phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is a province in the northern region.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Administrative area" data-eng="province" data-ex-eng="Chiang Mai is a province in the northern region." data-ex-rom="chiiang-mài bpen jang-wàt thaang phâak nʉ̌a khâ" data-ex-thai="เชียงใหม่เป็นจังหวัดทางภาคเหนือค่ะ" data-grammar="泰國省份，例如清邁府、普吉府。" data-rom="jang-wàt" data-thai="จังหวัด" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Country, Capital, Region &amp; Direction</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">เมืองหลวง</div><div class="roman">mʉang-lǔang</div><div class="eng">capital city</div></div></td><td>Geography</td><td><span class="thai">เมือง</span> 是城市，<span class="thai">หลวง</span> 有「主要、官方」感。</td><td><div class="colloc-cell"><button aria-label="播放 เมืองหลวงของประเทศ" class="colloc-chip" data-thai="เมืองหลวงของประเทศ"><span class="thai">เมืองหลวงของประเทศ</span><span class="en-colloc">capital of a country</span></button><button aria-label="播放 กรุงเทพฯ เป็นเมืองหลวง" class="colloc-chip" data-thai="กรุงเทพฯ เป็นเมืองหลวง"><span class="thai">กรุงเทพฯ เป็นเมืองหลวง</span><span class="en-colloc">Bangkok is the capital</span></button></div></td><td><div class="triad"><div class="thai">ไทเปเป็นเมืองหลวงของไต้หวันค่ะ</div><div class="roman">thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ</div><div class="eng">Taipei is the capital of Taiwan.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Geography" data-eng="capital city" data-ex-eng="Taipei is the capital of Taiwan." data-ex-rom="thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ" data-ex-thai="ไทเปเป็นเมืองหลวงของไต้หวันค่ะ" data-grammar='&lt;span class="thai"&gt;เมือง&lt;/span&gt; 是城市，&lt;span class="thai"&gt;หลวง&lt;/span&gt; 有「主要、官方」感。' data-rom="mʉang-lǔang" data-thai="เมืองหลวง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ประเทศ</div><div class="roman">bprà-thêet</div><div class="eng">country</div></div></td><td>Geography</td><td>常用於國名，例如 <span class="thai">ประเทศไทย</span>。</td><td><div class="colloc-cell"><button aria-label="播放 ประเทศอะไร" class="colloc-chip" data-thai="ประเทศอะไร"><span class="thai">ประเทศอะไร</span><span class="en-colloc">which country</span></button><button aria-label="播放 ประเทศไทย" class="colloc-chip" data-thai="ประเทศไทย"><span class="thai">ประเทศไทย</span><span class="en-colloc">Thailand</span></button><button aria-label="播放 ประเทศญี่ปุ่น" class="colloc-chip" data-thai="ประเทศญี่ปุ่น"><span class="thai">ประเทศญี่ปุ่น</span><span class="en-colloc">Japan</span></button></div></td><td><div class="triad"><div class="thai">คุณมาจากประเทศอะไรคะ</div><div class="roman">khun maa jàak bprà-thêet à-rai khá</div><div class="eng">What country are you from?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Geography" data-eng="country" data-ex-eng="What country are you from?" data-ex-rom="khun maa jàak bprà-thêet à-rai khá" data-ex-thai="คุณมาจากประเทศอะไรคะ" data-grammar='常用於國名，例如 &lt;span class="thai"&gt;ประเทศไทย&lt;/span&gt;。' data-rom="bprà-thêet" data-thai="ประเทศ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เมือง</div><div class="roman">mʉang</div><div class="eng">city / town</div></div></td><td>Geography</td><td>可以指城市，也常出現在行政區名。</td><td><div class="colloc-cell"><button aria-label="播放 เมืองอะไร" class="colloc-chip" data-thai="เมืองอะไร"><span class="thai">เมืองอะไร</span><span class="en-colloc">what city</span></button><button aria-label="播放 เมืองใหญ่" class="colloc-chip" data-thai="เมืองใหญ่"><span class="thai">เมืองใหญ่</span><span class="en-colloc">big city</span></button><button aria-label="播放 เมืองหลวง" class="colloc-chip" data-thai="เมืองหลวง"><span class="thai">เมืองหลวง</span><span class="en-colloc">capital city</span></button></div></td><td><div class="triad"><div class="thai">กรุงเทพฯ เป็นเมืองใหญ่มากค่ะ</div><div class="roman">grung-thêep bpen mʉang yài mâak khâ</div><div class="eng">Bangkok is a very big city.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Geography" data-eng="city / town" data-ex-eng="Bangkok is a very big city." data-ex-rom="grung-thêep bpen mʉang yài mâak khâ" data-ex-thai="กรุงเทพฯ เป็นเมืองใหญ่มากค่ะ" data-grammar="可以指城市，也常出現在行政區名。" data-rom="mʉang" data-thai="เมือง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ภาค</div><div class="roman">phâak</div><div class="eng">region</div></div></td><td>Geography</td><td>泰國地理區域，例如北部、中部、南部。</td><td><div class="colloc-cell"><button aria-label="播放 ภาคเหนือ" class="colloc-chip" data-thai="ภาคเหนือ"><span class="thai">ภาคเหนือ</span><span class="en-colloc">northern region</span></button><button aria-label="播放 ภาคกลาง" class="colloc-chip" data-thai="ภาคกลาง"><span class="thai">ภาคกลาง</span><span class="en-colloc">central region</span></button><button aria-label="播放 ภาคใต้" class="colloc-chip" data-thai="ภาคใต้"><span class="thai">ภาคใต้</span><span class="en-colloc">southern region</span></button></div></td><td><div class="triad"><div class="thai">ภูเก็ตอยู่ภาคใต้ค่ะ</div><div class="roman">phuu-gèt yùu phâak dtâai khâ</div><div class="eng">Phuket is in the southern region.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Geography" data-eng="region" data-ex-eng="Phuket is in the southern region." data-ex-rom="phuu-gèt yùu phâak dtâai khâ" data-ex-thai="ภูเก็ตอยู่ภาคใต้ค่ะ" data-grammar="泰國地理區域，例如北部、中部、南部。" data-rom="phâak" data-thai="ภาค" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทิศ</div><div class="roman">thít</div><div class="eng">direction</div></div></td><td>Direction</td><td>方位詞前常有 <span class="thai">ทิศ</span>，例如北方、南方。</td><td><div class="colloc-cell"><button aria-label="播放 ทิศเหนือ" class="colloc-chip" data-thai="ทิศเหนือ"><span class="thai">ทิศเหนือ</span><span class="en-colloc">north</span></button><button aria-label="播放 ทิศใต้" class="colloc-chip" data-thai="ทิศใต้"><span class="thai">ทิศใต้</span><span class="en-colloc">south</span></button><button aria-label="播放 ทิศตะวันออก" class="colloc-chip" data-thai="ทิศตะวันออก"><span class="thai">ทิศตะวันออก</span><span class="en-colloc">east</span></button></div></td><td><div class="triad"><div class="thai">เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ</div><div class="roman">chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Chiang Mai is in the north of Thailand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Direction" data-eng="direction" data-ex-eng="Chiang Mai is in the north of Thailand." data-ex-rom="chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ" data-ex-thai="เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ" data-grammar='方位詞前常有 &lt;span class="thai"&gt;ทิศ&lt;/span&gt;，例如北方、南方。' data-rom="thít" data-thai="ทิศ" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3 class="vocab-group-title">Address Details &amp; Forms｜地址欄位補充</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">อาคาร</div><div class="roman">aa-khaan</div><div class="eng">building</div></div></td><td>Address detail</td><td>正式「大樓／建築」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ชื่ออาคาร" role="button" tabindex="0"><span class="thai">ชื่ออาคาร</span><span class="en-colloc">building name</span></span></div></td><td><div class="triad"><div class="thai">คอนโดอยู่ในอาคารเอค่ะ</div><div class="roman">khɔɔn-doo yùu nai aa-khaan ee khâ</div><div class="eng">The condo is in Building A.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address detail" data-colloc='[{"thai": "ชื่ออาคาร", "en": "building name"}]' data-eng="building" data-ex-eng="The condo is in Building A." data-ex-rom="khɔɔn-doo yùu nai aa-khaan ee khâ" data-ex-thai="คอนโดอยู่ในอาคารเอค่ะ" data-example="คอนโดอยู่ในอาคารเอค่ะ|khɔɔn-doo yùu nai aa-khaan ee khâ|The condo is in Building A." data-grammar="正式「大樓／建築」。" data-rom="aa-khaan" data-thai="อาคาร" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ตึก</div><div class="roman">dtʉ̀k</div><div class="eng">building</div></div></td><td>Address detail</td><td>口語的「大樓／棟」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ตึกไหน" role="button" tabindex="0"><span class="thai">ตึกไหน</span><span class="en-colloc">which building</span></span></div></td><td><div class="triad"><div class="thai">คุณอยู่ตึกไหนคะ</div><div class="roman">khun yùu dtʉ̀k nǎi khá</div><div class="eng">Which building are you in?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address detail" data-colloc='[{"thai": "ตึกไหน", "en": "which building"}]' data-eng="building" data-ex-eng="Which building are you in?" data-ex-rom="khun yùu dtʉ̀k nǎi khá" data-ex-thai="คุณอยู่ตึกไหนคะ" data-example="คุณอยู่ตึกไหนคะ|khun yùu dtʉ̀k nǎi khá|Which building are you in?" data-grammar="口語的「大樓／棟」。" data-rom="dtʉ̀k" data-thai="ตึก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ซอย</div><div class="roman">sɔɔi</div><div class="eng">lane / soi</div></div></td><td>Address detail</td><td>曼谷地址高頻。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ซอยสุขุมวิท" role="button" tabindex="0"><span class="thai">ซอยสุขุมวิท</span><span class="en-colloc">Sukhumvit Soi</span></span></div></td><td><div class="triad"><div class="thai">คอนโดอยู่ในซอยนี้ค่ะ</div><div class="roman">khɔɔn-doo yùu nai sɔɔi níi khâ</div><div class="eng">The condo is in this soi.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address detail" data-colloc='[{"thai": "ซอยสุขุมวิท", "en": "Sukhumvit Soi"}]' data-eng="lane / soi" data-ex-eng="The condo is in this soi." data-ex-rom="khɔɔn-doo yùu nai sɔɔi níi khâ" data-ex-thai="คอนโดอยู่ในซอยนี้ค่ะ" data-example="คอนโดอยู่ในซอยนี้ค่ะ|khɔɔn-doo yùu nai sɔɔi níi khâ|The condo is in this soi." data-grammar="曼谷地址高頻。" data-rom="sɔɔi" data-thai="ซอย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ถนน</div><div class="roman">thà-nǒn</div><div class="eng">road / street</div></div></td><td>Address detail</td><td>比 ซอย 大的道路。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ถนนสุขุมวิท" role="button" tabindex="0"><span class="thai">ถนนสุขุมวิท</span><span class="en-colloc">Sukhumvit Road</span></span></div></td><td><div class="triad"><div class="thai">ร้านอยู่ถนนสุขุมวิทค่ะ</div><div class="roman">ráan yùu thà-nǒn sù-khǔm-wít khâ</div><div class="eng">The shop is on Sukhumvit Road.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Address detail" data-colloc='[{"thai": "ถนนสุขุมวิท", "en": "Sukhumvit Road"}]' data-eng="road / street" data-ex-eng="The shop is on Sukhumvit Road." data-ex-rom="ráan yùu thà-nǒn sù-khǔm-wít khâ" data-ex-thai="ร้านอยู่ถนนสุขุมวิทค่ะ" data-example="ร้านอยู่ถนนสุขุมวิทค่ะ|ráan yùu thà-nǒn sù-khǔm-wít khâ|The shop is on Sukhumvit Road." data-grammar="比 ซอย 大的道路。" data-rom="thà-nǒn" data-thai="ถนน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กรอก</div><div class="roman">grɔ̀ɔk</div><div class="eng">fill in</div></div></td><td>Form verb</td><td>填表、申請文件最常用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กรอกที่อยู่" role="button" tabindex="0"><span class="thai">กรอกที่อยู่</span><span class="en-colloc">fill in an address</span></span></div></td><td><div class="triad"><div class="thai">กรุณากรอกที่อยู่ค่ะ</div><div class="roman">gà-rú-naa grɔ̀ɔk thîi-yùu khâ</div><div class="eng">Please fill in the address.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Form verb" data-colloc='[{"thai": "กรอกที่อยู่", "en": "fill in an address"}]' data-eng="fill in" data-ex-eng="Excuse me, what do I have to fill in this field?" data-ex-rom="khɔ̌ɔ-thôot khâ, chɔ̂ng níi dtɔ̂ng grɔ̀ɔk à-rai khá" data-ex-thai="ขอโทษค่ะ ช่องนี้ต้องกรอกอะไรคะ" data-example="กรุณากรอกที่อยู่ค่ะ|gà-rú-naa grɔ̀ɔk thîi-yùu khâ|Please fill in the address." data-grammar="填表、申請文件最常用。" data-rom="grɔ̀ɔk" data-thai="กรอก" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Directions &amp; Thai Regions｜方向與泰國地區</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ทิศเหนือ</div><div class="roman">thít nʉ̌a</div><div class="eng">north</div></div></td><td>Compass direction</td><td>地圖方向。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ทางทิศเหนือ" role="button" tabindex="0"><span class="thai">ทางทิศเหนือ</span><span class="en-colloc">to the north</span></span></div></td><td><div class="triad"><div class="thai">เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ</div><div class="roman">chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Chiang Mai is in the north of Thailand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Compass direction" data-colloc='[{"thai": "ทางทิศเหนือ", "en": "to the north"}]' data-eng="north" data-ex-eng="Chiang Mai is in the north of Thailand." data-ex-rom="chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ" data-ex-thai="เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ" data-example="เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ|chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ|Chiang Mai is in the north of Thailand." data-grammar="地圖方向。" data-rom="thít nʉ̌a" data-thai="ทิศเหนือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทิศใต้</div><div class="roman">thít dtâai</div><div class="eng">south</div></div></td><td>Compass direction</td><td>地圖方向。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ทางทิศใต้" role="button" tabindex="0"><span class="thai">ทางทิศใต้</span><span class="en-colloc">to the south</span></span></div></td><td><div class="triad"><div class="thai">ภูเก็ตอยู่ทางทิศใต้ของประเทศไทยค่ะ</div><div class="roman">phuu-gèt yùu thaang thít dtâai khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Phuket is in the south of Thailand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Compass direction" data-colloc='[{"thai": "ทางทิศใต้", "en": "to the south"}]' data-eng="south" data-ex-eng="Phuket is in the south of Thailand." data-ex-rom="phuu-gèt yùu thaang thít dtâai khɔ̌ɔng bprà-thêet-thai khâ" data-ex-thai="ภูเก็ตอยู่ทางทิศใต้ของประเทศไทยค่ะ" data-example="ภูเก็ตอยู่ทางทิศใต้ของประเทศไทยค่ะ|phuu-gèt yùu thaang thít dtâai khɔ̌ɔng bprà-thêet-thai khâ|Phuket is in the south of Thailand." data-grammar="地圖方向。" data-rom="thít dtâai" data-thai="ทิศใต้" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทิศตะวันออก</div><div class="roman">thít dtà-wan-ɔ̀ɔk</div><div class="eng">east</div></div></td><td>Compass direction</td><td>方向詞；適合地理介紹。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ทางทิศตะวันออก" role="button" tabindex="0"><span class="thai">ทางทิศตะวันออก</span><span class="en-colloc">to the east</span></span></div></td><td><div class="triad"><div class="thai">พัทยาอยู่ทางทิศตะวันออกของกรุงเทพฯ ค่ะ</div><div class="roman">phát-thá-yaa yùu thaang thít dtà-wan-ɔ̀ɔk khɔ̌ɔng grung-thêep khâ</div><div class="eng">Pattaya is east of Bangkok.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Compass direction" data-colloc='[{"thai": "ทางทิศตะวันออก", "en": "to the east"}]' data-eng="east" data-ex-eng="Pattaya is east of Bangkok." data-ex-rom="phát-thá-yaa yùu thaang thít dtà-wan-ɔ̀ɔk khɔ̌ɔng grung-thêep khâ" data-ex-thai="พัทยาอยู่ทางทิศตะวันออกของกรุงเทพฯ ค่ะ" data-example="พัทยาอยู่ทางทิศตะวันออกของกรุงเทพฯ ค่ะ|phát-thá-yaa yùu thaang thít dtà-wan-ɔ̀ɔk khɔ̌ɔng grung-thêep khâ|Pattaya is east of Bangkok." data-grammar="方向詞；適合地理介紹。" data-rom="thít dtà-wan-ɔ̀ɔk" data-thai="ทิศตะวันออก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทิศตะวันตก</div><div class="roman">thít dtà-wan-dtòk</div><div class="eng">west</div></div></td><td>Compass direction</td><td>方向詞；適合地理介紹。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ทางทิศตะวันตก" role="button" tabindex="0"><span class="thai">ทางทิศตะวันตก</span><span class="en-colloc">to the west</span></span></div></td><td><div class="triad"><div class="thai">กาญจนบุรีอยู่ทางทิศตะวันตกของกรุงเทพฯ ค่ะ</div><div class="roman">gaan-jà-ná-bù-rii yùu thaang thít dtà-wan-dtòk khɔ̌ɔng grung-thêep khâ</div><div class="eng">Kanchanaburi is west of Bangkok.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Compass direction" data-colloc='[{"thai": "ทางทิศตะวันตก", "en": "to the west"}]' data-eng="west" data-ex-eng="Kanchanaburi is west of Bangkok." data-ex-rom="gaan-jà-ná-bù-rii yùu thaang thít dtà-wan-dtòk khɔ̌ɔng grung-thêep khâ" data-ex-thai="กาญจนบุรีอยู่ทางทิศตะวันตกของกรุงเทพฯ ค่ะ" data-example="กาญจนบุรีอยู่ทางทิศตะวันตกของกรุงเทพฯ ค่ะ|gaan-jà-ná-bù-rii yùu thaang thít dtà-wan-dtòk khɔ̌ɔng grung-thêep khâ|Kanchanaburi is west of Bangkok." data-grammar="方向詞；適合地理介紹。" data-rom="thít dtà-wan-dtòk" data-thai="ทิศตะวันตก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ภาคเหนือ</div><div class="roman">phâak nʉ̌a</div><div class="eng">northern region</div></div></td><td>Thai region</td><td>清邁、清萊常用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่ภาคเหนือ" role="button" tabindex="0"><span class="thai">อยู่ภาคเหนือ</span><span class="en-colloc">be in the north</span></span></div></td><td><div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is in the northern region.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Thai region" data-colloc='[{"thai": "อยู่ภาคเหนือ", "en": "be in the north"}]' data-eng="northern region" data-ex-eng="Chiang Mai is in the northern region of Thailand." data-ex-rom="chiiang-mài yùu phâak nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ" data-ex-thai="เชียงใหม่อยู่ภาคเหนือของประเทศไทยค่ะ" data-example="เชียงใหม่อยู่ภาคเหนือค่ะ|chiiang-mài yùu phâak nʉ̌a khâ|Chiang Mai is in the northern region." data-grammar="清邁、清萊常用。" data-rom="phâak nʉ̌a" data-thai="ภาคเหนือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ภาคกลาง</div><div class="roman">phâak glaang</div><div class="eng">central region</div></div></td><td>Thai region</td><td>曼谷位於泰國中部。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่ภาคกลาง" role="button" tabindex="0"><span class="thai">อยู่ภาคกลาง</span><span class="en-colloc">be in central region</span></span></div></td><td><div class="triad"><div class="thai">กรุงเทพฯ อยู่ภาคกลางค่ะ</div><div class="roman">grung-thêep yùu phâak glaang khâ</div><div class="eng">Bangkok is in the central region.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Thai region" data-colloc='[{"thai": "อยู่ภาคกลาง", "en": "be in central region"}]' data-eng="central region" data-ex-eng="Bangkok is in the central region." data-ex-rom="grung-thêep yùu phâak glaang khâ" data-ex-thai="กรุงเทพฯ อยู่ภาคกลางค่ะ" data-example="กรุงเทพฯ อยู่ภาคกลางค่ะ|grung-thêep yùu phâak glaang khâ|Bangkok is in the central region." data-grammar="曼谷位於泰國中部。" data-rom="phâak glaang" data-thai="ภาคกลาง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ภาคใต้</div><div class="roman">phâak dtâai</div><div class="eng">southern region</div></div></td><td>Thai region</td><td>島嶼、海邊旅遊常見。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่ภาคใต้" role="button" tabindex="0"><span class="thai">อยู่ภาคใต้</span><span class="en-colloc">be in the south</span></span></div></td><td><div class="triad"><div class="thai">กระบี่อยู่ภาคใต้ค่ะ</div><div class="roman">grà-bìi yùu phâak dtâai khâ</div><div class="eng">Krabi is in the southern region.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Thai region" data-colloc='[{"thai": "อยู่ภาคใต้", "en": "be in the south"}]' data-eng="southern region" data-ex-eng="Phuket is in the southern region." data-ex-rom="phuu-gèt yùu phâak dtâai khâ" data-ex-thai="ภูเก็ตอยู่ภาคใต้ค่ะ" data-example="กระบี่อยู่ภาคใต้ค่ะ|grà-bìi yùu phâak dtâai khâ|Krabi is in the southern region." data-grammar="島嶼、海邊旅遊常見。" data-rom="phâak dtâai" data-thai="ภาคใต้" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ภาคอีสาน</div><div class="roman">phâak ii-sǎan</div><div class="eng">Isan / northeastern region</div></div></td><td>Thai region</td><td>日常說法，比完整行政名稱常聽。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่ภาคอีสาน" role="button" tabindex="0"><span class="thai">อยู่ภาคอีสาน</span><span class="en-colloc">be in Isan</span></span></div></td><td><div class="triad"><div class="thai">ขอนแก่นอยู่ภาคอีสานค่ะ</div><div class="roman">khɔ̌ɔn-gɛ̀ɛn yùu phâak ii-sǎan khâ</div><div class="eng">Khon Kaen is in Isan.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Thai region" data-colloc='[{"thai": "อยู่ภาคอีสาน", "en": "be in Isan"}]' data-eng="Isan / northeastern region" data-ex-eng="Khon Kaen is in Isan." data-ex-rom="khɔ̌ɔn-gɛ̀ɛn yùu phâak ii-sǎan khâ" data-ex-thai="ขอนแก่นอยู่ภาคอีสานค่ะ" data-example="ขอนแก่นอยู่ภาคอีสานค่ะ|khɔ̌ɔn-gɛ̀ɛn yùu phâak ii-sǎan khâ|Khon Kaen is in Isan." data-grammar="日常說法，比完整行政名稱常聽。" data-rom="phâak ii-sǎan" data-thai="ภาคอีสาน" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Country &amp; Capital Vocabulary｜國名與首都（拆成字卡）</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ประเทศไทย</div><div class="roman">bprà-thêet-thai</div><div class="eng">Thailand</div></div></td><td>Country</td><td>泰國國名。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เมืองหลวงของประเทศไทย" role="button" tabindex="0"><span class="thai">เมืองหลวงของประเทศไทย</span><span class="en-colloc">capital of Thailand</span></span></div></td><td><div class="triad"><div class="thai">ฉันอยู่ประเทศไทยค่ะ</div><div class="roman">chǎn yùu bprà-thêet-thai khâ</div><div class="eng">I am in Thailand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Country" data-colloc='[{"thai": "เมืองหลวงของประเทศไทย", "en": "capital of Thailand"}]' data-eng="Thailand" data-ex-eng="I am in Thailand." data-ex-rom="chǎn yùu bprà-thêet-thai khâ" data-ex-thai="ฉันอยู่ประเทศไทยค่ะ" data-grammar="泰國國名。" data-rom="bprà-thêet-thai" data-thai="ประเทศไทย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กรุงเทพฯ</div><div class="roman">grung-thêep</div><div class="eng">Bangkok</div></div></td><td>Capital city</td><td>泰國首都；正式全名很長，日常直接說 กรุงเทพฯ。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อยู่กรุงเทพฯ" role="button" tabindex="0"><span class="thai">อยู่กรุงเทพฯ</span><span class="en-colloc">be in Bangkok</span></span></div></td><td><div class="triad"><div class="thai">กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ</div><div class="roman">grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Bangkok is the capital of Thailand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Capital city" data-colloc='[{"thai": "อยู่กรุงเทพฯ", "en": "be in Bangkok"}]' data-eng="Bangkok" data-ex-eng="Bangkok is the capital of Thailand." data-ex-rom="grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ" data-ex-thai="กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ" data-grammar="泰國首都；正式全名很長，日常直接說 กรุงเทพฯ。" data-rom="grung-thêep" data-thai="กรุงเทพฯ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไต้หวัน</div><div class="roman">tâai-wǎn</div><div class="eng">Taiwan</div></div></td><td>Country / place</td><td>自我介紹最常用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="มาจากไต้หวัน" role="button" tabindex="0"><span class="thai">มาจากไต้หวัน</span><span class="en-colloc">be from Taiwan</span></span></div></td><td><div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ</div><div class="eng">I am from Taiwan.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Country / place" data-colloc='[{"thai": "มาจากไต้หวัน", "en": "be from Taiwan"}]' data-eng="Taiwan" data-ex-eng="I am from Taiwan." data-ex-rom="chǎn maa jàak tâai-wǎn khâ" data-ex-thai="ฉันมาจากไต้หวันค่ะ" data-grammar="自我介紹最常用。" data-rom="tâai-wǎn" data-thai="ไต้หวัน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไทเป</div><div class="roman">thai-bpèe</div><div class="eng">Taipei</div></div></td><td>Capital city</td><td>台灣首都。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เมืองไทเป" role="button" tabindex="0"><span class="thai">เมืองไทเป</span><span class="en-colloc">Taipei city</span></span></div></td><td><div class="triad"><div class="thai">ไทเปเป็นเมืองหลวงของไต้หวันค่ะ</div><div class="roman">thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ</div><div class="eng">Taipei is the capital of Taiwan.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Capital city" data-colloc='[{"thai": "เมืองไทเป", "en": "Taipei city"}]' data-eng="Taipei" data-ex-eng="Taipei is the capital of Taiwan." data-ex-rom="thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ" data-ex-thai="ไทเปเป็นเมืองหลวงของไต้หวันค่ะ" data-grammar="台灣首都。" data-rom="thai-bpèe" data-thai="ไทเป" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ญี่ปุ่น</div><div class="roman">yîi-bpùn</div><div class="eng">Japan</div></div></td><td>Country</td><td>旅遊與聊天高頻。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปญี่ปุ่น" role="button" tabindex="0"><span class="thai">ไปญี่ปุ่น</span><span class="en-colloc">go to Japan</span></span></div></td><td><div class="triad"><div class="thai">เพื่อนฉันเคยไปญี่ปุ่นค่ะ</div><div class="roman">phʉ̂an chǎn khəəy bpai yîi-bpùn khâ</div><div class="eng">My friend has been to Japan.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Country" data-colloc='[{"thai": "ไปญี่ปุ่น", "en": "go to Japan"}]' data-eng="Japan" data-ex-eng="My friend has been to Japan." data-ex-rom="phʉ̂an chǎn khəəy bpai yîi-bpùn khâ" data-ex-thai="เพื่อนฉันเคยไปญี่ปุ่นค่ะ" data-grammar="旅遊與聊天高頻。" data-rom="yîi-bpùn" data-thai="ญี่ปุ่น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">โตเกียว</div><div class="roman">too-giao</div><div class="eng">Tokyo</div></div></td><td>Capital city</td><td>日本首都。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปโตเกียว" role="button" tabindex="0"><span class="thai">ไปโตเกียว</span><span class="en-colloc">go to Tokyo</span></span></div></td><td><div class="triad"><div class="thai">เขาเคยเรียนที่โตเกียวค่ะ</div><div class="roman">khǎo khəəy riian thîi too-giao khâ</div><div class="eng">He/she studied in Tokyo.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Capital city" data-colloc='[{"thai": "ไปโตเกียว", "en": "go to Tokyo"}]' data-eng="Tokyo" data-ex-eng="He/she studied in Tokyo." data-ex-rom="khǎo khəəy riian thîi too-giao khâ" data-ex-thai="เขาเคยเรียนที่โตเกียวค่ะ" data-grammar="日本首都。" data-rom="too-giao" data-thai="โตเกียว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เกาหลี</div><div class="roman">gao-lǐi</div><div class="eng">Korea</div></div></td><td>Country</td><td>一般口語說韓國。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปเกาหลี" role="button" tabindex="0"><span class="thai">ไปเกาหลี</span><span class="en-colloc">go to Korea</span></span></div></td><td><div class="triad"><div class="thai">ฉันอยากไปเกาหลีค่ะ</div><div class="roman">chǎn yàak bpai gao-lǐi khâ</div><div class="eng">I want to go to Korea.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Country" data-colloc='[{"thai": "ไปเกาหลี", "en": "go to Korea"}]' data-eng="Korea" data-ex-eng="I want to go to Korea." data-ex-rom="chǎn yàak bpai gao-lǐi khâ" data-ex-thai="ฉันอยากไปเกาหลีค่ะ" data-grammar="一般口語說韓國。" data-rom="gao-lǐi" data-thai="เกาหลี" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">โซล</div><div class="roman">soon</div><div class="eng">Seoul</div></div></td><td>Capital city</td><td>韓國首都。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="โซลมีชื่อเสียง" role="button" tabindex="0"><span class="thai">โซลมีชื่อเสียง</span><span class="en-colloc">Seoul is famous</span></span></div></td><td><div class="triad"><div class="thai">โซลมีชื่อเสียงเรื่องแฟชั่นค่ะ</div><div class="roman">soon mii chʉ̂ʉ-sǐang rʉ̂ang fɛɛ-chân khâ</div><div class="eng">Seoul is famous for fashion.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Capital city" data-colloc='[{"thai": "โซลมีชื่อเสียง", "en": "Seoul is famous"}]' data-eng="Seoul" data-ex-eng="Seoul is famous for fashion." data-ex-rom="soon mii chʉ̂ʉ-sǐang rʉ̂ang fɛɛ-chân khâ" data-ex-thai="โซลมีชื่อเสียงเรื่องแฟชั่นค่ะ" data-grammar="韓國首都。" data-rom="soon" data-thai="โซล" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">อเมริกา</div><div class="roman">à-mee-rí-gaa</div><div class="eng">the United States</div></div></td><td>Country</td><td>日常「美國」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปอเมริกา" role="button" tabindex="0"><span class="thai">ไปอเมริกา</span><span class="en-colloc">go to the U.S.</span></span></div></td><td><div class="triad"><div class="thai">ฉันเคยไปอเมริกาค่ะ</div><div class="roman">chǎn khəəy bpai à-mee-rí-gaa khâ</div><div class="eng">I have been to the U.S.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Country" data-colloc='[{"thai": "ไปอเมริกา", "en": "go to the U.S."}]' data-eng="the United States" data-ex-eng="I have been to the U.S." data-ex-rom="chǎn khəəy bpai à-mee-rí-gaa khâ" data-ex-thai="ฉันเคยไปอเมริกาค่ะ" data-grammar="日常「美國」。" data-rom="à-mee-rí-gaa" data-thai="อเมริกา" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">วอชิงตัน ดี.ซี.</div><div class="roman">wɔɔ-ching-dtan dii-sii</div><div class="eng">Washington, D.C.</div></div></td><td>Capital city</td><td>美國首都。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เมืองหลวงอเมริกา" role="button" tabindex="0"><span class="thai">เมืองหลวงอเมริกา</span><span class="en-colloc">U.S. capital</span></span></div></td><td><div class="triad"><div class="thai">วอชิงตัน ดี.ซี. เป็นเมืองหลวงของอเมริกาค่ะ</div><div class="roman">wɔɔ-ching-dtan dii-sii bpen mʉang-lǔang khɔ̌ɔng à-mee-rí-gaa khâ</div><div class="eng">Washington, D.C. is the capital of the United States.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Capital city" data-colloc='[{"thai": "เมืองหลวงอเมริกา", "en": "U.S. capital"}]' data-eng="Washington, D.C." data-ex-eng="Washington, D.C. is the capital of the United States." data-ex-rom="wɔɔ-ching-dtan dii-sii bpen mʉang-lǔang khɔ̌ɔng à-mee-rí-gaa khâ" data-ex-thai="วอชิงตัน ดี.ซี. เป็นเมืองหลวงของอเมริกาค่ะ" data-grammar="美國首都。" data-rom="wɔɔ-ching-dtan dii-sii" data-thai="วอชิงตัน ดี.ซี." type="button">♡ 收藏</button></td></tr></tbody></table></div></section>
+<section class="tab-content" id="classifiers">
+<h2>Classifier Table</h2>
+<p>
+      Day 7 本課沒有大量全新的日常物品量詞，但出現了很多「文件、信件、地址」相關內容，因此這裡整理本課最容易用到的量詞。
+    </p>
+<table>
+<thead>
+<tr>
+<th>Classifier</th>
+<th>Used For</th>
+<th>Why this classifier is used</th>
+<th>Correct Example</th>
+<th>Common Mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="classifier-plain">ฉบับ</span><div class="triad"><div class="thai">ฉบับ</div><div class="roman">chà-bàp</div><div class="eng">copy / piece of written document</div></div></td>
+<td><div class="triad"><div class="thai">จดหมาย / เอกสาร / สัญญา</div><div class="roman">jòt-mǎai / èek-gà-sǎan / sǎn-yaa</div><div class="eng">letter / document / contract</div></div></td>
+<td>正式或書面文件常用。</td>
+<td><div class="triad"><div class="thai">จดหมายหนึ่งฉบับ</div><div class="roman">jòt-mǎai nʉ̀ng chà-bàp</div><div class="eng">one letter</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要全部用 <span class="thai">อัน</span> / <span class="roman">an</span> / <span class="eng">general object classifier</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ชุด</span><div class="triad"><div class="thai">ชุด</div><div class="roman">chút</div><div class="eng">set</div></div></td>
+<td><div class="triad"><div class="thai">เอกสาร / แบบฟอร์ม</div><div class="roman">èek-gà-sǎan / bɛ̀ɛp-fɔɔm</div><div class="eng">documents / forms</div></div></td>
+<td>多份文件合在一起稱「一套」。</td>
+<td><div class="triad"><div class="thai">เอกสารหนึ่งชุด</div><div class="roman">èek-gà-sǎan nʉ̀ng chút</div><div class="eng">one set of documents</div></div></td>
+<td>如果是單張文件，不一定要用 <span class="thai">ชุด</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ซอง</span><div class="triad"><div class="thai">ซอง</div><div class="roman">sɔɔng</div><div class="eng">envelope / classifier for envelopes</div></div></td>
+<td><div class="triad"><div class="thai">ซองจดหมาย / ซองเอกสาร</div><div class="roman">sɔɔng jòt-mǎai / sɔɔng èek-gà-sǎan</div><div class="eng">envelope / document envelope</div></div></td>
+<td>信封類用。</td>
+<td><div class="triad"><div class="thai">ซองจดหมายสองซอง</div><div class="roman">sɔɔng jòt-mǎai sɔ̌ɔng sɔɔng</div><div class="eng">two envelopes</div></div></td>
+<td>不要把 <span class="thai">ซอง</span> 跟 <span class="thai">สอง</span> 搞混：前者是信封，後者是數字二。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ใบ</span><div class="triad"><div class="thai">ใบ</div><div class="roman">bai</div><div class="eng">classifier for cards, papers, bags</div></div></td>
+<td><div class="triad"><div class="thai">บัตร / ใบเสร็จ / กระเป๋า</div><div class="roman">bàt / bai-sèt / grà-bpǎo</div><div class="eng">card / receipt / bag</div></div></td>
+<td><span class="label review">Review</span> Day 5–6 學過包包用 <span class="thai">ใบ</span>。文件生活場景中，卡片、收據也常用。</td>
+<td><div class="triad"><div class="thai">บัตรประชาชนหนึ่งใบ</div><div class="roman">bàt bprà-chaa-chon nʉ̀ng bai</div><div class="eng">one ID card</div></div></td>
+<td>護照不要用 <span class="thai">ใบ</span>，護照用 <span class="thai">เล่ม</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">เล่ม</span><div class="triad"><div class="thai">เล่ม</div><div class="roman">lêm</div><div class="eng">classifier for books/passports</div></div></td>
+<td><div class="triad"><div class="thai">หนังสือ / หนังสือเดินทาง</div><div class="roman">nǎng-sʉ̌ʉ / nǎng-sʉ̌ʉ-dəən-thaang</div><div class="eng">book / passport</div></div></td>
+<td><span class="label review">Review</span> Day 6 已學，地址/文件場景仍常用。</td>
+<td><div class="triad"><div class="thai">หนังสือเดินทางหนึ่งเล่ม</div><div class="roman">nǎng-sʉ̌ʉ-dəən-thaang nʉ̀ng lêm</div><div class="eng">one passport</div></div></td>
+<td>填表時「護照」不要誤用一般物品量詞。</td>
+</tr>
+</tbody>
+</table>
+</section><section class="tab-content" id="supplement"><h2>Supplement</h2><div class="supplement-section">
+<h3 class="supplement-section-title">Address Format｜泰國地址寫法</h3>
+<h3>Address Components</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Thai / Romanization / English</th>
+<th>Meaning</th>
+<th>Bangkok vs Outside Bangkok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recipient</td>
+<td><div class="triad"><div class="thai">ชื่อ-นามสกุล</div><div class="roman">chʉ̂ʉ naam-sà-gun</div><div class="eng">first name and last name</div></div></td>
+<td>收件人姓名</td>
+<td>全泰國都用。</td>
+</tr>
+<tr>
+<td>House number</td>
+<td><div class="triad"><div class="thai">บ้านเลขที่</div><div class="roman">bâan-lêek-thîi</div><div class="eng">house number</div></div></td>
+<td>門牌號碼</td>
+<td>全泰國都用。</td>
+</tr>
+<tr>
+<td>Village / estate</td>
+<td><div class="triad"><div class="thai">หมู่บ้าน</div><div class="roman">mùu-bâan</div><div class="eng">village / housing estate</div></div></td>
+<td>村 / 住宅社區</td>
+<td>公寓地址不一定有。</td>
+</tr>
+<tr>
+<td>Building</td>
+<td><div class="triad"><div class="thai">อาคาร / ตึก</div><div class="roman">aa-khaan / dtʉ̀k</div><div class="eng">building</div></div></td>
+<td>大樓 / 棟</td>
+<td><span class="thai">อาคาร</span> 較正式；<span class="thai">ตึก</span> 較口語。</td>
+</tr>
+<tr>
+<td>Lane / road</td>
+<td><div class="triad"><div class="thai">ซอย / ถนน</div><div class="roman">sɔɔi / thà-nǒn</div><div class="eng">soi / road</div></div></td>
+<td>巷 / 路</td>
+<td>曼谷地址非常常見。</td>
+</tr>
+<tr>
+<td>Subdistrict</td>
+<td><div class="triad"><div class="thai">ตำบล / แขวง</div><div class="roman">dtam-bon / khwɛ̌ɛng</div><div class="eng">subdistrict / Bangkok subdistrict</div></div></td>
+<td>次級行政區</td>
+<td>曼谷用 <span class="thai">แขวง</span>；外府用 <span class="thai">ตำบล</span>。</td>
+</tr>
+<tr>
+<td>District</td>
+<td><div class="triad"><div class="thai">อำเภอ / เขต</div><div class="roman">am-phəə / khèet</div><div class="eng">district / Bangkok district</div></div></td>
+<td>區 / 縣級行政區</td>
+<td>曼谷用 <span class="thai">เขต</span>；外府用 <span class="thai">อำเภอ</span>。</td>
+</tr>
+<tr>
+<td>Province</td>
+<td><div class="triad"><div class="thai">จังหวัด</div><div class="roman">jang-wàt</div><div class="eng">province</div></div></td>
+<td>府 / 省</td>
+<td>曼谷本身也可視為省級行政區。</td>
+</tr>
+<tr>
+<td>Postal code</td>
+<td><div class="triad"><div class="thai">รหัสไปรษณีย์</div><div class="roman">rá-hàt bprai-sà-nii</div><div class="eng">postal code</div></div></td>
+<td>郵遞區號</td>
+<td>通常放最後。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Useful Address Questions</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Thai / Romanization / English</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>請對方給地址</td>
+<td><div class="triad"><div class="thai">ขอที่อยู่ภาษาไทยได้ไหมคะ</div><div class="roman">khɔ̌ɔ thîi-yùu phaa-sǎa-thai dâai mái khá</div><div class="eng">Can I have the address in Thai?</div></div></td>
+<td>叫車、收包裹、填資料很實用。</td>
+</tr>
+<tr>
+<td>問郵遞區號</td>
+<td><div class="triad"><div class="thai">รหัสไปรษณีย์อะไรคะ</div><div class="roman">rá-hàt bprai-sà-nii à-rai khá</div><div class="eng">What is the postal code?</div></div></td>
+<td>表格或寄件常用。</td>
+</tr>
+<tr>
+<td>問在哪個區</td>
+<td><div class="triad"><div class="thai">อยู่เขตอะไรคะ</div><div class="roman">yùu khèet à-rai khá</div><div class="eng">Which district is it in?</div></div></td>
+<td>曼谷地址用 <span class="thai">เขต</span>。</td>
+</tr>
+<tr>
+<td>問在哪個省</td>
+<td><div class="triad"><div class="thai">อยู่จังหวัดอะไรคะ</div><div class="roman">yùu jang-wàt à-rai khá</div><div class="eng">Which province is it in?</div></div></td>
+<td>外府地址或旅遊時常用。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip yellow">
+<strong>曼谷實用提醒：</strong>
+      曼谷地址常見組合是：
+      <span class="thai">แขวง + เขต + กรุงเทพฯ + รหัสไปรษณีย์</span> /
+      <span class="roman">khwɛ̌ɛng + khèet + grung-thêep + rá-hàt bprai-sà-nii</span> /
+      <span class="eng">subdistrict + district + Bangkok + postal code</span>。
+      不要把曼谷地址硬套成 <span class="thai">ตำบล / อำเภอ</span>。
+    </div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Country &amp; Capital｜國家與首都</h3>
+<h3>Textbook Pattern</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">เมืองหลวง + ประเทศ + คือ + เมือง</div>
+<div class="roman">mʉang-lǔang + bprà-thêet + khʉʉ + mʉang</div>
+<div class="eng">The capital of the country is the city.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Country</th>
+<th>Capital</th>
+<th>Sentence</th>
+<th>Life Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ประเทศไทย</div><div class="roman">bprà-thêet-thai</div><div class="eng">Thailand</div></div></td>
+<td><div class="triad"><div class="thai">กรุงเทพฯ</div><div class="roman">grung-thêep</div><div class="eng">Bangkok</div></div></td>
+<td><div class="triad"><div class="thai">กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ</div><div class="roman">grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Bangkok is the capital of Thailand.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันอยู่กรุงเทพฯ ตอนนี้ค่ะ</div><div class="roman">chǎn yùu grung-thêep dtɔɔn-níi khâ</div><div class="eng">I am in Bangkok now.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">จีน</div><div class="roman">jiin</div><div class="eng">China</div></div></td>
+<td><div class="triad"><div class="thai">ปักกิ่ง</div><div class="roman">bpàk-gìng</div><div class="eng">Beijing</div></div></td>
+<td><div class="triad"><div class="thai">ปักกิ่งเป็นเมืองหลวงของจีนค่ะ</div><div class="roman">bpàk-gìng bpen mʉang-lǔang khɔ̌ɔng jiin khâ</div><div class="eng">Beijing is the capital of China.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันอยากไปปักกิ่งช่วงฤดูหนาวค่ะ</div><div class="roman">chǎn yàak bpai bpàk-gìng chûang rʉ́-duu nǎao khâ</div><div class="eng">I want to go to Beijing during winter.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ไต้หวัน</div><div class="roman">tâai-wǎn</div><div class="eng">Taiwan</div></div></td>
+<td><div class="triad"><div class="thai">ไทเป</div><div class="roman">thai-bpèe</div><div class="eng">Taipei</div></div></td>
+<td><div class="triad"><div class="thai">ไทเปเป็นเมืองหลวงของไต้หวันค่ะ</div><div class="roman">thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ</div><div class="eng">Taipei is the capital of Taiwan.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันมาจากไต้หวัน แต่ตอนนี้อยู่กรุงเทพฯ ค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn, dtɛ̀ɛ dtɔɔn-níi yùu grung-thêep khâ</div><div class="eng">I am from Taiwan, but now I live in Bangkok.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ญี่ปุ่น</div><div class="roman">yîi-bpùn</div><div class="eng">Japan</div></div></td>
+<td><div class="triad"><div class="thai">โตเกียว</div><div class="roman">too-giao</div><div class="eng">Tokyo</div></div></td>
+<td><div class="triad"><div class="thai">โตเกียวเป็นเมืองหลวงของญี่ปุ่นค่ะ</div><div class="roman">too-giao bpen mʉang-lǔang khɔ̌ɔng yîi-bpùn khâ</div><div class="eng">Tokyo is the capital of Japan.</div></div></td>
+<td><div class="triad"><div class="thai">เพื่อนฉันเคยเรียนที่โตเกียวค่ะ</div><div class="roman">phʉ̂an chǎn khəəy riian thîi too-giao khâ</div><div class="eng">My friend used to study in Tokyo.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">เกาหลี</div><div class="roman">gao-lǐi</div><div class="eng">Korea</div></div></td>
+<td><div class="triad"><div class="thai">โซล</div><div class="roman">soon</div><div class="eng">Seoul</div></div></td>
+<td><div class="triad"><div class="thai">โซลเป็นเมืองหลวงของเกาหลีค่ะ</div><div class="roman">soon bpen mʉang-lǔang khɔ̌ɔng gao-lǐi khâ</div><div class="eng">Seoul is the capital of Korea.</div></div></td>
+<td><div class="triad"><div class="thai">โซลมีชื่อเสียงเรื่องแฟชั่นค่ะ</div><div class="roman">soon mii chʉ̂ʉ-sǐang rʉ̂ang fɛɛ-chân khâ</div><div class="eng">Seoul is famous for fashion.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">อเมริกา</div><div class="roman">à-mee-rí-gaa</div><div class="eng">America / the United States</div></div></td>
+<td><div class="triad"><div class="thai">วอชิงตัน ดี.ซี.</div><div class="roman">wɔɔ-ching-dtan dii-sii</div><div class="eng">Washington, D.C.</div></div></td>
+<td><div class="triad"><div class="thai">วอชิงตัน ดี.ซี. เป็นเมืองหลวงของอเมริกาค่ะ</div><div class="roman">wɔɔ-ching-dtan dii-sii bpen mʉang-lǔang khɔ̌ɔng à-mee-rí-gaa khâ</div><div class="eng">Washington, D.C. is the capital of the United States.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเคยไปอเมริกาครั้งแรกเมื่อหลายปีก่อนค่ะ</div><div class="roman">chǎn khəəy bpai à-mee-rí-gaa khráng-rɛ̂ɛk mʉ̂a lǎai bpii gɔ̀ɔn khâ</div><div class="eng">I first went to the U.S. many years ago.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip blue">
+<strong>小撇步：</strong>
+      教材使用
+      <span class="thai">เมืองหลวง ประเทศไทย กรุงเทพฯ</span> /
+      <span class="roman">mʉang-lǔang bprà-thêet-thai grung-thêep</span> /
+      <span class="eng">capital, Thailand, Bangkok</span>
+      的邏輯。實際聊天時，最自然的句型是：
+      <span class="thai">กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ</span> /
+      <span class="roman">grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ</span> /
+      <span class="eng">Bangkok is the capital of Thailand.</span>
+</div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Regions &amp; Directions｜地區與方向</h3>
+<h3>Compass Directions</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Thai / Romanization / English</th>
+<th>Example Sentence</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td><div class="triad"><div class="thai">ทิศเหนือ</div><div class="roman">thít nʉ̌a</div><div class="eng">north</div></div></td>
+<td><div class="triad"><div class="thai">เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ</div><div class="roman">chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Chiang Mai is in the north of Thailand.</div></div></td>
+<td>方向方位，偏地圖感。</td>
+</tr>
+<tr>
+<td>South</td>
+<td><div class="triad"><div class="thai">ทิศใต้</div><div class="roman">thít dtâai</div><div class="eng">south</div></div></td>
+<td><div class="triad"><div class="thai">ภูเก็ตอยู่ทางทิศใต้ของประเทศไทยค่ะ</div><div class="roman">phuu-gèt yùu thaang thít dtâai khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Phuket is in the south of Thailand.</div></div></td>
+<td>可用在地理介紹。</td>
+</tr>
+<tr>
+<td>East</td>
+<td><div class="triad"><div class="thai">ทิศตะวันออก</div><div class="roman">thít dtà-wan-ɔ̀ɔk</div><div class="eng">east</div></div></td>
+<td><div class="triad"><div class="thai">พัทยาอยู่ทางทิศตะวันออกของกรุงเทพฯ ค่ะ</div><div class="roman">phát-thá-yaa yùu thaang thít dtà-wan-ɔ̀ɔk khɔ̌ɔng grung-thêep khâ</div><div class="eng">Pattaya is east of Bangkok.</div></div></td>
+<td><span class="thai">ตะวันออก</span> 字面接近「太陽出來」。</td>
+</tr>
+<tr>
+<td>West</td>
+<td><div class="triad"><div class="thai">ทิศตะวันตก</div><div class="roman">thít dtà-wan-dtòk</div><div class="eng">west</div></div></td>
+<td><div class="triad"><div class="thai">กาญจนบุรีอยู่ทางทิศตะวันตกของกรุงเทพฯ ค่ะ</div><div class="roman">gaan-jà-ná-bù-rii yùu thaang thít dtà-wan-dtòk khɔ̌ɔng grung-thêep khâ</div><div class="eng">Kanchanaburi is west of Bangkok.</div></div></td>
+<td><span class="thai">ตก</span> 有「落下」的感覺，太陽落下是西方。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Regions of Thailand</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Thai / Romanization / English</th>
+<th>Example Sentence</th>
+<th>Useful Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northern region</td>
+<td><div class="triad"><div class="thai">ภาคเหนือ</div><div class="roman">phâak nʉ̌a</div><div class="eng">northern region</div></div></td>
+<td><div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is in the northern region.</div></div></td>
+<td>清邁、清萊常放在北部。</td>
+</tr>
+<tr>
+<td>Central region</td>
+<td><div class="triad"><div class="thai">ภาคกลาง</div><div class="roman">phâak glaang</div><div class="eng">central region</div></div></td>
+<td><div class="triad"><div class="thai">กรุงเทพฯ อยู่ภาคกลางค่ะ</div><div class="roman">grung-thêep yùu phâak glaang khâ</div><div class="eng">Bangkok is in the central region.</div></div></td>
+<td>地理課或介紹泰國時會用。</td>
+</tr>
+<tr>
+<td>Southern region</td>
+<td><div class="triad"><div class="thai">ภาคใต้</div><div class="roman">phâak dtâai</div><div class="eng">southern region</div></div></td>
+<td><div class="triad"><div class="thai">กระบี่อยู่ภาคใต้ค่ะ</div><div class="roman">grà-bìi yùu phâak dtâai khâ</div><div class="eng">Krabi is in the southern region.</div></div></td>
+<td>海島、海邊旅遊常用。</td>
+</tr>
+<tr>
+<td>Northeastern region</td>
+<td><div class="triad"><div class="thai">ภาคตะวันออกเฉียงเหนือ / ภาคอีสาน</div><div class="roman">phâak dtà-wan-ɔ̀ɔk chǐang-nʉ̌a / phâak ii-sǎan</div><div class="eng">northeastern region / Isan</div></div></td>
+<td><div class="triad"><div class="thai">ขอนแก่นอยู่ภาคอีสานค่ะ</div><div class="roman">khɔ̌ɔn-gɛ̀ɛn yùu phâak ii-sǎan khâ</div><div class="eng">Khon Kaen is in Isan.</div></div></td>
+<td><span class="thai">อีสาน</span> 是更常見的日常說法。</td>
+</tr>
+<tr>
+<td>Eastern region</td>
+<td><div class="triad"><div class="thai">ภาคตะวันออก</div><div class="roman">phâak dtà-wan-ɔ̀ɔk</div><div class="eng">eastern region</div></div></td>
+<td><div class="triad"><div class="thai">ชลบุรีอยู่ภาคตะวันออกค่ะ</div><div class="roman">chon-bù-rii yùu phâak dtà-wan-ɔ̀ɔk khâ</div><div class="eng">Chonburi is in the eastern region.</div></div></td>
+<td>芭達雅、春武里常用。</td>
+</tr>
+<tr>
+<td>Western region</td>
+<td><div class="triad"><div class="thai">ภาคตะวันตก</div><div class="roman">phâak dtà-wan-dtòk</div><div class="eng">western region</div></div></td>
+<td><div class="triad"><div class="thai">กาญจนบุรีอยู่ภาคตะวันตกค่ะ</div><div class="roman">gaan-jà-ná-bù-rii yùu phâak dtà-wan-dtòk khâ</div><div class="eng">Kanchanaburi is in the western region.</div></div></td>
+<td>旅遊介紹會用。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">มาจากที่ไหน｜從哪裡來</h3>
+<h3>Core Questions</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Question Type</th>
+<th>Thai / Romanization / English</th>
+<th>Natural Answer</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td><div class="triad"><div class="thai">คุณมาจากที่ไหนคะ</div><div class="roman">khun maa jàak thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ</div><div class="eng">I am from Taiwan.</div></div></td>
+<td>最通用。</td>
+</tr>
+<tr>
+<td>Country</td>
+<td><div class="triad"><div class="thai">คุณมาจากประเทศอะไรคะ</div><div class="roman">khun maa jàak bprà-thêet à-rai khá</div><div class="eng">What country are you from?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันมาจากประเทศญี่ปุ่นค่ะ</div><div class="roman">chǎn maa jàak bprà-thêet yîi-bpùn khâ</div><div class="eng">I am from Japan.</div></div></td>
+<td>比 <span class="thai">ที่ไหน</span> 更明確問國家。</td>
+</tr>
+<tr>
+<td>Province</td>
+<td><div class="triad"><div class="thai">คุณมาจากจังหวัดอะไรคะ</div><div class="roman">khun maa jàak jang-wàt à-rai khá</div><div class="eng">Which province are you from?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันมาจากจังหวัดเชียงใหม่ค่ะ</div><div class="roman">chǎn maa jàak jang-wàt chiiang-mài khâ</div><div class="eng">I am from Chiang Mai Province.</div></div></td>
+<td>問泰國人是哪一府人時常用。</td>
+</tr>
+<tr>
+<td>City</td>
+<td><div class="triad"><div class="thai">คุณมาจากเมืองอะไรคะ</div><div class="roman">khun maa jàak mʉang à-rai khá</div><div class="eng">What city are you from?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันมาจากเมืองไทเปค่ะ</div><div class="roman">chǎn maa jàak mʉang thai-bpèe khâ</div><div class="eng">I am from Taipei.</div></div></td>
+<td>外國城市可以這樣說。</td>
+</tr>
+<tr>
+<td>Region</td>
+<td><div class="triad"><div class="thai">คุณมาจากภาคอะไรคะ</div><div class="roman">khun maa jàak phâak à-rai khá</div><div class="eng">Which region are you from?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันมาจากภาคเหนือค่ะ</div><div class="roman">chǎn maa jàak phâak nʉ̌a khâ</div><div class="eng">I am from the northern region.</div></div></td>
+<td>問泰國地區背景時用。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip green">
+<strong>曼谷聊天自然版：</strong>
+      朋友之間也常聽到：
+      <div class="triad">
+<div class="thai">เป็นคนที่ไหนคะ</div>
+<div class="roman">bpen khon thîi-nǎi khá</div>
+<div class="eng">Where are you from? / What place are you a person from?</div>
+</div>
+      這比 <span class="thai">คุณมาจากที่ไหนคะ</span> 更像在問「你是哪裡人？」。
+    </div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">มีชื่อเสียง｜哪裡有名 / 以什麼聞名</h3>
+<h3>Core Pattern</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">ที่ + Place + มีชื่อเสียง</div>
+<div class="roman">thîi + Place + mii chʉ̂ʉ-sǐang</div>
+<div class="eng">Place is famous.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer Pattern</th>
+<th>Examples</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ที่ไหนมีชื่อเสียงคะ</div><div class="roman">thîi-nǎi mii chʉ̂ʉ-sǐang khá</div><div class="eng">Which place is famous?</div></div></td>
+<td><div class="triad"><div class="thai">ที่ + place + มีชื่อเสียงค่ะ</div><div class="roman">thîi + place + mii chʉ̂ʉ-sǐang khâ</div><div class="eng">The place is famous.</div></div></td>
+<td><div class="triad"><div class="thai">ที่เชียงใหม่มีชื่อเสียงค่ะ</div><div class="roman">thîi chiiang-mài mii chʉ̂ʉ-sǐang khâ</div><div class="eng">Chiang Mai is famous.</div></div></td>
+<td>可以直接說某地有名，但最好補「因為什麼」。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">จังหวัดอะไรมีชื่อเสียงคะ</div><div class="roman">jang-wàt à-rai mii chʉ̂ʉ-sǐang khá</div><div class="eng">Which province is famous?</div></div></td>
+<td><div class="triad"><div class="thai">จังหวัด + place + มีชื่อเสียงค่ะ</div><div class="roman">jang-wàt + place + mii chʉ̂ʉ-sǐang khâ</div><div class="eng">The province is famous.</div></div></td>
+<td><div class="triad"><div class="thai">จังหวัดภูเก็ตมีชื่อเสียงเรื่องทะเลค่ะ</div><div class="roman">jang-wàt phuu-gèt mii chʉ̂ʉ-sǐang rʉ̂ang thá-lee khâ</div><div class="eng">Phuket Province is famous for the sea.</div></div></td>
+<td><span class="thai">เรื่อง</span> = about / regarding，可接有名的主題。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ประเทศอะไรมีชื่อเสียงคะ</div><div class="roman">bprà-thêet à-rai mii chʉ̂ʉ-sǐang khá</div><div class="eng">Which country is famous?</div></div></td>
+<td><div class="triad"><div class="thai">ประเทศ + country + มีชื่อเสียงเรื่อง...</div><div class="roman">bprà-thêet + country + mii chʉ̂ʉ-sǐang rʉ̂ang...</div><div class="eng">The country is famous for...</div></div></td>
+<td><div class="triad"><div class="thai">ประเทศไทยมีชื่อเสียงเรื่องอาหารค่ะ</div><div class="roman">bprà-thêet-thai mii chʉ̂ʉ-sǐang rʉ̂ang aa-hǎan khâ</div><div class="eng">Thailand is famous for food.</div></div></td>
+<td>聊天、介紹國家都實用。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Natural Expansions</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Thai / Romanization / English</th>
+<th>Why useful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bangkok</td>
+<td><div class="triad"><div class="thai">กรุงเทพฯ มีชื่อเสียงเรื่องอาหาร คาเฟ่ และห้างค่ะ</div><div class="roman">grung-thêep mii chʉ̂ʉ-sǐang rʉ̂ang aa-hǎan, gaa-fɛɛ, lɛ́ hâang khâ</div><div class="eng">Bangkok is famous for food, cafés, and malls.</div></div></td>
+<td>最貼近你的曼谷生活。</td>
+</tr>
+<tr>
+<td>Chiang Mai</td>
+<td><div class="triad"><div class="thai">เชียงใหม่มีชื่อเสียงเรื่องวัดและธรรมชาติค่ะ</div><div class="roman">chiiang-mài mii chʉ̂ʉ-sǐang rʉ̂ang wát lɛ́ tham-má-châat khâ</div><div class="eng">Chiang Mai is famous for temples and nature.</div></div></td>
+<td>旅遊聊天很常用。</td>
+</tr>
+<tr>
+<td>Taiwan</td>
+<td><div class="triad"><div class="thai">ไต้หวันมีชื่อเสียงเรื่องชานมไข่มุกค่ะ</div><div class="roman">tâai-wǎn mii chʉ̂ʉ-sǐang rʉ̂ang chaa-nom khài-múk khâ</div><div class="eng">Taiwan is famous for bubble milk tea.</div></div></td>
+<td>介紹台灣時非常好用。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">ครั้งแรกเมื่อไร｜第一次是什麼時候？</h3>
+<h3>Core Pattern</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + Verb + ครั้งแรก + เมื่อไร</div>
+<div class="roman">Subject + Verb + khráng-rɛ̂ɛk + mʉ̂a-rai</div>
+<div class="eng">When did subject first do something?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Question / Answer Type</th>
+<th>Thai / Romanization / English</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td><div class="triad"><div class="thai">คุณมาเมืองไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first come to Thailand?</div></div></td>
+<td><span class="thai">ครั้งแรก</span> = 第一次；<span class="thai">เมื่อไร</span> = 什麼時候。</td>
+</tr>
+<tr>
+<td>Four years ago</td>
+<td><div class="triad"><div class="thai">ฉันมาเมืองไทยครั้งแรกเมื่อสี่ปีก่อนค่ะ</div><div class="roman">chǎn maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a sìi bpii gɔ̀ɔn khâ</div><div class="eng">I first came to Thailand four years ago.</div></div></td>
+<td><span class="thai">เมื่อ + time + ก่อน</span> = 在……以前。</td>
+</tr>
+<tr>
+<td>Last year</td>
+<td><div class="triad"><div class="thai">ฉันมาเมืองไทยครั้งแรกเมื่อปีที่แล้วค่ะ</div><div class="roman">chǎn maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a bpii thîi lɛ́ɛw khâ</div><div class="eng">I first came to Thailand last year.</div></div></td>
+<td><span class="thai">ปีที่แล้ว</span> = 去年。</td>
+</tr>
+<tr>
+<td>In 2018</td>
+<td><div class="triad"><div class="thai">ฉันมาเมืองไทยครั้งแรกเมื่อปี 2018 ค่ะ</div><div class="roman">chǎn maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a bpii sɔ̌ɔng-phan-sìp-bpɛ̀ɛt khâ</div><div class="eng">I first came to Thailand in 2018.</div></div></td>
+<td>年份可直接放在 <span class="thai">เมื่อปี</span> 後面。</td>
+</tr>
+<tr>
+<td>At age 21</td>
+<td><div class="triad"><div class="thai">ฉันมาเมืองไทยครั้งแรกเมื่ออายุยี่สิบเอ็ดค่ะ</div><div class="roman">chǎn maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a aa-yú yîi-sìp-èt khâ</div><div class="eng">I first came to Thailand when I was 21.</div></div></td>
+<td><span class="thai">เมื่ออายุ...</span> = 在……歲的時候。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Real-life Variations</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Thai / Romanization / English</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次去清邁</td>
+<td><div class="triad"><div class="thai">คุณไปเชียงใหม่ครั้งแรกเมื่อไรคะ</div><div class="roman">khun bpai chiiang-mài khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first go to Chiang Mai?</div></div></td>
+<td>旅遊聊天。</td>
+</tr>
+<tr>
+<td>第一次學泰文</td>
+<td><div class="triad"><div class="thai">คุณเรียนภาษาไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun riian phaa-sǎa-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first study Thai?</div></div></td>
+<td>語言交換 / 語言學校聊天。</td>
+</tr>
+<tr>
+<td>第一次吃泰國菜</td>
+<td><div class="triad"><div class="thai">คุณกินอาหารไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun gin aa-hǎan-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first eat Thai food?</div></div></td>
+<td>日常聊天很好用。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Synonyms &amp; Opposites｜同義詞 / 反義詞 / 對比詞</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Pair / Contrast</th>
+<th>Thai / Romanization / English</th>
+<th>Example A</th>
+<th>Example B</th>
+<th>Usage Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地址 / 居住的地方</td>
+<td>
+<div class="triad"><div class="thai">ที่อยู่</div><div class="roman">thîi-yùu</div><div class="eng">address</div></div>
+<div class="triad"><div class="thai">บ้าน</div><div class="roman">bâan</div><div class="eng">house / home</div></div>
+</td>
+<td><div class="triad"><div class="thai">กรุณากรอกที่อยู่ค่ะ</div><div class="roman">gà-rú-naa grɔ̀ɔk thîi-yùu khâ</div><div class="eng">Please fill in the address.</div></div></td>
+<td><div class="triad"><div class="thai">บ้านฉันอยู่ใกล้สถานีรถไฟฟ้าค่ะ</div><div class="roman">bâan chǎn yùu glâi sà-thǎa-nii rót-fai-fáa khâ</div><div class="eng">My home is near the BTS station.</div></div></td>
+<td><span class="thai">ที่อยู่</span> 是表格/地址；<span class="thai">บ้าน</span> 是家或房子。</td>
+</tr>
+<tr>
+<td>曼谷外府 / 曼谷內部</td>
+<td>
+<div class="triad"><div class="thai">ตำบล / อำเภอ</div><div class="roman">dtam-bon / am-phəə</div><div class="eng">subdistrict / district outside Bangkok</div></div>
+<div class="triad"><div class="thai">แขวง / เขต</div><div class="roman">khwɛ̌ɛng / khèet</div><div class="eng">subdistrict / district in Bangkok</div></div>
+</td>
+<td><div class="triad"><div class="thai">โรงแรมอยู่ตำบลเล็ก ๆ ในจังหวัดเชียงใหม่ค่ะ</div><div class="roman">roong-rɛɛm yùu dtam-bon lék-lék nai jang-wàt chiiang-mài khâ</div><div class="eng">The hotel is in a small subdistrict in Chiang Mai Province.</div></div></td>
+<td><div class="triad"><div class="thai">คอนโดอยู่แขวงคลองตัน เขตคลองเตยค่ะ</div><div class="roman">khɔɔn-doo yùu khwɛ̌ɛng khlɔɔng-dtan khèet khlɔɔng-dtəəi khâ</div><div class="eng">The condo is in Khlong Tan subdistrict, Khlong Toei district.</div></div></td>
+<td>曼谷用 <span class="thai">แขวง/เขต</span>；外府多用 <span class="thai">ตำบล/อำเภอ</span>。</td>
+</tr>
+<tr>
+<td>城市 / 省 / 國家</td>
+<td>
+<div class="triad"><div class="thai">เมือง</div><div class="roman">mʉang</div><div class="eng">city</div></div>
+<div class="triad"><div class="thai">จังหวัด</div><div class="roman">jang-wàt</div><div class="eng">province</div></div>
+<div class="triad"><div class="thai">ประเทศ</div><div class="roman">bprà-thêet</div><div class="eng">country</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันมาจากเมืองไทเปค่ะ</div><div class="roman">chǎn maa jàak mʉang thai-bpèe khâ</div><div class="eng">I am from Taipei City.</div></div></td>
+<td><div class="triad"><div class="thai">เขามาจากจังหวัดภูเก็ต ประเทศไทยค่ะ</div><div class="roman">khǎo maa jàak jang-wàt phuu-gèt bprà-thêet-thai khâ</div><div class="eng">He is from Phuket Province, Thailand.</div></div></td>
+<td>層級不同：城市 &lt; 省 &lt; 國家。</td>
+</tr>
+<tr>
+<td>地區 / 方向</td>
+<td>
+<div class="triad"><div class="thai">ภาคเหนือ</div><div class="roman">phâak nʉ̌a</div><div class="eng">northern region</div></div>
+<div class="triad"><div class="thai">ทิศเหนือ</div><div class="roman">thít nʉ̌a</div><div class="eng">north direction</div></div>
+</td>
+<td><div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is in the northern region.</div></div></td>
+<td><div class="triad"><div class="thai">เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ</div><div class="roman">chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Chiang Mai is in the north of Thailand.</div></div></td>
+<td><span class="thai">ภาค</span> 是行政/地理區域；<span class="thai">ทิศ</span> 是方向。</td>
+</tr>
+<tr>
+<td>第一次 / 上次 / 下一次</td>
+<td>
+<div class="triad"><div class="thai">ครั้งแรก</div><div class="roman">khráng-rɛ̂ɛk</div><div class="eng">first time</div></div>
+<div class="triad"><div class="thai">ครั้งที่แล้ว</div><div class="roman">khráng thîi lɛ́ɛw</div><div class="eng">last time</div></div>
+<div class="triad"><div class="thai">ครั้งหน้า</div><div class="roman">khráng nâa</div><div class="eng">next time</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันมาไทยครั้งแรกเมื่อปีที่แล้วค่ะ</div><div class="roman">chǎn maa thai khráng-rɛ̂ɛk mʉ̂a bpii thîi lɛ́ɛw khâ</div><div class="eng">I first came to Thailand last year.</div></div></td>
+<td><div class="triad"><div class="thai">ครั้งหน้าฉันอยากไปเชียงใหม่ค่ะ</div><div class="roman">khráng nâa chǎn yàak bpai chiiang-mài khâ</div><div class="eng">Next time, I want to go to Chiang Mai.</div></div></td>
+<td>旅遊聊天很常用，三個都要記。</td>
+</tr>
+</tbody>
+</table></div>
+</div></section>
+<section class="tab-content" id="structures">
+<h2>Sentence Structures</h2>
+<h3>Structure｜Where are you from?</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + มาจาก + Place</div>
+<div class="roman">Subject + maa jàak + Place</div>
+<div class="eng">Subject comes/is from a place.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Textbook Example</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">มาจากที่ไหน</div><div class="roman">maa jàak thîi-nǎi</div><div class="eng">come from where</div></div></td>
+<td><div class="triad"><div class="thai">คุณมาจากที่ไหนคะ</div><div class="roman">khun maa jàak thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></td>
+<td>
+<div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ</div><div class="eng">I am from Taiwan.</div></div>
+<div class="triad"><div class="thai">เขามาจากเกาหลีค่ะ</div><div class="roman">khǎo maa jàak gao-lǐi khâ</div><div class="eng">He is from Korea.</div></div>
+<div class="triad"><div class="thai">เพื่อนฉันมาจากอเมริกาค่ะ</div><div class="roman">phʉ̂an chǎn maa jàak à-mee-rí-gaa khâ</div><div class="eng">My friend is from America.</div></div>
+</td>
+<td>問出生/來源地最基本句。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">มาจากจังหวัดอะไร</div><div class="roman">maa jàak jang-wàt à-rai</div><div class="eng">from which province</div></div></td>
+<td><div class="triad"><div class="thai">คุณมาจากจังหวัดอะไรคะ</div><div class="roman">khun maa jàak jang-wàt à-rai khá</div><div class="eng">Which province are you from?</div></div></td>
+<td>
+<div class="triad"><div class="thai">ฉันมาจากจังหวัดเชียงใหม่ค่ะ</div><div class="roman">chǎn maa jàak jang-wàt chiiang-mài khâ</div><div class="eng">I am from Chiang Mai Province.</div></div>
+<div class="triad"><div class="thai">แฟนฉันมาจากจังหวัดชลบุรีค่ะ</div><div class="roman">fɛɛn chǎn maa jàak jang-wàt chon-bù-rii khâ</div><div class="eng">My partner is from Chonburi Province.</div></div>
+<div class="triad"><div class="thai">ครูมาจากจังหวัดภูเก็ตค่ะ</div><div class="roman">khruu maa jàak jang-wàt phuu-gèt khâ</div><div class="eng">The teacher is from Phuket Province.</div></div>
+</td>
+<td>問泰國人常見，因為泰國人常用府/省分辨家鄉。</td>
+</tr>
+</tbody>
+</table>
+<h3>Structure｜Where is it famous?</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Place + มีชื่อเสียง + เรื่อง + Topic</div>
+<div class="roman">Place + mii chʉ̂ʉ-sǐang + rʉ̂ang + Topic</div>
+<div class="eng">Place is famous for Topic.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Example</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>介紹泰國</td>
+<td><div class="triad"><div class="thai">ประเทศไทยมีชื่อเสียงเรื่องอาหารค่ะ</div><div class="roman">bprà-thêet-thai mii chʉ̂ʉ-sǐang rʉ̂ang aa-hǎan khâ</div><div class="eng">Thailand is famous for food.</div></div></td>
+<td><span class="thai">เรื่อง</span> 後面接有名的主題。</td>
+</tr>
+<tr>
+<td>介紹台灣</td>
+<td><div class="triad"><div class="thai">ไต้หวันมีชื่อเสียงเรื่องชานมไข่มุกค่ะ</div><div class="roman">tâai-wǎn mii chʉ̂ʉ-sǐang rʉ̂ang chaa-nom khài-múk khâ</div><div class="eng">Taiwan is famous for bubble milk tea.</div></div></td>
+<td>很適合語言交換自我介紹。</td>
+</tr>
+<tr>
+<td>介紹清邁</td>
+<td><div class="triad"><div class="thai">เชียงใหม่มีชื่อเสียงเรื่องวัดและธรรมชาติค่ะ</div><div class="roman">chiiang-mài mii chʉ̂ʉ-sǐang rʉ̂ang wát lɛ́ tham-má-châat khâ</div><div class="eng">Chiang Mai is famous for temples and nature.</div></div></td>
+<td>旅遊聊天很常用。</td>
+</tr>
+</tbody>
+</table>
+<h3>Structure｜First time when?</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + Verb + ครั้งแรก + เมื่อไร</div>
+<div class="roman">Subject + Verb + khráng-rɛ̂ɛk + mʉ̂a-rai</div>
+<div class="eng">When did subject first do something?</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Example</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">คุณมาเมืองไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first come to Thailand?</div></div></td>
+<td>
+<div class="triad"><div class="thai">คุณเรียนภาษาไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun riian phaa-sǎa-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first study Thai?</div></div>
+<div class="triad"><div class="thai">คุณไปเชียงใหม่ครั้งแรกเมื่อไรคะ</div><div class="roman">khun bpai chiiang-mài khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first go to Chiang Mai?</div></div>
+<div class="triad"><div class="thai">คุณกินอาหารไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun gin aa-hǎan-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first eat Thai food?</div></div>
+</td>
+<td>把動詞換掉就能問很多人生經驗。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="street">
+<h2>Textbook vs Street Thai</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Textbook / Polite</th>
+<th>Street / Local Bangkok</th>
+<th>小撇步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問你從哪裡來</td>
+<td><div class="triad"><div class="thai">คุณมาจากที่ไหนคะ</div><div class="roman">khun maa jàak thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></td>
+<td><div class="triad"><div class="thai">เป็นคนที่ไหนคะ</div><div class="roman">bpen khon thîi-nǎi khá</div><div class="eng">Where are you from? / What place are you a person from?</div></div></td>
+<td>朋友聊天問家鄉，<span class="thai">เป็นคนที่ไหน</span> 很自然。</td>
+</tr>
+<tr>
+<td>問地址</td>
+<td><div class="triad"><div class="thai">ที่อยู่ของคุณคืออะไรคะ</div><div class="roman">thîi-yùu khɔ̌ɔng khun khʉʉ à-rai khá</div><div class="eng">What is your address?</div></div></td>
+<td><div class="triad"><div class="thai">ขอที่อยู่หน่อยค่ะ</div><div class="roman">khɔ̌ɔ thîi-yùu nòi khâ</div><div class="eng">May I have the address?</div></div></td>
+<td><span class="thai">ขอ...หน่อยค่ะ</span> 是已學過的實用請求句型。<span class="label review">Review</span></td>
+</tr>
+<tr>
+<td>問在哪個區</td>
+<td><div class="triad"><div class="thai">อยู่เขตอะไรคะ</div><div class="roman">yùu khèet à-rai khá</div><div class="eng">Which district is it in?</div></div></td>
+<td><div class="triad"><div class="thai">แถวไหนคะ</div><div class="roman">thɛ̌ɛo nǎi khá</div><div class="eng">Around which area?</div></div></td>
+<td>曼谷日常更常先問大概區域：<span class="thai">แถวไหน</span>。</td>
+</tr>
+<tr>
+<td>問首都</td>
+<td><div class="triad"><div class="thai">เมืองหลวงของประเทศไทยคืออะไรคะ</div><div class="roman">mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khʉʉ à-rai khá</div><div class="eng">What is the capital of Thailand?</div></div></td>
+<td><div class="triad"><div class="thai">เมืองหลวงของไทยคือกรุงเทพฯ ค่ะ</div><div class="roman">mʉang-lǔang khɔ̌ɔng thai khʉʉ grung-thêep khâ</div><div class="eng">The capital of Thailand is Bangkok.</div></div></td>
+<td>口語常把 <span class="thai">ประเทศไทย</span> 簡化成 <span class="thai">ไทย</span>。</td>
+</tr>
+<tr>
+<td>說某地有名</td>
+<td><div class="triad"><div class="thai">ที่ไหนมีชื่อเสียงคะ</div><div class="roman">thîi-nǎi mii chʉ̂ʉ-sǐang khá</div><div class="eng">Which place is famous?</div></div></td>
+<td><div class="triad"><div class="thai">ที่นี่ดังเรื่องอะไรคะ</div><div class="roman">thîi-nîi dang rʉ̂ang à-rai khá</div><div class="eng">What is this place famous for?</div></div></td>
+<td><span class="thai">ดัง</span> 比 <span class="thai">มีชื่อเสียง</span> 更口語，意思是 famous。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="bangkok">
+<h2>Practical Usage Bank｜曼谷實戰句庫</h2>
+<h3>Filling Forms｜填表</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>不知道欄位怎麼填</td>
+<td><div class="triad"><div class="thai">ช่องนี้ต้องกรอกอะไรคะ</div><div class="roman">chɔ̂ng níi dtɔ̂ng grɔ̀ɔk à-rai khá</div><div class="eng">What do I have to fill in this field?</div></div></td>
+<td>銀行、學校、移民局都能用。</td>
+</tr>
+<tr>
+<td>問名字欄</td>
+<td><div class="triad"><div class="thai">ต้องเขียนชื่อ-นามสกุลเป็นภาษาอังกฤษไหมคะ</div><div class="roman">dtɔ̂ng khǐian chʉ̂ʉ naam-sà-gun bpen phaa-sǎa ang-grìt mái khá</div><div class="eng">Do I have to write my full name in English?</div></div></td>
+<td>填泰國文件時常問。</td>
+</tr>
+<tr>
+<td>問地址語言</td>
+<td><div class="triad"><div class="thai">ที่อยู่ต้องเขียนเป็นภาษาไทยไหมคะ</div><div class="roman">thîi-yùu dtɔ̂ng khǐian bpen phaa-sǎa-thai mái khá</div><div class="eng">Does the address have to be written in Thai?</div></div></td>
+<td>寄件、簽約、申請時實用。</td>
+</tr>
+</tbody>
+</table>
+<h3>Receiving Delivery｜收包裹 / 外送</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>傳地址給司機</td>
+<td><div class="triad"><div class="thai">เดี๋ยวฉันส่งที่อยู่ให้ค่ะ</div><div class="roman">dǐaw chǎn sòng thîi-yùu hâi khâ</div><div class="eng">I’ll send you the address in a moment.</div></div></td>
+<td>Grab / 外送 / 包裹都可用。</td>
+</tr>
+<tr>
+<td>問對方到哪裡了</td>
+<td><div class="triad"><div class="thai">ตอนนี้อยู่แถวไหนคะ</div><div class="roman">dtɔɔn-níi yùu thɛ̌ɛo nǎi khá</div><div class="eng">Where around are you now?</div></div></td>
+<td>比問精確地址更口語。</td>
+</tr>
+<tr>
+<td>說公寓位置</td>
+<td><div class="triad"><div class="thai">คอนโดอยู่ใกล้ BTS โพธิ์นิมิตรค่ะ</div><div class="roman">khɔɔn-doo yùu glâi BTS phoo-ní-mít khâ</div><div class="eng">The condo is near BTS Pho Nimit.</div></div></td>
+<td>用地標說位置很自然。</td>
+</tr>
+</tbody>
+</table>
+<h3>Travel Chat｜旅遊聊天</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問來自哪裡</td>
+<td><div class="triad"><div class="thai">คุณเป็นคนที่ไหนคะ</div><div class="roman">khun bpen khon thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></td>
+<td>比課本句更聊天。</td>
+</tr>
+<tr>
+<td>介紹台灣</td>
+<td><div class="triad"><div class="thai">ฉันมาจากไต้หวัน ไทเปเป็นเมืองหลวงค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn, thai-bpèe bpen mʉang-lǔang khâ</div><div class="eng">I am from Taiwan. Taipei is the capital.</div></div></td>
+<td>自我介紹可直接用。</td>
+</tr>
+<tr>
+<td>說泰國哪裡有名</td>
+<td><div class="triad"><div class="thai">เชียงใหม่มีชื่อเสียงเรื่องวัดและธรรมชาติค่ะ</div><div class="roman">chiiang-mài mii chʉ̂ʉ-sǐang rʉ̂ang wát lɛ́ tham-má-châat khâ</div><div class="eng">Chiang Mai is famous for temples and nature.</div></div></td>
+<td>旅遊聊天實用句。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="dialogues">
+<h2>Real-life Dialogues｜真實場景對話</h2>
+<h3>Dialogue｜語言交換：你是哪裡人？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">คุณเป็นคนที่ไหนคะ</div><div class="roman">khun bpen khon thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ</div><div class="eng">I am from Taiwan.</div></div></div>
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">ไต้หวันมีชื่อเสียงเรื่องอะไรคะ</div><div class="roman">tâai-wǎn mii chʉ̂ʉ-sǐang rʉ̂ang à-rai khá</div><div class="eng">What is Taiwan famous for?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ไต้หวันมีชื่อเสียงเรื่องชานมไข่มุกค่ะ</div><div class="roman">tâai-wǎn mii chʉ̂ʉ-sǐang rʉ̂ang chaa-nom khài-múk khâ</div><div class="eng">Taiwan is famous for bubble milk tea.</div></div></div>
+</div>
+<h3>Dialogue｜填表：地址欄怎麼填？</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ขอโทษค่ะ ช่องนี้ต้องกรอกอะไรคะ</div><div class="roman">khɔ̌ɔ-thôot khâ, chɔ̂ng níi dtɔ̂ng grɔ̀ɔk à-rai khá</div><div class="eng">Excuse me, what do I have to fill in this field?</div></div></div>
+<div class="bubble a"><span class="speaker a">Staff</span><div class="triad"><div class="thai">กรอกที่อยู่ค่ะ</div><div class="roman">grɔ̀ɔk thîi-yùu khâ</div><div class="eng">Fill in your address.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ต้องเขียนเป็นภาษาไทยไหมคะ</div><div class="roman">dtɔ̂ng khǐian bpen phaa-sǎa-thai mái khá</div><div class="eng">Does it have to be written in Thai?</div></div></div>
+<div class="bubble a"><span class="speaker a">Staff</span><div class="triad"><div class="thai">ถ้ามีที่อยู่ภาษาไทย จะดีกว่าค่ะ</div><div class="roman">thâa mii thîi-yùu phaa-sǎa-thai, jà dii gwàa khâ</div><div class="eng">If you have the address in Thai, it would be better.</div></div></div>
+</div>
+<h3>Dialogue｜外送司機：你住在哪一區？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Driver</span><div class="triad"><div class="thai">คอนโดอยู่แถวไหนครับ</div><div class="roman">khɔɔn-doo yùu thɛ̌ɛo nǎi khráp</div><div class="eng">Around which area is the condo?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">อยู่ใกล้ BTS โพธิ์นิมิตรค่ะ</div><div class="roman">yùu glâi BTS phoo-ní-mít khâ</div><div class="eng">It is near BTS Pho Nimit.</div></div></div>
+<div class="bubble a"><span class="speaker a">Driver</span><div class="triad"><div class="thai">ขอที่อยู่หน่อยครับ</div><div class="roman">khɔ̌ɔ thîi-yùu nòi khráp</div><div class="eng">May I have the address?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">เดี๋ยวฉันส่งที่อยู่ให้ค่ะ</div><div class="roman">dǐaw chǎn sòng thîi-yùu hâi khâ</div><div class="eng">I’ll send you the address in a moment.</div></div></div>
+</div>
+<h3>Dialogue｜旅遊聊天：第一次來泰國</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">คุณมาเมืองไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first come to Thailand?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันมาเมืองไทยครั้งแรกเมื่อสี่ปีก่อนค่ะ</div><div class="roman">chǎn maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a sìi bpii gɔ̀ɔn khâ</div><div class="eng">I first came to Thailand four years ago.</div></div></div>
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">ตอนนั้นไปที่ไหนบ้างคะ</div><div class="roman">dtɔɔn-nán bpai thîi-nǎi bâang khá</div><div class="eng">Where did you go at that time?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ไปกรุงเทพฯ กับพัทยาค่ะ</div><div class="roman">bpai grung-thêep gàp phát-thá-yaa khâ</div><div class="eng">I went to Bangkok and Pattaya.</div></div></div>
+</div>
+<h3>Dialogue｜介紹泰國地區</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">เชียงใหม่อยู่ภาคอะไรคะ</div><div class="roman">chiiang-mài yùu phâak à-rai khá</div><div class="eng">Which region is Chiang Mai in?</div></div></div>
+<div class="bubble a"><span class="speaker a">Teacher</span><div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is in the northern region.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">แล้วภูเก็ตอยู่ภาคอะไรคะ</div><div class="roman">lɛ́ɛw phuu-gèt yùu phâak à-rai khá</div><div class="eng">And which region is Phuket in?</div></div></div>
+<div class="bubble a"><span class="speaker a">Teacher</span><div class="triad"><div class="thai">ภูเก็ตอยู่ภาคใต้ค่ะ</div><div class="roman">phuu-gèt yùu phâak dtâai khâ</div><div class="eng">Phuket is in the southern region.</div></div></div>
+</div>
+<h3>Dialogue｜郵局寄文件</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">อยากส่งเอกสารไปไต้หวันค่ะ</div><div class="roman">yàak sòng èek-gà-sǎan bpai tâai-wǎn khâ</div><div class="eng">I want to send documents to Taiwan.</div></div></div>
+<div class="bubble a"><span class="speaker a">Post Office Staff</span><div class="triad"><div class="thai">ขอที่อยู่ปลายทางหน่อยค่ะ</div><div class="roman">khɔ̌ɔ thîi-yùu bplaai-thaang nòi khâ</div><div class="eng">May I have the destination address?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">นี่ค่ะ ที่อยู่ภาษาอังกฤษได้ไหมคะ</div><div class="roman">nîi khâ, thîi-yùu phaa-sǎa ang-grìt dâai mái khá</div><div class="eng">Here it is. Is an English address okay?</div></div></div>
+<div class="bubble a"><span class="speaker a">Post Office Staff</span><div class="triad"><div class="thai">ได้ค่ะ แต่ต้องมีรหัสไปรษณีย์ค่ะ</div><div class="roman">dâai khâ, dtɛ̀ɛ dtɔ̂ng mii rá-hàt bprai-sà-nii khâ</div><div class="eng">Yes, but it must have a postal code.</div></div></div>
+</div>
+</section>
+<section class="tab-content" id="mistakes">
+<h2>Common Mistakes &amp; Quick Review</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it is wrong / risky</th>
+<th>Better Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ตำบล / แขวง 混用</div><div class="roman">dtam-bon / khwɛ̌ɛng</div><div class="eng">outside-Bangkok subdistrict / Bangkok subdistrict</div></div></td>
+<td>曼谷地址通常用 <span class="thai">แขวง</span>；外府地址通常用 <span class="thai">ตำบล</span>。</td>
+<td>
+<div class="triad"><div class="thai">คอนโดอยู่แขวงคลองตันค่ะ</div><div class="roman">khɔɔn-doo yùu khwɛ̌ɛng khlɔɔng-dtan khâ</div><div class="eng">The condo is in Khlong Tan subdistrict.</div></div>
+<div class="triad"><div class="thai">บ้านอยู่ตำบลเล็ก ๆ ในเชียงใหม่ค่ะ</div><div class="roman">bâan yùu dtam-bon lék-lék nai chiiang-mài khâ</div><div class="eng">The house is in a small subdistrict in Chiang Mai.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">อำเภอ / เขต 混用</div><div class="roman">am-phəə / khèet</div><div class="eng">outside-Bangkok district / Bangkok district</div></div></td>
+<td>曼谷用 <span class="thai">เขต</span>；外府用 <span class="thai">อำเภอ</span>。</td>
+<td>
+<div class="triad"><div class="thai">ห้างนี้อยู่เขตปทุมวันค่ะ</div><div class="roman">hâang níi yùu khèet bpà-thum-wan khâ</div><div class="eng">This mall is in Pathum Wan district.</div></div>
+<div class="triad"><div class="thai">โรงแรมอยู่ อำเภอเมืองเชียงใหม่ค่ะ</div><div class="roman">roong-rɛɛm yùu am-phəə mʉang chiiang-mài khâ</div><div class="eng">The hotel is in Mueang Chiang Mai district.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ภาค / ทิศ 混用</div><div class="roman">phâak / thít</div><div class="eng">region / direction</div></div></td>
+<td><span class="thai">ภาค</span> 是地區；<span class="thai">ทิศ</span> 是方向。</td>
+<td>
+<div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is in the northern region.</div></div>
+<div class="triad"><div class="thai">เชียงใหม่อยู่ทางทิศเหนือของประเทศไทยค่ะ</div><div class="roman">chiiang-mài yùu thaang thít nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Chiang Mai is in the north of Thailand.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ที่ไหน / ประเทศอะไร 問法不清楚</div><div class="roman">thîi-nǎi / bprà-thêet à-rai</div><div class="eng">where / what country</div></div></td>
+<td><span class="thai">ที่ไหน</span> 很廣；如果要問國家，用 <span class="thai">ประเทศอะไร</span> 更清楚。</td>
+<td>
+<div class="triad"><div class="thai">คุณมาจากที่ไหนคะ</div><div class="roman">khun maa jàak thîi-nǎi khá</div><div class="eng">Where are you from?</div></div>
+<div class="triad"><div class="thai">คุณมาจากประเทศอะไรคะ</div><div class="roman">khun maa jàak bprà-thêet à-rai khá</div><div class="eng">What country are you from?</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">มีชื่อเสียง / ดัง 場合不同</div><div class="roman">mii chʉ̂ʉ-sǐang / dang</div><div class="eng">be famous / famous</div></div></td>
+<td><span class="thai">มีชื่อเสียง</span> 較正式；<span class="thai">ดัง</span> 比較口語。</td>
+<td>
+<div class="triad"><div class="thai">ประเทศไทยมีชื่อเสียงเรื่องอาหารค่ะ</div><div class="roman">bprà-thêet-thai mii chʉ̂ʉ-sǐang rʉ̂ang aa-hǎan khâ</div><div class="eng">Thailand is famous for food.</div></div>
+<div class="triad"><div class="thai">ร้านนี้ดังมากค่ะ</div><div class="roman">ráan níi dang mâak khâ</div><div class="eng">This restaurant is very famous.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">เมื่อไร / เมื่อ + 時間</div><div class="roman">mʉ̂a-rai / mʉ̂a + time</div><div class="eng">when? / when + time</div></div></td>
+<td><span class="thai">เมื่อไร</span> 是問「何時？」；回答時用 <span class="thai">เมื่อ + 時間</span>。</td>
+<td>
+<div class="triad"><div class="thai">คุณมาไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun maa thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first come to Thailand?</div></div>
+<div class="triad"><div class="thai">ฉันมาไทยครั้งแรกเมื่อปีที่แล้วค่ะ</div><div class="roman">chǎn maa thai khráng-rɛ̂ɛk mʉ̂a bpii thîi lɛ́ɛw khâ</div><div class="eng">I first came to Thailand last year.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="practice">
+<h2>Practice Questions</h2>
+<h3>Vocabulary Recall</h3>
+<details>
+<summary>address / postal code / full name</summary>
+<div class="triad"><div class="thai">ที่อยู่ / รหัสไปรษณีย์ / ชื่อ-นามสกุล</div><div class="roman">thîi-yùu / rá-hàt bprai-sà-nii / chʉ̂ʉ naam-sà-gun</div><div class="eng">address / postal code / full name</div></div>
+<p><strong>Chinese Explanation:</strong> 這三個是填表、寄件、收包裹最重要的欄位。</p>
+</details>
+<details>
+<summary>country / capital city / province / region</summary>
+<div class="triad"><div class="thai">ประเทศ / เมืองหลวง / จังหวัด / ภาค</div><div class="roman">bprà-thêet / mʉang-lǔang / jang-wàt / phâak</div><div class="eng">country / capital city / province / region</div></div>
+<p><strong>Chinese Explanation:</strong> 這組是地理介紹核心字。</p>
+</details>
+<h3>Classifier Practice</h3>
+<details>
+<summary>one letter</summary>
+<div class="triad"><div class="thai">จดหมายหนึ่งฉบับ</div><div class="roman">jòt-mǎai nʉ̀ng chà-bàp</div><div class="eng">one letter</div></div>
+<p><strong>Chinese Explanation:</strong> 信件、文件類常用 <span class="thai">ฉบับ</span>。</p>
+</details>
+<details>
+<summary>one envelope</summary>
+<div class="triad"><div class="thai">ซองจดหมายหนึ่งซอง</div><div class="roman">sɔɔng jòt-mǎai nʉ̀ng sɔɔng</div><div class="eng">one envelope</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ซอง</span> 可當「信封」，也可當量詞。</p>
+</details>
+<details>
+<summary>one set of documents</summary>
+<div class="triad"><div class="thai">เอกสารหนึ่งชุด</div><div class="roman">èek-gà-sǎan nʉ̀ng chút</div><div class="eng">one set of documents</div></div>
+<p><strong>Chinese Explanation:</strong> 一套文件用 <span class="thai">ชุด</span>。</p>
+</details>
+<h3>Translation Chinese → Thai</h3>
+<details>
+<summary>你從哪裡來？</summary>
+<div class="triad"><div class="thai">คุณมาจากที่ไหนคะ</div><div class="roman">khun maa jàak thîi-nǎi khá</div><div class="eng">Where are you from?</div></div>
+<p><strong>Chinese Explanation:</strong> 通用正式問法。</p>
+</details>
+<details>
+<summary>我來自台灣。</summary>
+<div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ</div><div class="eng">I am from Taiwan.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">มาจาก</span> = come from。</p>
+</details>
+<details>
+<summary>台北是台灣的首都。</summary>
+<div class="triad"><div class="thai">ไทเปเป็นเมืองหลวงของไต้หวันค่ะ</div><div class="roman">thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ</div><div class="eng">Taipei is the capital of Taiwan.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ของ</span> = of。</p>
+</details>
+<details>
+<summary>清邁在泰國北部。</summary>
+<div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือของประเทศไทยค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Chiang Mai is in the northern region of Thailand.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ภาคเหนือ</span> = northern region。</p>
+</details>
+<h3>Translation English → Thai</h3>
+<details>
+<summary>What is the postal code?</summary>
+<div class="triad"><div class="thai">รหัสไปรษณีย์อะไรคะ</div><div class="roman">rá-hàt bprai-sà-nii à-rai khá</div><div class="eng">What is the postal code?</div></div>
+<p><strong>Chinese Explanation:</strong> 寄件和填表常用。</p>
+</details>
+<details>
+<summary>Bangkok is the capital of Thailand.</summary>
+<div class="triad"><div class="thai">กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ</div><div class="roman">grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Bangkok is the capital of Thailand.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">เป็น</span> = is / be。</p>
+</details>
+<details>
+<summary>When did you first come to Thailand?</summary>
+<div class="triad"><div class="thai">คุณมาเมืองไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first come to Thailand?</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ครั้งแรก</span> = first time。</p>
+</details>
+<h3>Street Thai Conversion</h3>
+<details>
+<summary>把「คุณมาจากที่ไหนคะ」改成更像聊天問家鄉的版本。</summary>
+<div class="triad"><div class="thai">เป็นคนที่ไหนคะ</div><div class="roman">bpen khon thîi-nǎi khá</div><div class="eng">Where are you from?</div></div>
+<p><strong>Chinese Explanation:</strong> 朋友聊天或語言交換時非常自然。</p>
+</details>
+<details>
+<summary>把「ที่นี่มีชื่อเสียงเรื่องอะไรคะ」改成更口語。</summary>
+<div class="triad"><div class="thai">ที่นี่ดังเรื่องอะไรคะ</div><div class="roman">thîi-nîi dang rʉ̂ang à-rai khá</div><div class="eng">What is this place famous for?</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ดัง</span> 比 <span class="thai">มีชื่อเสียง</span> 更口語。</p>
+</details>
+<h3>Dialogue Completion</h3>
+<details>
+<summary>Staff: กรอกที่อยู่ค่ะ。You: ______</summary>
+<div class="triad"><div class="thai">ต้องเขียนเป็นภาษาไทยไหมคะ</div><div class="roman">dtɔ̂ng khǐian bpen phaa-sǎa-thai mái khá</div><div class="eng">Does it have to be written in Thai?</div></div>
+<p><strong>Chinese Explanation:</strong> 填表時很實用。</p>
+</details>
+<details>
+<summary>Friend: ไต้หวันมีชื่อเสียงเรื่องอะไรคะ？You: ______</summary>
+<div class="triad"><div class="thai">ไต้หวันมีชื่อเสียงเรื่องชานมไข่มุกค่ะ</div><div class="roman">tâai-wǎn mii chʉ̂ʉ-sǐang rʉ̂ang chaa-nom khài-múk khâ</div><div class="eng">Taiwan is famous for bubble milk tea.</div></div>
+<p><strong>Chinese Explanation:</strong> 很適合介紹台灣。</p>
+</details>
+<h3>Mini Role-play</h3>
+<details>
+<summary>情境：你在語言交換介紹自己來自台灣，並說台北是首都。</summary>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">คุณเป็นคนที่ไหนคะ</div><div class="roman">khun bpen khon thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ ไทเปเป็นเมืองหลวงของไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ, thai-bpèe bpen mʉang-lǔang khɔ̌ɔng tâai-wǎn khâ</div><div class="eng">I am from Taiwan. Taipei is the capital of Taiwan.</div></div></div>
+</div>
+<p><strong>Chinese Explanation:</strong> 練習 <span class="thai">มาจาก</span> 和 <span class="thai">เมืองหลวงของ...</span>。</p>
+</details>
+<h3>Synonyms / Opposites Practice</h3>
+<details>
+<summary>ตำบล / แขวง 和 อำเภอ / เขต 差在哪裡？</summary>
+<div class="triad"><div class="thai">ตำบล / อำเภอ ใช้นอกกรุงเทพฯ ค่ะ</div><div class="roman">dtam-bon / am-phəə chái nɔ̂ɔk grung-thêep khâ</div><div class="eng">Tambon and amphoe are used outside Bangkok.</div></div>
+<div class="triad"><div class="thai">แขวง / เขต ใช้ในกรุงเทพฯ ค่ะ</div><div class="roman">khwɛ̌ɛng / khèet chái nai grung-thêep khâ</div><div class="eng">Khwaeng and khet are used in Bangkok.</div></div>
+<p><strong>Chinese Explanation:</strong> 曼谷地址和外府地址行政詞不同。</p>
+</details>
+</section>
+<section class="tab-content" id="top10">
+<h2>今日最重要 10 句</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thai / Romanization / English</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><div class="triad"><div class="thai">คุณมาจากที่ไหนคะ</div><div class="roman">khun maa jàak thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></td><td>問對方從哪裡來</td></tr>
+<tr><td>2</td><td><div class="triad"><div class="thai">ฉันมาจากไต้หวันค่ะ</div><div class="roman">chǎn maa jàak tâai-wǎn khâ</div><div class="eng">I am from Taiwan.</div></div></td><td>自我介紹</td></tr>
+<tr><td>3</td><td><div class="triad"><div class="thai">คุณเป็นคนที่ไหนคะ</div><div class="roman">khun bpen khon thîi-nǎi khá</div><div class="eng">Where are you from?</div></div></td><td>聊天問家鄉</td></tr>
+<tr><td>4</td><td><div class="triad"><div class="thai">ขอที่อยู่ภาษาไทยได้ไหมคะ</div><div class="roman">khɔ̌ɔ thîi-yùu phaa-sǎa-thai dâai mái khá</div><div class="eng">Can I have the address in Thai?</div></div></td><td>問地址</td></tr>
+<tr><td>5</td><td><div class="triad"><div class="thai">รหัสไปรษณีย์อะไรคะ</div><div class="roman">rá-hàt bprai-sà-nii à-rai khá</div><div class="eng">What is the postal code?</div></div></td><td>寄件 / 填表</td></tr>
+<tr><td>6</td><td><div class="triad"><div class="thai">คอนโดอยู่เขตอะไรคะ</div><div class="roman">khɔɔn-doo yùu khèet à-rai khá</div><div class="eng">Which district is the condo in?</div></div></td><td>看房 / 問地址</td></tr>
+<tr><td>7</td><td><div class="triad"><div class="thai">กรุงเทพฯ เป็นเมืองหลวงของประเทศไทยค่ะ</div><div class="roman">grung-thêep bpen mʉang-lǔang khɔ̌ɔng bprà-thêet-thai khâ</div><div class="eng">Bangkok is the capital of Thailand.</div></div></td><td>介紹國家</td></tr>
+<tr><td>8</td><td><div class="triad"><div class="thai">เชียงใหม่อยู่ภาคเหนือค่ะ</div><div class="roman">chiiang-mài yùu phâak nʉ̌a khâ</div><div class="eng">Chiang Mai is in the northern region.</div></div></td><td>介紹地區</td></tr>
+<tr><td>9</td><td><div class="triad"><div class="thai">ไต้หวันมีชื่อเสียงเรื่องชานมไข่มุกค่ะ</div><div class="roman">tâai-wǎn mii chʉ̂ʉ-sǐang rʉ̂ang chaa-nom khài-múk khâ</div><div class="eng">Taiwan is famous for bubble milk tea.</div></div></td><td>介紹台灣</td></tr>
+<tr><td>10</td><td><div class="triad"><div class="thai">คุณมาเมืองไทยครั้งแรกเมื่อไรคะ</div><div class="roman">khun maa mʉang-thai khráng-rɛ̂ɛk mʉ̂a-rai khá</div><div class="eng">When did you first come to Thailand?</div></div></td><td>旅遊聊天</td></tr>
+</tbody>
+</table>
+<div class="tip yellow">
+<strong>今日背誦優先順序：</strong>
+      先背 1、2、3、4、10。這五句最容易在曼谷生活中直接用到：問家鄉、自我介紹、要地址、聊第一次來泰國。
+    </div>
+</section><section class="tab-content" id="favorites"><h2>♥｜收藏字卡</h2><p class="favorites-intro">收藏會儲存在目前瀏覽器。點 Vocabulary 表格右側的「♡ 收藏」即可加入。</p><div class="favorites-list" id="favoritesList"></div></section>
+</div>
+<script>
+  function openTab(event, tabId) {
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+    contents.forEach(content => content.classList.remove('active'));
+    buttons.forEach(button => button.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+// ── TTS ──────────────────────────────────────────────
+let thaiVoice = null;
+let activBtn  = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  thaiVoice = voices.find(v => v.lang === 'th-TH') ||
+              voices.find(v => v.lang.startsWith('th')) ||
+              null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakThai(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+  if (activBtn === btn && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+    activBtn = null;
+    return;
+  }
+  speechSynthesis.cancel();
+  if (activBtn) {
+    activBtn.classList.remove('speaking');
+    activBtn.textContent = '🔊';
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang  = 'th-TH';
+  utter.rate  = 0.85;
+  utter.pitch = 1.0;
+  if (thaiVoice) utter.voice = thaiVoice;
+  utter.onstart = () => {
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    activBtn = btn;
+  };
+  utter.onend = utter.onerror = () => {
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+    activBtn = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div.thai').forEach(el => {
+    const rawText = el.textContent.trim();
+    if (!rawText) return;
+    const span = document.createElement('span');
+    span.className = 'thai-text';
+    span.textContent = rawText;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '🔊';
+    btn.title = '唸出泰文';
+    btn.setAttribute('aria-label', '播放發音');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(rawText, btn);
+    });
+    el.textContent = '';
+    el.appendChild(span);
+    el.appendChild(btn);
+  });
+});
+
+
+// ── Collocation audio pills patch: only pills use this. ─────────
+let collocActiveChip = null;
+
+function speakCollocationThai(text, chip) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+
+  if (collocActiveChip === chip && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    chip.classList.remove('speaking');
+    collocActiveChip = null;
+    return;
+  }
+
+  speechSynthesis.cancel();
+  if (collocActiveChip) collocActiveChip.classList.remove('speaking');
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'th-TH';
+  utter.rate = 0.85;
+  utter.pitch = 1.0;
+  if (typeof thaiVoice !== 'undefined' && thaiVoice) utter.voice = thaiVoice;
+
+  utter.onstart = () => {
+    chip.classList.add('speaking');
+    collocActiveChip = chip;
+  };
+  utter.onend = utter.onerror = () => {
+    chip.classList.remove('speaking');
+    if (collocActiveChip === chip) collocActiveChip = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.colloc-chip').forEach(chip => {
+    const text = chip.getAttribute('data-thai');
+    if (!text) return;
+    chip.addEventListener('click', e => {
+      e.stopPropagation();
+      speakCollocationThai(text, chip);
+    });
+    chip.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        speakCollocationThai(text, chip);
+      }
+    });
+  });
+});
+
+</script>
+<script>
+(function () {
+  function speakText(text, el) {
+    if (!text || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.audio-pill.speaking, .colloc-chip.speaking').forEach(function (node) {
+      node.classList.remove('speaking');
+    });
+    if (el) el.classList.add('speaking');
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.82;
+    utterance.onend = function () { if (el) el.classList.remove('speaking'); };
+    utterance.onerror = function () { if (el) el.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  window.playCollocationThai = function (el) {
+    speakText(el && el.dataset ? el.dataset.thai : '', el);
+  };
+
+  document.addEventListener('click', function (event) {
+    var pill = event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var pill = event.target.closest && event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+})();
+</script>
+<script id="thai-book2-dailynotes-favorites-core">
+/* Daily Notes-style favorites: fixed card fields + explicit per-row data. */
+(function () {
+  const key = 'thaiBook2_day7_favorites';
+  const list = document.getElementById('favoritesList');
+
+  function idOf(f) {
+    return [f.thai || '', f.rom || '', f.eng || ''].join('\u241f');
+  }
+
+  function itemFromButton(btn) {
+    return {
+      thai: btn.dataset.thai || '',
+      rom: btn.dataset.rom || '',
+      eng: btn.dataset.eng || '',
+      cat: btn.dataset.cat || '',
+      exThai: btn.dataset.exThai || '',
+      exRom: btn.dataset.exRom || '',
+      exEng: btn.dataset.exEng || '',
+      grammar: btn.dataset.grammar || '',
+      colloc: btn.dataset.colloc || ''
+    };
+  }
+
+  function getRegistry() {
+    const registry = new Map();
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      registry.set(idOf(item), item);
+    });
+    return registry;
+  }
+
+  function hydrateItem(item, registry) {
+    const base = registry.get(idOf(item)) || {};
+    return {
+      thai: item.thai || base.thai || '',
+      rom: item.rom || base.rom || '',
+      eng: item.eng || base.eng || '',
+      cat: item.cat || base.cat || '',
+      exThai: item.exThai || base.exThai || '',
+      exRom: item.exRom || base.exRom || '',
+      exEng: item.exEng || base.exEng || '',
+      grammar: item.grammar || base.grammar || '',
+      colloc: item.colloc || base.colloc || ''
+    };
+  }
+
+  function getFavs() {
+    let items = [];
+    try {
+      items = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      items = [];
+    }
+    const registry = getRegistry();
+    const hydrated = items.map(function (item) { return hydrateItem(item || {}, registry); });
+    const unique = [];
+    const seen = new Set();
+    hydrated.forEach(function (item) {
+      const id = idOf(item);
+      if (item.thai && !seen.has(id)) {
+        seen.add(id);
+        unique.push(item);
+      }
+    });
+    return unique;
+  }
+
+  function saveFavs(items) {
+    localStorage.setItem(key, JSON.stringify(items));
+  }
+
+  function categoryClass(category) {
+    const text = (category || '').toLowerCase();
+    if (text.includes('textbook')) return 'textbook';
+    if (text.includes('local')) return 'local';
+    if (text.includes('review')) return 'review';
+    if (text.includes('mistake')) return 'warn';
+    return 'practical';
+  }
+
+  function speak(text, button) {
+    if (!text) return;
+    if (typeof window.speakThai === 'function') {
+      window.speakThai(text, button);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.85;
+    if (button) button.classList.add('speaking');
+    utterance.onend = utterance.onerror = function () {
+      if (button) button.classList.remove('speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function makeAudioButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'speak-btn';
+    button.textContent = '🔊';
+    button.title = '唸出泰文';
+    button.setAttribute('aria-label', '播放發音');
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      speak(text, button);
+    });
+    return button;
+  }
+
+  function updateButtons() {
+    const ids = new Set(getFavs().map(idOf));
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      const active = ids.has(idOf(item));
+      btn.classList.toggle('is-favorite', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '★ 已收藏' : '♡ 收藏';
+    });
+  }
+
+  function renderFavorites() {
+    if (!list) return;
+    const favorites = getFavs();
+    list.innerHTML = '';
+
+    if (!favorites.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = '目前還沒有收藏字卡，點 Vocabulary 裡的「♡ 收藏」來加入。';
+      list.appendChild(empty);
+      return;
+    }
+
+    favorites.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'favorite-card';
+
+      const thai = document.createElement('div');
+      thai.className = 'favorite-thai';
+      thai.append(document.createTextNode(item.thai || ''));
+      thai.appendChild(makeAudioButton(item.thai || ''));
+
+      const rom = document.createElement('div');
+      rom.className = 'roman';
+      rom.textContent = item.rom || '';
+
+      const eng = document.createElement('div');
+      eng.className = 'eng';
+      eng.textContent = item.eng || '';
+
+      const category = document.createElement('div');
+      category.className = 'favorite-category';
+      const tag = document.createElement('span');
+      tag.className = 'label ' + categoryClass(item.cat);
+      tag.textContent = item.cat || 'Vocabulary';
+      category.appendChild(tag);
+
+      const example = document.createElement('div');
+      example.className = 'favorite-example';
+      const exampleTitle = document.createElement('div');
+      exampleTitle.className = 'favorite-example-title';
+      exampleTitle.textContent = 'Example';
+      example.appendChild(exampleTitle);
+
+      const exampleThai = document.createElement('div');
+      exampleThai.className = 'thai';
+      exampleThai.append(document.createTextNode(item.exThai || '—'));
+      if (item.exThai) exampleThai.appendChild(makeAudioButton(item.exThai));
+      example.appendChild(exampleThai);
+
+      const exampleRom = document.createElement('div');
+      exampleRom.className = 'roman';
+      exampleRom.textContent = item.exRom || '';
+      example.appendChild(exampleRom);
+
+      const exampleEng = document.createElement('div');
+      exampleEng.className = 'eng';
+      exampleEng.textContent = item.exEng || '';
+      example.appendChild(exampleEng);
+
+      const expand = buildExpandSection(item);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-fav';
+      remove.textContent = '移除收藏';
+      remove.addEventListener('click', function () {
+        const updated = getFavs().filter(function (fav) { return idOf(fav) !== idOf(item); });
+        saveFavs(updated);
+        renderFavorites();
+        updateButtons();
+      });
+
+      card.append(thai, rom, eng, category, example);
+      if (expand) card.appendChild(expand);
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  function buildExpandSection(item) {
+    let collocList = [];
+    try { collocList = JSON.parse(item.colloc || '[]'); } catch (e) { collocList = []; }
+    const hasGrammar = !!(item.grammar && item.grammar.trim());
+    if (!hasGrammar && !collocList.length) return null;
+
+    const details = document.createElement('details');
+    details.className = 'fav-expand';
+    const summary = document.createElement('summary');
+    summary.textContent = '展開更多：用法 / 搭配詞';
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'fav-expand-body';
+
+    if (hasGrammar) {
+      const sec = document.createElement('div');
+      sec.className = 'fav-expand-section';
+      const title = document.createElement('div');
+      title.className = 'fav-expand-title';
+      title.textContent = 'Usage';
+      sec.appendChild(title);
+      const text = document.createElement('div');
+      text.className = 'fav-expand-usage';
+      text.innerHTML = item.grammar;
+      sec.appendChild(text);
+      body.appendChild(sec);
+    }
+
+    if (collocList.length) {
+      const sec2 = document.createElement('div');
+      sec2.className = 'fav-expand-section';
+      const title2 = document.createElement('div');
+      title2.className = 'fav-expand-title';
+      title2.textContent = 'Collocations';
+      sec2.appendChild(title2);
+      const pillWrap = document.createElement('div');
+      pillWrap.className = 'fav-expand-colloc';
+      collocList.forEach(function (c) {
+        const chip = document.createElement('span');
+        chip.className = 'colloc-chip';
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.dataset.thai = c.thai || '';
+        const t = document.createElement('span');
+        t.className = 'thai';
+        t.textContent = c.thai || '';
+        chip.appendChild(t);
+        if (c.en) {
+          const en = document.createElement('span');
+          en.className = 'en-colloc';
+          en.textContent = c.en;
+          chip.appendChild(en);
+        }
+        pillWrap.appendChild(chip);
+      });
+      sec2.appendChild(pillWrap);
+      body.appendChild(sec2);
+    }
+
+    details.appendChild(body);
+    return details;
+  }
+
+  function toggleFavorite(btn) {
+    const item = itemFromButton(btn);
+    if (!item.thai) return;
+    const favorites = getFavs();
+    const id = idOf(item);
+    const index = favorites.findIndex(function (fav) { return idOf(fav) === id; });
+    if (index >= 0) favorites.splice(index, 1);
+    else favorites.push(item);
+    saveFavs(favorites);
+    updateButtons();
+    renderFavorites();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavorite(btn);
+      });
+    });
+    const hydrated = getFavs();
+    if (hydrated.length) saveFavs(hydrated);
+    updateButtons();
+    renderFavorites();
+  });
+})();
+</script></body>
+</html>

@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Book 2｜Day 3 Revised Study Guide</title>
+<style>
+    :root {
+      --text: var(--color-text-primary, #1f2937);
+      --muted: #6b7280;
+      --line: rgba(107,114,128,.28);
+      --card: rgba(255,255,255,.72);
+      --orange: #f97316;
+      --orange-soft: rgba(249,115,22,.13);
+      --green: #16a34a;
+      --green-soft: rgba(22,163,74,.13);
+      --blue: #2563eb;
+      --blue-soft: rgba(37,99,235,.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124,58,237,.12);
+      --yellow-soft: rgba(234,179,8,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      padding: 28px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(249,115,22,.10), rgba(22,163,74,.08), rgba(37,99,235,.06));
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+    h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 28px; font-size: 18px; }
+    h4 { margin: 18px 0 8px; font-size: 15px; }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 10px;
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.45);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .tab-btn {
+      border: .5px solid var(--line);
+      background: rgba(255,255,255,.65);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); background: rgba(249,250,251,.95); }
+
+    .tab-btn.active {
+      border-color: rgba(249,115,22,.55);
+      background: var(--orange-soft);
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 24px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.52);
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .label {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .label.textbook { background: var(--orange-soft); color: #c2410c; border: .5px solid rgba(249,115,22,.3); }
+    .label.local { background: var(--green-soft); color: #15803d; border: .5px solid rgba(22,163,74,.3); }
+    .label.review { background: var(--blue-soft); color: #1d4ed8; border: .5px solid rgba(37,99,235,.3); }
+    .label.warn { background: var(--red-soft); color: #b91c1c; border: .5px solid rgba(220,38,38,.3); }
+    .label.practical { background: var(--yellow-soft); color: #854d0e; border: .5px solid rgba(234,179,8,.35); }
+
+    .thai { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+    .roman { color: #6b7280; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .eng { font-size: 13px; color: var(--text); }
+
+    .triad { display: grid; gap: 2px; margin: 4px 0; }
+    .triad .thai::before { content: none; }
+    .triad .roman::before { content: none; }
+    .triad .eng::before { content: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: .5px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: rgba(243,244,246,.72); font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(249,250,251,.55); }
+
+    .tip {
+      border-left: 4px solid var(--green);
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .tip.orange { border-left-color: var(--orange); background: var(--orange-soft); }
+    .tip.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .tip.red { border-left-color: var(--red); background: var(--red-soft); }
+    .tip.yellow { border-left-color: #eab308; background: var(--yellow-soft); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      border: .5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .bubble-wrap { display: grid; gap: 10px; margin: 14px 0 24px; }
+
+    .bubble {
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 15px;
+      max-width: 84%;
+      background: rgba(255,255,255,.72);
+    }
+
+    .bubble.a { justify-self: start; border-left: 5px solid var(--blue); }
+    .bubble.b { justify-self: end; border-right: 5px solid var(--green); }
+
+    .speaker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .speaker.a { background: var(--blue-soft); color: #1d4ed8; }
+    .speaker.b { background: var(--green-soft); color: #15803d; }
+
+    .pattern {
+      padding: 12px;
+      border: .5px dashed rgba(107,114,128,.45);
+      border-radius: 12px;
+      background: rgba(255,255,255,.5);
+      margin: 12px 0;
+    }
+
+    .classifier-chip {
+      display: inline-block;
+      border: .5px solid rgba(124,58,237,.3);
+      background: var(--purple-soft);
+      color: #5b21b6;
+      padding: 3px 9px;
+      border-radius: 9px;
+      font-weight: 800;
+      margin: 2px 4px 2px 0;
+    }
+
+    details {
+      border: .5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.45);
+    }
+
+    summary { cursor: pointer; font-weight: 700; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+        .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: .5px solid rgba(37,99,235,.3);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all .15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+    .speak-btn:hover {
+      background: rgba(37,99,235,.22);
+      transform: scale(1.12);
+    }
+    .speak-btn.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.4);
+      color: #c2410c;
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.18); }
+    }
+    div.thai {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .thai-text { flex: 1; }
+
+
+
+    /* Collocations audio pills: Thai + English only */
+    .collocation-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+    }
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(22,163,74,.10);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 9px;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: all .15s ease;
+      font: inherit;
+      text-align: left;
+    }
+    .audio-pill:hover {
+      background: rgba(22,163,74,.16);
+    }
+    .audio-pill .pill-thai {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: var(--text);
+    }
+    .audio-pill .pill-eng {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .audio-pill.speaking {
+      background: rgba(22,163,74,.18);
+      border-color: rgba(22,163,74,.42);
+    }
+
+@media (max-width: 720px) {
+      body { padding: 14px; }
+      .tab-content { padding: 16px; }
+      table { font-size: 13px; }
+      .bubble { max-width: 100%; }
+    }
+
+    /* ── Collocation chip patch (added — matches ch1/ch2/ch4/ch5) ───────── */
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+      margin: 4px 0;
+    }
+    .colloc-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(240,253,244,.78);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 5px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color .12s ease, border-color .12s ease;
+      min-width: 72px;
+      text-align: center;
+      font: inherit;
+    }
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(220,252,231,.86);
+      border-color: rgba(22,163,74,.32);
+      outline: none;
+    }
+    .colloc-chip.speaking {
+      background: rgba(220,252,231,.96) !important;
+      border-color: rgba(22,163,74,.38) !important;
+    }
+    .colloc-chip .thai {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .colloc-chip .en-colloc {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+  
+
+/* ── Daily Notes-style favorite cards ───────────────────────── */
+#favorites .favorites-intro{
+  color:var(--muted);
+  margin:0 0 14px;
+  font-size:13px;
+}
+.favorite-card{
+  position:relative;
+  border:.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  background:var(--card);
+  box-shadow:0 8px 20px rgba(0,0,0,.035);
+}
+.favorite-card .favorite-thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0 0 2px;
+  color:var(--text);
+  font-family:"Noto Sans Thai","Tahoma",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:1.35;
+}
+.favorite-card > .roman,
+.favorite-card > .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .favorite-category{
+  margin:10px 0 0;
+}
+.favorite-card .favorite-category .label{
+  font-size:11px;
+}
+.favorite-example{
+  margin-top:12px;
+  padding:11px;
+  border:.5px dashed var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.46);
+}
+.favorite-example-title{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.favorite-example .thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+}
+.favorite-example .roman,
+.favorite-example .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .remove-fav{
+  margin-top:12px;
+}
+.fav-expand{
+  margin-top:12px;
+  border:.5px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:rgba(255,255,255,.32);
+}
+.fav-expand > summary{
+  cursor:pointer;
+  list-style:none;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  user-select:none;
+}
+.fav-expand > summary::-webkit-details-marker{ display:none; }
+.fav-expand > summary::before{ content:"▸ "; }
+.fav-expand[open] > summary::before{ content:"▾ "; }
+.fav-expand-body{
+  padding:2px 12px 12px;
+}
+.fav-expand-section{ margin-top:10px; }
+.fav-expand-section:first-child{ margin-top:0; }
+.fav-expand-title{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:5px;
+}
+.fav-expand-usage{ font-size:13px; line-height:1.6; }
+.fav-expand-colloc{ display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+<style id="thai-book2-dailynotes-favorites">
+/* ── Fixed Daily Notes-style Favorites (Book 2) ── */
+#vocab .vocab-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0 24px; }
+#vocab .vocab-scroll table { min-width: 1040px; margin: 0; table-layout: fixed; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width: 11%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width: 21%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width: 17%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width: 7%; min-width: 104px; }
+.favorite-col,.fav-cell { text-align:center !important; vertical-align:middle !important; white-space:nowrap; }
+.fav-btn{border:.5px solid rgba(220,38,38,.30);border-radius:999px;padding:6px 10px;background:rgba(220,38,38,.07);color:#b91c1c;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.16s ease}
+.fav-btn:hover{background:rgba(220,38,38,.14);transform:translateY(-1px)}
+.fav-btn.is-favorite{background:rgba(234,179,8,.16);border-color:rgba(202,138,4,.40);color:#854d0e}
+#favorites .favorites-intro{color:var(--muted);font-size:13px;margin-bottom:14px}
+.favorites-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.favorites-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.favorites-list{grid-template-columns:1fr}}
+.favorite-card{position:relative;border:.5px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.favorite-card .favorite-thai{font-size:20px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.favorite-card .roman{display:block;margin-bottom:2px}.favorite-card .eng{display:block}
+.favorite-category{margin-top:8px}.favorite-example{margin-top:10px;padding:10px;border:.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+.favorite-example-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.remove-fav{margin-top:12px;border:.5px solid rgba(220,38,38,.28);border-radius:999px;background:transparent;color:#b91c1c;padding:5px 9px;cursor:pointer;font:inherit;font-size:12px}
+.empty-state{border:.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.35)}
+.classifier-note{margin-top:7px;padding-top:7px;border-top:.5px dashed var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:720px){#vocab .vocab-scroll table{min-width:980px}.fav-btn{padding:5px 8px}}
+</style><style id="lecture-clean-layout-style">
+/* ── Lecture layout cleanup ────────────────────────────────── */
+#vocab .vocab-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:12px 0 24px;
+  border-radius:12px;
+}
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:900px;
+  margin:0;
+  table-layout:fixed;
+}
+#vocab .vocab-scroll th,
+#vocab .vocab-scroll td { padding:8px 9px; overflow-wrap:anywhere; word-break:normal; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width:21%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width:10%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width:20%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width:15%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width:22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width:12%; min-width:96px; }
+#vocab .vocab-triad-header { white-space:normal; line-height:1.35; }
+#vocab .roman, #vocab .eng { overflow-wrap:anywhere; }
+#vocab .vocab-group-title {
+  margin:30px 0 8px;
+  padding-top:18px;
+  border-top:.5px solid var(--line);
+  font-size:17px;
+}
+#vocab .vocab-group-title:first-of-type { border-top:0; padding-top:0; }
+#supplement .supplement-section {
+  margin:26px 0 0;
+  padding-top:24px;
+  border-top:.5px solid var(--line);
+}
+#supplement .supplement-section:first-of-type { margin-top:0; padding-top:0; border-top:0; }
+#supplement .supplement-section-title {
+  margin:0 0 14px;
+  padding:0 0 8px;
+  font-size:18px;
+  border-bottom:.5px solid var(--line);
+}
+#supplement .supplement-section > h3:not(.supplement-section-title) { margin-top:22px; }
+#supplement .supplement-table-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:14px 0 22px;
+  border-radius:12px;
+}
+#supplement .supplement-table-scroll table { min-width:720px; margin:0; }
+#supplement .supplement-review-section { background:rgba(37,99,235,.035); border-radius:14px; padding:18px; }
+#supplement .supplement-review-section .supplement-section-title { margin-top:0; }
+@media(max-width:720px){
+  #vocab .vocab-scroll table { min-width:860px !important; }
+  #vocab .vocab-scroll th, #vocab .vocab-scroll td { padding:8px; }
+  #supplement .supplement-section { padding-top:20px; }
+}
+</style>
+<style id="vocab-column-balance-final">
+/* Vocabulary column balance｜preserve original lesson emphasis on Collocations */
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+}
+/* Thai / Romanization / English */
+#vocab .vocab-scroll th:nth-child(1),
+#vocab .vocab-scroll td:nth-child(1) { width:20%; }
+/* Category */
+#vocab .vocab-scroll th:nth-child(2),
+#vocab .vocab-scroll td:nth-child(2) { width:9%; }
+/* Grammar Notes */
+#vocab .vocab-scroll th:nth-child(3),
+#vocab .vocab-scroll td:nth-child(3) { width:17%; }
+/* Collocations — intentionally the widest learning column */
+#vocab .vocab-scroll th:nth-child(4),
+#vocab .vocab-scroll td:nth-child(4) { width:28%; }
+/* Example Sentence */
+#vocab .vocab-scroll th:nth-child(5),
+#vocab .vocab-scroll td:nth-child(5) { width:18%; }
+/* Favorite — compact utility column only */
+#vocab .vocab-scroll th:nth-child(6),
+#vocab .vocab-scroll td:nth-child(6) { width:8%; min-width:90px; }
+#vocab .favorite-col,
+#vocab .fav-cell { padding-left:7px !important; padding-right:7px !important; }
+#vocab .fav-btn { padding:5px 8px; font-size:11.5px; }
+@media (max-width:720px){
+  #vocab .vocab-scroll table { min-width:1120px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="hero">
+<h1>Thai Book 2｜Day 3 學習指南</h1>
+<p class="subtitle">主題：นะคะ 柔和確認、หรือคะ 表達不同看法、程度副詞、價格/費用/押金/合約、借還、有效期、大量反義詞與同義詞例句</p>
+<p>
+<span class="label textbook">Textbook-based</span>
+<span class="label local">Supplement / Local usage</span>
+<span class="label practical">Practical Usage</span>
+<span class="label review">Review</span>
+<span class="label warn">Common mistake</span>
+</p>
+</section>
+<nav class="tabs">
+
+
+
+
+
+
+
+
+<button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button><button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button><button class="tab-btn" onclick="openTab(event, 'classifiers')" type="button">Classifiers</button><button class="tab-btn" onclick="openTab(event, 'supplement')" type="button">Supplement</button><button class="tab-btn" onclick="openTab(event, 'structures')">Structures</button><button class="tab-btn" onclick="openTab(event, 'street')">Textbook vs Street</button><button class="tab-btn" onclick="openTab(event, 'bangkok')">Bangkok Expansion</button><button class="tab-btn" onclick="openTab(event, 'dialogues')">Dialogues</button><button class="tab-btn" onclick="openTab(event, 'mistakes')">Mistakes</button><button class="tab-btn" onclick="openTab(event, 'practice')">Practice</button><button class="tab-btn" onclick="openTab(event, 'top10')" type="button">Top 10</button><button aria-label="收藏" class="tab-btn" id="favoritesTab" onclick="openTab(event, 'favorites')" title="收藏" type="button">♥</button></nav>
+<section class="tab-content active" id="overview">
+<h2>Lesson Overview</h2>
+<p>
+<span class="label textbook">Textbook-based</span>
+      Day 3 主要在學「怎麼用比較自然的方式表達意見、不同意、程度、價格與反義詞」。教材第 2 頁出現：
+      <span class="thai">เมืองไทยร้อนนะคะ</span> / <span class="roman">mʉang-thai rɔ́ɔn ná khá</span> / <span class="eng">Thailand is hot, you know.</span>
+      這種 <span class="thai">นะคะ</span> / <span class="roman">ná khá</span> / <span class="eng">soft confirmation particle</span> 不是單純問句，而是像中文「欸，泰國很熱耶 / 對吧」。
+    </p>
+<p>
+      如果你不同意，可以用比較柔和的開頭：
+      <span class="thai">หรือคะ ฉันคิดว่า...</span> / <span class="roman">rʉ̌ʉ khá, chǎn khít wâa...</span> / <span class="eng">Really? I think that...</span>
+      這比直接說 <span class="thai">ไม่ใช่</span> / <span class="roman">mâi châi</span> / <span class="eng">No, that’s not true</span> 更自然、更禮貌。
+    </p>
+<div class="cards">
+<div class="card">
+<div class="mini-title">Soft statement</div>
+<div class="triad">
+<div class="thai">ภาษาไทยยากนะคะ</div>
+<div class="roman">phaa-sǎa thai yâak ná khá</div>
+<div class="eng">Thai is difficult, you know.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Soft disagreement</div>
+<div class="triad">
+<div class="thai">จริงเหรอคะ ฉันว่าไม่ค่อยยากค่ะ</div>
+<div class="roman">jing rʉ̌ə khá, chǎn wâa mâi khɔ̂i yâak khâ</div>
+<div class="eng">Really? I think it’s not very difficult.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Degree answer</div>
+<div class="triad">
+<div class="thai">ไม่แพงเท่าไรค่ะ</div>
+<div class="roman">mâi phɛɛng thâo-rai khâ</div>
+<div class="eng">It’s not that expensive.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Contract</div>
+<div class="triad">
+<div class="thai">สัญญาหมดอายุเดือนหน้าค่ะ</div>
+<div class="roman">sǎn-yaa mòt aa-yú dʉan nâa khâ</div>
+<div class="eng">The contract expires next month.</div>
+</div>
+</div>
+</div>
+<div class="tip orange">
+<strong>Review：</strong>
+      Day 2 已經學過比較級 <span class="thai">กว่า</span> / <span class="roman">gwàa</span> / <span class="eng">more than</span>。Day 3 會用更多形容詞與反義詞來造句，例如：
+      <span class="thai">แพงกว่า</span> / <span class="roman">phɛɛng gwàa</span> / <span class="eng">more expensive than</span>、
+      <span class="thai">ถูกกว่า</span> / <span class="roman">thùuk gwàa</span> / <span class="eng">cheaper than</span>。
+    </div>
+<div class="tip blue">
+<strong>本版加強規則：</strong>
+      同義詞與反義詞不只做表格，兩邊都會給例句，而且例句會放進不同生活情境，例如租屋、交通、點餐、聊天、語言交換、買東西、曼谷生活。
+    </div>
+</section>
+<section class="tab-content" id="vocab">
+<h2>Vocabulary Table</h2>
+<h3>Opinion &amp; Conversation</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">นะคะ</div><div class="roman">ná khá</div><div class="eng">soft confirmation particle</div></div></td><td>Particle</td><td>放句尾，語氣像「喔、嘛、你看吧」。不是一般 yes/no 問句。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ร้อนนะคะ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ร้อนนะคะ</span><span class="pill-eng">It’s hot</span></button><button class="audio-pill" data-thai="ยากนะคะ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ยากนะคะ</span><span class="pill-eng">difficult</span></button><button class="audio-pill" data-thai="แพงนะคะ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">แพงนะคะ</span><span class="pill-eng">expensive, you know.</span></button></div></td><td><div class="triad"><div class="thai">กรุงเทพฯ ร้อนนะคะ</div><div class="roman">grung-thêep rɔ́ɔn ná khá</div><div class="eng">Bangkok is hot, you know.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Particle" data-eng="soft confirmation particle" data-ex-eng="Bangkok is hot, you know." data-ex-rom="grung-thêep rɔ́ɔn ná khá" data-ex-thai="กรุงเทพฯ ร้อนนะคะ" data-grammar="放句尾，語氣像「喔、嘛、你看吧」。不是一般 yes/no 問句。" data-rom="ná khá" data-thai="นะคะ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หรือคะ</div><div class="roman">rʉ̌ʉ khá</div><div class="eng">Really? Is that so?</div></div></td><td>Reaction</td><td>柔和反應，可接自己的想法，比直接否定更禮貌。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="หรือคะ ฉันคิดว่า..." onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">หรือคะ ฉันคิดว่า...</span><span class="pill-eng">Really? I think that...</span></button></div></td><td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าไม่แพงหรอกค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa mâi phɛɛng rɔ̀ɔk khâ</div><div class="eng">Really? I think it’s not expensive, actually.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Reaction" data-eng="Really? Is that so?" data-ex-eng="Really? I think it’s not expensive, actually." data-ex-rom="rʉ̌ʉ khá, chǎn khít wâa mâi phɛɛng rɔ̀ɔk khâ" data-ex-thai="หรือคะ ฉันคิดว่าไม่แพงหรอกค่ะ" data-grammar="柔和反應，可接自己的想法，比直接否定更禮貌。" data-rom="rʉ̌ʉ khá" data-thai="หรือคะ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">คิดว่า</div><div class="roman">khít wâa</div><div class="eng">think that</div></div></td><td>Opinion</td><td>後面接完整句。正式一點可用 <span class="thai">ดิฉันคิดว่า</span>，口語常用 <span class="thai">ฉันว่า</span>。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ฉันคิดว่า" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ฉันคิดว่า</span><span class="pill-eng">I think that</span></button><button class="audio-pill" data-thai="ฉันว่า" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ฉันว่า</span><span class="pill-eng">I feel that</span></button><button class="audio-pill" data-thai="ผมคิดว่า" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ผมคิดว่า</span><span class="pill-eng">I think that</span></button></div></td><td><div class="triad"><div class="thai">ฉันคิดว่าภาษาไทยสนุกค่ะ</div><div class="roman">chǎn khít wâa phaa-sǎa thai sà-nùk khâ</div><div class="eng">I think Thai is fun.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Opinion" data-eng="think that" data-ex-eng="I think Thai is fun." data-ex-rom="chǎn khít wâa phaa-sǎa thai sà-nùk khâ" data-ex-thai="ฉันคิดว่าภาษาไทยสนุกค่ะ" data-grammar='後面接完整句。正式一點可用 &lt;span class="thai"&gt;ดิฉันคิดว่า&lt;/span&gt;，口語常用 &lt;span class="thai"&gt;ฉันว่า&lt;/span&gt;。' data-rom="khít wâa" data-thai="คิดว่า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หรอก</div><div class="roman">rɔ̀ɔk</div><div class="eng">soft contradiction particle</div></div></td><td>Particle</td><td>常和否定一起用，語氣像「沒有啦、其實不是啦」。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ไม่...หรอก" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ไม่...หรอก</span><span class="pill-eng">not really...</span></button></div></td><td><div class="triad"><div class="thai">ไม่ยากหรอกค่ะ แค่ต้องฝึกบ่อย ๆ</div><div class="roman">mâi yâak rɔ̀ɔk khâ, khɛ̂ɛ dtɔ̂ng fʉ̀k bɔ̀i-bɔ̀i</div><div class="eng">It’s not difficult, really. You just have to practice often.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Particle" data-eng="soft contradiction particle" data-ex-eng="It’s not difficult, really. You just have to practice often." data-ex-rom="mâi yâak rɔ̀ɔk khâ, khɛ̂ɛ dtɔ̂ng fʉ̀k bɔ̀i-bɔ̀i" data-ex-thai="ไม่ยากหรอกค่ะ แค่ต้องฝึกบ่อย ๆ" data-grammar="常和否定一起用，語氣像「沒有啦、其實不是啦」。" data-rom="rɔ̀ɔk" data-thai="หรอก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">คุย</div><div class="roman">khui</div><div class="eng">talk / chat</div></div></td><td>Verb</td><td>第 2、4 頁都有出現概念，可用於聊天、談價格、談合約。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="คุยกับเพื่อน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คุยกับเพื่อน</span><span class="pill-eng">talk with a friend</span></button><button class="audio-pill" data-thai="คุยเรื่องราคา" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คุยเรื่องราคา</span><span class="pill-eng">talk about price</span></button><button class="audio-pill" data-thai="คุยกับเจ้าของห้อง" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คุยกับเจ้าของห้อง</span><span class="pill-eng">talk with the room owner</span></button></div></td><td><div class="triad"><div class="thai">ฉันอยากคุยเรื่องสัญญาค่ะ</div><div class="roman">chǎn yàak khui rʉ̂ang sǎn-yaa khâ</div><div class="eng">I want to talk about the contract.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Verb" data-eng="talk / chat" data-ex-eng="I want to talk about the contract." data-ex-rom="chǎn yàak khui rʉ̂ang sǎn-yaa khâ" data-ex-thai="ฉันอยากคุยเรื่องสัญญาค่ะ" data-grammar="第 2、4 頁都有出現概念，可用於聊天、談價格、談合約。" data-rom="khui" data-thai="คุย" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Money, Fee &amp; Contract</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ราคา</div><div class="roman">raa-khaa</div><div class="eng">price</div></div></td><td>Money</td><td>名詞，問價格可說 <span class="thai">ราคาเท่าไร</span>。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ราคาห้อง" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ราคาห้อง</span><span class="pill-eng">room price</span></button><button class="audio-pill" data-thai="ราคาอาหาร" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ราคาอาหาร</span><span class="pill-eng">food price</span></button><button class="audio-pill" data-thai="ราคาถูก" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ราคาถูก</span><span class="pill-eng">cheap price</span></button><button class="audio-pill" data-thai="ราคาแพง" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ราคาแพง</span><span class="pill-eng">expensive price</span></button></div></td><td><div class="triad"><div class="thai">ราคาห้องนี้แพงไปหน่อยค่ะ</div><div class="roman">raa-khaa hɔ̂ng níi phɛɛng bpai nɔ̀i khâ</div><div class="eng">The price of this room is a little too expensive.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money" data-eng="price" data-ex-eng="The price of this room is a little too expensive." data-ex-rom="raa-khaa hɔ̂ng níi phɛɛng bpai nɔ̀i khâ" data-ex-thai="ราคาห้องนี้แพงไปหน่อยค่ะ" data-grammar='名詞，問價格可說 &lt;span class="thai"&gt;ราคาเท่าไร&lt;/span&gt;。' data-rom="raa-khaa" data-thai="ราคา" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">จ่ายสตางค์</div><div class="roman">jàai sà-dtaang</div><div class="eng">pay money</div></div></td><td>Payment</td><td><span class="thai">จ่าย</span> 是付；<span class="thai">สตางค์</span> 是錢。日常更常說 <span class="thai">จ่ายเงิน</span>。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="จ่ายเงิน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">จ่ายเงิน</span><span class="pill-eng">pay money</span></button><button class="audio-pill" data-thai="จ่ายค่าเช่า" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">จ่ายค่าเช่า</span><span class="pill-eng">pay rent</span></button><button class="audio-pill" data-thai="จ่ายค่าน้ำค่าไฟ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">จ่ายค่าน้ำค่าไฟ</span><span class="pill-eng">pay water and electricity bills</span></button></div></td><td><div class="triad"><div class="thai">ต้องจ่ายค่าเช่าก่อนวันที่ห้าค่ะ</div><div class="roman">dtɔ̂ng jàai khâa-châo gɔ̀ɔn wan thîi hâa khâ</div><div class="eng">I have to pay rent before the 5th.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Payment" data-eng="pay money" data-ex-eng="I have to pay rent before the 5th." data-ex-rom="dtɔ̂ng jàai khâa-châo gɔ̀ɔn wan thîi hâa khâ" data-ex-thai="ต้องจ่ายค่าเช่าก่อนวันที่ห้าค่ะ" data-grammar='&lt;span class="thai"&gt;จ่าย&lt;/span&gt; 是付；&lt;span class="thai"&gt;สตางค์&lt;/span&gt; 是錢。日常更常說 &lt;span class="thai"&gt;จ่ายเงิน&lt;/span&gt;。' data-rom="jàai sà-dtaang" data-thai="จ่ายสตางค์" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ค่า...</div><div class="roman">khâa...</div><div class="eng">fee / cost of...</div></div></td><td>Fee prefix</td><td>放名詞前面，表示「……費」。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ค่าอาหาร" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ค่าอาหาร</span><span class="pill-eng">food cost</span></button><button class="audio-pill" data-thai="ค่าเรียน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ค่าเรียน</span><span class="pill-eng">tuition</span></button><button class="audio-pill" data-thai="ค่าน้ำ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ค่าน้ำ</span><span class="pill-eng">water bill</span></button><button class="audio-pill" data-thai="ค่าไฟ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ค่าไฟ</span><span class="pill-eng">electricity bill</span></button><button class="audio-pill" data-thai="ค่าเช่า" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ค่าเช่า</span><span class="pill-eng">rent</span></button></div></td><td><div class="triad"><div class="thai">ค่าน้ำค่าไฟรวมในค่าเช่าไหมคะ</div><div class="roman">khâa náam khâa fai ruam nai khâa-châo mái khá</div><div class="eng">Are water and electricity included in the rent?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Fee prefix" data-eng="fee / cost of..." data-ex-eng="Are water and electricity included in the rent?" data-ex-rom="khâa náam khâa fai ruam nai khâa-châo mái khá" data-ex-thai="ค่าน้ำค่าไฟรวมในค่าเช่าไหมคะ" data-grammar="放名詞前面，表示「……費」。" data-rom="khâa..." data-thai="ค่า..." type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เงินทอน</div><div class="roman">ngəən-thɔɔn</div><div class="eng">change</div></div></td><td>Payment</td><td>買東西找零。也可說動詞 <span class="thai">ทอน</span> = give change。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="รับเงินทอน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">รับเงินทอน</span><span class="pill-eng">receive change</span></button><button class="audio-pill" data-thai="ไม่ต้องทอน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ไม่ต้องทอน</span><span class="pill-eng">no need to give change</span></button><button class="audio-pill" data-thai="ไม่มีเงินทอน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ไม่มีเงินทอน</span><span class="pill-eng">have no change</span></button></div></td><td><div class="triad"><div class="thai">ไม่ต้องทอนค่ะ</div><div class="roman">mâi dtɔ̂ng thɔɔn khâ</div><div class="eng">No need to give change.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Payment" data-eng="change" data-ex-eng="No need to give change." data-ex-rom="mâi dtɔ̂ng thɔɔn khâ" data-ex-thai="ไม่ต้องทอนค่ะ" data-grammar='買東西找零。也可說動詞 &lt;span class="thai"&gt;ทอน&lt;/span&gt; = give change。' data-rom="ngəən-thɔɔn" data-thai="เงินทอน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ค่ามัดจำ</div><div class="roman">khâa-mát-jam</div><div class="eng">deposit</div></div></td><td>Rental / contract</td><td>租屋、預約、租車都常用。口語也常聽 <span class="thai">มัดจำ</span>。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="จ่ายค่ามัดจำ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">จ่ายค่ามัดจำ</span><span class="pill-eng">pay deposit</span></button><button class="audio-pill" data-thai="วางมัดจำ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">วางมัดจำ</span><span class="pill-eng">put down a deposit</span></button><button class="audio-pill" data-thai="คืนค่ามัดจำ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คืนค่ามัดจำ</span><span class="pill-eng">return deposit</span></button></div></td><td><div class="triad"><div class="thai">ต้องวางมัดจำสองเดือนค่ะ</div><div class="roman">dtɔ̂ng waang mát-jam sɔ̌ɔng dʉan khâ</div><div class="eng">I have to put down a two-month deposit.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Rental / contract" data-eng="deposit" data-ex-eng="I have to put down a two-month deposit." data-ex-rom="dtɔ̂ng waang mát-jam sɔ̌ɔng dʉan khâ" data-ex-thai="ต้องวางมัดจำสองเดือนค่ะ" data-grammar='租屋、預約、租車都常用。口語也常聽 &lt;span class="thai"&gt;มัดจำ&lt;/span&gt;。' data-rom="khâa-mát-jam" data-thai="ค่ามัดจำ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เซ็นสัญญา</div><div class="roman">sen sǎn-yaa</div><div class="eng">sign a contract</div></div></td><td>Contract</td><td><span class="thai">เซ็น</span> 是簽；<span class="thai">สัญญา</span> 是合約，可當名詞也可進入動詞片語。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ก่อนเซ็นสัญญา" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ก่อนเซ็นสัญญา</span><span class="pill-eng">before signing</span></button><button class="audio-pill" data-thai="หลังเซ็นสัญญา" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">หลังเซ็นสัญญา</span><span class="pill-eng">after signing</span></button><button class="audio-pill" data-thai="อ่านสัญญา" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">อ่านสัญญา</span><span class="pill-eng">read the contract</span></button></div></td><td><div class="triad"><div class="thai">ขออ่านสัญญาก่อนเซ็นได้ไหมคะ</div><div class="roman">khɔ̌ɔ àan sǎn-yaa gɔ̀ɔn sen dâai mái khá</div><div class="eng">Can I read the contract before signing?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Contract" data-eng="sign a contract" data-ex-eng="Can I read the contract before signing?" data-ex-rom="khɔ̌ɔ àan sǎn-yaa gɔ̀ɔn sen dâai mái khá" data-ex-thai="ขออ่านสัญญาก่อนเซ็นได้ไหมคะ" data-grammar='&lt;span class="thai"&gt;เซ็น&lt;/span&gt; 是簽；&lt;span class="thai"&gt;สัญญา&lt;/span&gt; 是合約，可當名詞也可進入動詞片語。' data-rom="sen sǎn-yaa" data-thai="เซ็นสัญญา" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ยืม</div><div class="roman">yʉʉm</div><div class="eng">borrow</div></div></td><td>Verb</td><td>借來。反義詞是 <span class="thai">คืน</span>。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="ยืมเงิน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ยืมเงิน</span><span class="pill-eng">borrow money</span></button><button class="audio-pill" data-thai="ยืมรถ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ยืมรถ</span><span class="pill-eng">borrow a car</span></button><button class="audio-pill" data-thai="ยืมหนังสือ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">ยืมหนังสือ</span><span class="pill-eng">borrow a book</span></button></div></td><td><div class="triad"><div class="thai">ขอยืมปากกาหน่อยได้ไหมคะ</div><div class="roman">khɔ̌ɔ yʉʉm bpàak-gaa nɔ̀i dâai mái khá</div><div class="eng">Can I borrow a pen?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Verb" data-eng="borrow" data-ex-eng="Can I borrow a pen?" data-ex-rom="khɔ̌ɔ yʉʉm bpàak-gaa nɔ̀i dâai mái khá" data-ex-thai="ขอยืมปากกาหน่อยได้ไหมคะ" data-grammar='借來。反義詞是 &lt;span class="thai"&gt;คืน&lt;/span&gt;。' data-rom="yʉʉm" data-thai="ยืม" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">คืน</div><div class="roman">khʉʉn</div><div class="eng">return / give back</div></div></td><td>Verb</td><td>還回去。可用於還錢、還東西、退押金。</td><td><div class="collocation-pills"><button class="audio-pill" data-thai="คืนเงิน" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คืนเงิน</span><span class="pill-eng">return money</span></button><button class="audio-pill" data-thai="คืนรถ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คืนรถ</span><span class="pill-eng">return car</span></button><button class="audio-pill" data-thai="คืนค่ามัดจำ" onclick="speakThai(this.dataset.thai, this)" type="button"><span class="pill-thai">คืนค่ามัดจำ</span><span class="pill-eng">return deposit</span></button></div></td><td><div class="triad"><div class="thai">เจ้าของห้องจะคืนค่ามัดจำเมื่อไรคะ</div><div class="roman">jâo-khɔ̌ɔng hɔ̂ng jà khʉʉn khâa-mát-jam mʉ̂a-rai khá</div><div class="eng">When will the room owner return the deposit?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Verb" data-eng="return / give back" data-ex-eng="When will the room owner return the deposit?" data-ex-rom="jâo-khɔ̌ɔng hɔ̂ng jà khʉʉn khâa-mát-jam mʉ̂a-rai khá" data-ex-thai="เจ้าของห้องจะคืนค่ามัดจำเมื่อไรคะ" data-grammar="還回去。可用於還錢、還東西、退押金。" data-rom="khʉʉn" data-thai="คืน" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3 class="vocab-group-title">Degree &amp; Reaction Chunks｜程度與回應</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ไม่ค่อย</div><div class="roman">mâi khɔ̂i</div><div class="eng">not very</div></div></td><td>Degree chunk</td><td>最自然的「不太……」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไม่ค่อยหิว" role="button" tabindex="0"><span class="thai">ไม่ค่อยหิว</span><span class="en-colloc">not very hungry</span></span></div></td><td><div class="triad"><div class="thai">ไม่ค่อยไกลค่ะ</div><div class="roman">mâi khɔ̂i glai khâ</div><div class="eng">It is not very far.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Degree chunk" data-colloc='[{"thai": "ไม่ค่อยหิว", "en": "not very hungry"}]' data-eng="not very" data-ex-eng="Really? I feel it’s not very hot." data-ex-rom="jing rʉ̌ə khá, chǎn wâa mâi khɔ̂i rɔ́ɔn khâ" data-ex-thai="จริงเหรอคะ ฉันว่าไม่ค่อยร้อนค่ะ" data-example="ไม่ค่อยไกลค่ะ|mâi khɔ̂i glai khâ|It is not very far." data-grammar="最自然的「不太……」。" data-rom="mâi khɔ̂i" data-thai="ไม่ค่อย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไม่...เท่าไร</div><div class="roman">mâi ... thâo-rai</div><div class="eng">not that ...</div></div></td><td>Degree chunk</td><td>評價價格、食物、難度時很自然。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไม่แพงเท่าไร" role="button" tabindex="0"><span class="thai">ไม่แพงเท่าไร</span><span class="en-colloc">not that expensive</span></span></div></td><td><div class="triad"><div class="thai">ไม่อร่อยเท่าไรค่ะ</div><div class="roman">mâi à-rɔ̀i thâo-rai khâ</div><div class="eng">It is not that delicious.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Degree chunk" data-colloc='[{"thai": "ไม่แพงเท่าไร", "en": "not that expensive"}]' data-eng="not that ..." data-ex-eng="It’s not that expensive." data-ex-rom="mâi phɛɛng thâo-rai khâ" data-ex-thai="ไม่แพงเท่าไรค่ะ" data-example="ไม่อร่อยเท่าไรค่ะ|mâi à-rɔ̀i thâo-rai khâ|It is not that delicious." data-grammar="評價價格、食物、難度時很自然。" data-rom="mâi ... thâo-rai" data-thai="ไม่...เท่าไร" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">นิดหน่อย</div><div class="roman">nít-nɔ̀i</div><div class="eng">a little</div></div></td><td>Degree chunk</td><td>放在形容詞後。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เผ็ดนิดหน่อย" role="button" tabindex="0"><span class="thai">เผ็ดนิดหน่อย</span><span class="en-colloc">a little spicy</span></span></div></td><td><div class="triad"><div class="thai">เหนื่อยนิดหน่อยค่ะ</div><div class="roman">nʉ̀ai nít-nɔ̀i khâ</div><div class="eng">I am a little tired.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Degree chunk" data-colloc='[{"thai": "เผ็ดนิดหน่อย", "en": "a little spicy"}]' data-eng="a little" data-ex-eng="But the tones are a little difficult." data-ex-rom="dtɛ̀ɛ sǐang wan-ná-yúk yâak nít-nɔ̀i khâ" data-ex-thai="แต่เสียงวรรณยุกต์ยากนิดหน่อยค่ะ" data-example="เหนื่อยนิดหน่อยค่ะ|nʉ̀ai nít-nɔ̀i khâ|I am a little tired." data-grammar="放在形容詞後。" data-rom="nít-nɔ̀i" data-thai="นิดหน่อย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">มาก</div><div class="roman">mâak</div><div class="eng">very; much</div></div></td><td>Degree word</td><td>最中性、最高頻的加強詞。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="สวยมาก" role="button" tabindex="0"><span class="thai">สวยมาก</span><span class="en-colloc">very beautiful</span></span></div></td><td><div class="triad"><div class="thai">ร้านนี้อร่อยมากค่ะ</div><div class="roman">ráan níi à-rɔ̀i mâak khâ</div><div class="eng">This restaurant is very delicious.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Degree word" data-colloc='[{"thai": "สวยมาก", "en": "very beautiful"}]' data-eng="very; much" data-ex-eng="This shop’s tom yum is sour and spicy, very delicious." data-ex-rom="dtôm-yam ráan níi bprîao phèt, à-rɔ̀i mâak khâ" data-ex-thai="ต้มยำร้านนี้เปรี้ยวเผ็ด อร่อยมากค่ะ" data-example="ร้านนี้อร่อยมากค่ะ|ráan níi à-rɔ̀i mâak khâ|This restaurant is very delicious." data-grammar="最中性、最高頻的加強詞。" data-rom="mâak" data-thai="มาก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">จังเลย</div><div class="roman">jang ləəy</div><div class="eng">so ...!</div></div></td><td>Spoken emphasis</td><td>感嘆口語，比 มาก 更有情緒。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ร้อนจังเลย" role="button" tabindex="0"><span class="thai">ร้อนจังเลย</span><span class="en-colloc">so hot!</span></span></div></td><td><div class="triad"><div class="thai">วันนี้รถติดจังเลยค่ะ</div><div class="roman">wan-níi rót dtìt jang ləəy khâ</div><div class="eng">Traffic is so bad today!</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Spoken emphasis" data-colloc='[{"thai": "ร้อนจังเลย", "en": "so hot!"}]' data-eng="so ...!" data-ex-eng="It is so hot!" data-ex-rom="rɔ́ɔn jang ləəy khâ" data-ex-thai="ร้อนจังเลยค่ะ" data-example="วันนี้รถติดจังเลยค่ะ|wan-níi rót dtìt jang ləəy khâ|Traffic is so bad today!" data-grammar="感嘆口語，比 มาก 更有情緒。" data-rom="jang ləəy" data-thai="จังเลย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เกินไป</div><div class="roman">gəən-bpai</div><div class="eng">too ...</div></div></td><td>Excessive degree</td><td>通常偏負面：太……了。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="แพงเกินไป" role="button" tabindex="0"><span class="thai">แพงเกินไป</span><span class="en-colloc">too expensive</span></span></div></td><td><div class="triad"><div class="thai">ห้องนี้มืดเกินไปค่ะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ</div><div class="eng">This room is too dark.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Excessive degree" data-colloc='[{"thai": "แพงเกินไป", "en": "too expensive"}]' data-eng="too ..." data-ex-eng="Some shops make it too sweet." data-ex-rom="baang ráan wǎan gəən-bpai khâ" data-ex-thai="บางร้านหวานเกินไปค่ะ" data-example="ห้องนี้มืดเกินไปค่ะ|hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ|This room is too dark." data-grammar="通常偏負面：太……了。" data-rom="gəən-bpai" data-thai="เกินไป" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไปหน่อย</div><div class="roman">bpai nɔ̀i</div><div class="eng">a little too ...</div></div></td><td>Soft criticism</td><td>比 เกินไป 柔和。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="แพงไปหน่อย" role="button" tabindex="0"><span class="thai">แพงไปหน่อย</span><span class="en-colloc">a little too expensive</span></span></div></td><td><div class="triad"><div class="thai">หวานไปหน่อยค่ะ</div><div class="roman">wǎan bpai nɔ̀i khâ</div><div class="eng">It is a little too sweet.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Soft criticism" data-colloc='[{"thai": "แพงไปหน่อย", "en": "a little too expensive"}]' data-eng="a little too ..." data-ex-eng="The price of this room is a little too expensive." data-ex-rom="raa-khaa hɔ̂ng níi phɛɛng bpai nɔ̀i khâ" data-ex-thai="ราคาห้องนี้แพงไปหน่อยค่ะ" data-example="หวานไปหน่อยค่ะ|wǎan bpai nɔ̀i khâ|It is a little too sweet." data-grammar="比 เกินไป 柔和。" data-rom="bpai nɔ̀i" data-thai="ไปหน่อย" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">ค่า...｜費用前綴</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ค่าอาหาร</div><div class="roman">khâa aa-hǎan</div><div class="eng">food cost / meal cost</div></div></td><td>Money / fee</td><td>餐費</td><td>—</td><td><div class="triad"><div class="thai">ค่าอาหารเท่าไรคะ</div><div class="roman">khâa aa-hǎan thâo-rai khá</div><div class="eng">How much is the food cost?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money / fee" data-eng="food cost / meal cost" data-ex-eng="Today I’ll pay for the meal." data-ex-rom="wan-níi chǎn jàai khâa aa-hǎan khâ" data-ex-thai="วันนี้ฉันจ่ายค่าอาหารค่ะ" data-example="ค่าอาหารเท่าไรคะ|khâa aa-hǎan thâo-rai khá|How much is the food cost?" data-grammar="餐費" data-rom="khâa aa-hǎan" data-thai="ค่าอาหาร" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ค่าเรียน</div><div class="roman">khâa riian</div><div class="eng">tuition / class fee</div></div></td><td>Money / fee</td><td>學費</td><td>—</td><td><div class="triad"><div class="thai">ค่าเรียนภาษาไทยแพงไหมคะ</div><div class="roman">khâa riian phaa-sǎa thai phɛɛng mái khá</div><div class="eng">Is Thai tuition expensive?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money / fee" data-eng="tuition / class fee" data-ex-eng="I have to pay tuition today." data-ex-rom="dtɔ̂ng jàai khâa riian wan-níi khâ" data-ex-thai="ต้องจ่ายค่าเรียนวันนี้ค่ะ" data-example="ค่าเรียนภาษาไทยแพงไหมคะ|khâa riian phaa-sǎa thai phɛɛng mái khá|Is Thai tuition expensive?" data-grammar="學費" data-rom="khâa riian" data-thai="ค่าเรียน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ค่าน้ำ</div><div class="roman">khâa náam</div><div class="eng">water bill</div></div></td><td>Money / fee</td><td>水費</td><td>—</td><td><div class="triad"><div class="thai">ค่าน้ำเดือนละเท่าไรคะ</div><div class="roman">khâa náam dʉan lá thâo-rai khá</div><div class="eng">How much is the water bill per month?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money / fee" data-eng="water bill" data-ex-eng="Are water and electricity included in the rent?" data-ex-rom="khâa náam khâa fai ruam nai khâa-châo mái khá" data-ex-thai="ค่าน้ำค่าไฟรวมในค่าเช่าไหมคะ" data-example="ค่าน้ำเดือนละเท่าไรคะ|khâa náam dʉan lá thâo-rai khá|How much is the water bill per month?" data-grammar="水費" data-rom="khâa náam" data-thai="ค่าน้ำ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ค่าไฟ</div><div class="roman">khâa fai</div><div class="eng">electricity bill</div></div></td><td>Money / fee</td><td>電費</td><td>—</td><td><div class="triad"><div class="thai">ค่าไฟแพงมากค่ะ</div><div class="roman">khâa fai phɛɛng mâak khâ</div><div class="eng">The electricity bill is very expensive.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money / fee" data-eng="electricity bill" data-ex-eng="Are water and electricity included in the rent?" data-ex-rom="khâa náam khâa fai ruam nai khâa-châo mái khá" data-ex-thai="ค่าน้ำค่าไฟรวมในค่าเช่าไหมคะ" data-example="ค่าไฟแพงมากค่ะ|khâa fai phɛɛng mâak khâ|The electricity bill is very expensive." data-grammar="電費" data-rom="khâa fai" data-thai="ค่าไฟ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ค่าเช่า</div><div class="roman">khâa-châo</div><div class="eng">rent</div></div></td><td>Money / fee</td><td>租金</td><td>—</td><td><div class="triad"><div class="thai">ค่าเช่าเดือนละหนึ่งหมื่นบาทค่ะ</div><div class="roman">khâa-châo dʉan lá nʉ̀ng mʉ̀ʉn bàat khâ</div><div class="eng">The rent is 10,000 baht per month.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money / fee" data-eng="rent" data-ex-eng="This room’s rent is cheaper than that room’s." data-ex-rom="khâa-châo hɔ̂ng níi thùuk gwàa hɔ̂ng nán khâ" data-ex-thai="ค่าเช่าห้องนี้ถูกกว่าห้องนั้นค่ะ" data-example="ค่าเช่าเดือนละหนึ่งหมื่นบาทค่ะ|khâa-châo dʉan lá nʉ̀ng mʉ̀ʉn bàat khâ|The rent is 10,000 baht per month." data-grammar="租金" data-rom="khâa-châo" data-thai="ค่าเช่า" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Number Units</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">สิบ</div><div class="roman">sìp</div><div class="eng">ten</div></div></td><td>Number</td><td>—</td><td>—</td><td><div class="triad"><div class="thai">สิบบาท</div><div class="roman">sìp bàat</div><div class="eng">10 baht</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Number" data-eng="ten" data-ex-eng="This coffee is 10 baht." data-ex-rom="gaa-fɛɛ gɛ̂ɛw níi sìp bàat khâ" data-ex-thai="กาแฟแก้วนี้สิบบาทค่ะ" data-example="สิบบาท|sìp bàat|10 baht" data-rom="sìp" data-thai="สิบ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ร้อย</div><div class="roman">rɔ́ɔi</div><div class="eng">hundred</div></div></td><td>Number</td><td>—</td><td>—</td><td><div class="triad"><div class="thai">สองร้อยบาท</div><div class="roman">sɔ̌ɔng rɔ́ɔi bàat</div><div class="eng">200 baht</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Number" data-eng="hundred" data-ex-eng="This bag is 200 baht." data-ex-rom="grà-bpǎo bai níi sɔ̌ɔng rɔ́ɔi bàat khâ" data-ex-thai="กระเป๋าใบนี้สองร้อยบาทค่ะ" data-example="สองร้อยบาท|sɔ̌ɔng rɔ́ɔi bàat|200 baht" data-rom="rɔ́ɔi" data-thai="ร้อย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">พัน</div><div class="roman">phan</div><div class="eng">thousand</div></div></td><td>Number</td><td>—</td><td>—</td><td><div class="triad"><div class="thai">สามพันบาท</div><div class="roman">sǎam phan bàat</div><div class="eng">3,000 baht</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Number" data-eng="thousand" data-ex-eng="This phone is 3,000 baht." data-ex-rom="thoo-rá-sàp khrʉ̂ang níi sǎam phan bàat khâ" data-ex-thai="โทรศัพท์เครื่องนี้สามพันบาทค่ะ" data-example="สามพันบาท|sǎam phan bàat|3,000 baht" data-rom="phan" data-thai="พัน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หมื่น</div><div class="roman">mʉ̀ʉn</div><div class="eng">ten thousand</div></div></td><td>Number</td><td>—</td><td>—</td><td><div class="triad"><div class="thai">หนึ่งหมื่นบาท</div><div class="roman">nʉ̀ng mʉ̀ʉn bàat</div><div class="eng">10,000 baht</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Number" data-eng="ten thousand" data-ex-eng="The rent is 10,000 baht per month." data-ex-rom="khâa-châo dʉan lá nʉ̀ng mʉ̀ʉn bàat khâ" data-ex-thai="ค่าเช่าเดือนละหนึ่งหมื่นบาทค่ะ" data-example="หนึ่งหมื่นบาท|nʉ̀ng mʉ̀ʉn bàat|10,000 baht" data-rom="mʉ̀ʉn" data-thai="หมื่น" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">แสน</div><div class="roman">sɛ̌ɛn</div><div class="eng">hundred thousand</div></div></td><td>Number</td><td>—</td><td>—</td><td><div class="triad"><div class="thai">หนึ่งแสนบาท</div><div class="roman">nʉ̀ng sɛ̌ɛn bàat</div><div class="eng">100,000 baht</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Number" data-eng="hundred thousand" data-ex-eng="This car costs 100,000 baht." data-ex-rom="rót khan níi raa-khaa nʉ̀ng sɛ̌ɛn bàat khâ" data-ex-thai="รถคันนี้ราคาหนึ่งแสนบาทค่ะ" data-example="หนึ่งแสนบาท|nʉ̀ng sɛ̌ɛn bàat|100,000 baht" data-rom="sɛ̌ɛn" data-thai="แสน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ล้าน</div><div class="roman">láan</div><div class="eng">million</div></div></td><td>Number</td><td>—</td><td>—</td><td><div class="triad"><div class="thai">หนึ่งล้านบาท</div><div class="roman">nʉ̀ng láan bàat</div><div class="eng">1,000,000 baht</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Number" data-eng="million" data-ex-eng="This condo costs 1,000,000 baht." data-ex-rom="khɔɔn-doo níi raa-khaa nʉ̀ng láan bàat khâ" data-ex-thai="คอนโดนี้ราคาหนึ่งล้านบาทค่ะ" data-example="หนึ่งล้านบาท|nʉ̀ng láan bàat|1,000,000 baht" data-rom="láan" data-thai="ล้าน" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Useful Opposite Words｜高頻反義詞（拆成單字）</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">สูง</div><div class="roman">sǔung</div><div class="eng">tall / high</div></div></td><td>Adjective</td><td>高度；人、建築、桌子都可用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ตึกสูง" role="button" tabindex="0"><span class="thai">ตึกสูง</span><span class="en-colloc">tall building</span></span></div></td><td><div class="triad"><div class="thai">ตึกนี้สูงมากค่ะ</div><div class="roman">dtʉ̀k níi sǔung mâak khâ</div><div class="eng">This building is very tall.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ตึกสูง", "en": "tall building"}]' data-eng="tall / high" data-ex-eng="This building is very tall." data-ex-rom="dtʉ̀k níi sǔung mâak khâ" data-ex-thai="ตึกนี้สูงมากค่ะ" data-grammar="高度；人、建築、桌子都可用。" data-rom="sǔung" data-thai="สูง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เตี้ย</div><div class="roman">dtîa</div><div class="eng">short / low</div></div></td><td>Adjective</td><td>用於高度低；和 短（短時間）不同。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="โต๊ะเตี้ย" role="button" tabindex="0"><span class="thai">โต๊ะเตี้ย</span><span class="en-colloc">low table</span></span></div></td><td><div class="triad"><div class="thai">โต๊ะนี้เตี้ยไปหน่อยค่ะ</div><div class="roman">dtó níi dtîa bpai nɔ̀i khâ</div><div class="eng">This table is a little low.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "โต๊ะเตี้ย", "en": "low table"}]' data-eng="short / low" data-ex-eng="This table is a little low." data-ex-rom="dtó níi dtîa bpai nɔ̀i khâ" data-ex-thai="โต๊ะนี้เตี้ยไปหน่อยค่ะ" data-grammar="用於高度低；和 短（短時間）不同。" data-rom="dtîa" data-thai="เตี้ย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เล็ก</div><div class="roman">lék</div><div class="eng">small</div></div></td><td>Adjective</td><td>尺寸小。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ห้องเล็ก" role="button" tabindex="0"><span class="thai">ห้องเล็ก</span><span class="en-colloc">small room</span></span></div></td><td><div class="triad"><div class="thai">ห้องนี้เล็กค่ะ</div><div class="roman">hɔ̂ng níi lék khâ</div><div class="eng">This room is small.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ห้องเล็ก", "en": "small room"}]' data-eng="small" data-ex-eng="This room is small." data-ex-rom="hɔ̂ng níi lék khâ" data-ex-thai="ห้องนี้เล็กค่ะ" data-grammar="尺寸小。" data-rom="lék" data-thai="เล็ก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ใหญ่</div><div class="roman">yài</div><div class="eng">big / large</div></div></td><td>Adjective</td><td>尺寸或規模大。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ห้างใหญ่" role="button" tabindex="0"><span class="thai">ห้างใหญ่</span><span class="en-colloc">large mall</span></span></div></td><td><div class="triad"><div class="thai">ห้างนี้ใหญ่มากค่ะ</div><div class="roman">hâang níi yài mâak khâ</div><div class="eng">This mall is very big.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ห้างใหญ่", "en": "large mall"}]' data-eng="big / large" data-ex-eng="This mall is very big." data-ex-rom="hâang níi yài mâak khâ" data-ex-thai="ห้างนี้ใหญ่มากค่ะ" data-grammar="尺寸或規模大。" data-rom="yài" data-thai="ใหญ่" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ใกล้</div><div class="roman">glâi</div><div class="eng">near</div></div></td><td>Adjective</td><td>距離近。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใกล้บีทีเอส" role="button" tabindex="0"><span class="thai">ใกล้บีทีเอส</span><span class="en-colloc">near the BTS</span></span></div></td><td><div class="triad"><div class="thai">คอนโดนี้ใกล้บีทีเอสค่ะ</div><div class="roman">khɔɔn-doo níi glâi bii-thii-es khâ</div><div class="eng">This condo is near the BTS.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ใกล้บีทีเอส", "en": "near the BTS"}]' data-eng="near" data-ex-eng="This condo is near the BTS." data-ex-rom="khɔɔn-doo níi glâi bii-thii-es khâ" data-ex-thai="คอนโดนี้ใกล้บีทีเอสค่ะ" data-grammar="距離近。" data-rom="glâi" data-thai="ใกล้" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไกล</div><div class="roman">glai</div><div class="eng">far</div></div></td><td>Adjective</td><td>距離遠。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไกลจากบ้าน" role="button" tabindex="0"><span class="thai">ไกลจากบ้าน</span><span class="en-colloc">far from home</span></span></div></td><td><div class="triad"><div class="thai">ร้านนี้ไกลจากบ้านฉันค่ะ</div><div class="roman">ráan níi glai jàak bâan chǎn khâ</div><div class="eng">This shop is far from my home.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ไกลจากบ้าน", "en": "far from home"}]' data-eng="far" data-ex-eng="This shop is far from my home." data-ex-rom="ráan níi glai jàak bâan chǎn khâ" data-ex-thai="ร้านนี้ไกลจากบ้านฉันค่ะ" data-grammar="距離遠。" data-rom="glai" data-thai="ไกล" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เร็ว</div><div class="roman">rew</div><div class="eng">fast</div></div></td><td>Adjective</td><td>速度快。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="รถไฟฟ้าเร็ว" role="button" tabindex="0"><span class="thai">รถไฟฟ้าเร็ว</span><span class="en-colloc">the BTS is fast</span></span></div></td><td><div class="triad"><div class="thai">รถไฟฟ้าเร็วค่ะ</div><div class="roman">rót-fai-fáa rew khâ</div><div class="eng">The BTS is fast.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "รถไฟฟ้าเร็ว", "en": "the BTS is fast"}]' data-eng="fast" data-ex-eng="The BTS is fast." data-ex-rom="rót-fai-fáa rew khâ" data-ex-thai="รถไฟฟ้าเร็วค่ะ" data-grammar="速度快。" data-rom="rew" data-thai="เร็ว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ช้า</div><div class="roman">cháa</div><div class="eng">slow / late</div></div></td><td>Adjective</td><td>速度慢；也可說到得晚。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="มาสาย" role="button" tabindex="0"><span class="thai">มาสาย</span><span class="en-colloc">arrive late</span></span></div></td><td><div class="triad"><div class="thai">วันนี้รถเมล์ช้ามากค่ะ</div><div class="roman">wan-níi rót-mee cháa mâak khâ</div><div class="eng">The bus is very slow today.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "มาสาย", "en": "arrive late"}]' data-eng="slow / late" data-ex-eng="The bus is very slow today." data-ex-rom="wan-níi rót-mee cháa mâak khâ" data-ex-thai="วันนี้รถเมล์ช้ามากค่ะ" data-grammar="速度慢；也可說到得晚。" data-rom="cháa" data-thai="ช้า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ขยัน</div><div class="roman">khà-yǎn</div><div class="eng">hardworking</div></div></td><td>Adjective</td><td>形容做事勤勞。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ขยันเรียน" role="button" tabindex="0"><span class="thai">ขยันเรียน</span><span class="en-colloc">study diligently</span></span></div></td><td><div class="triad"><div class="thai">เขาขยันเรียนมากค่ะ</div><div class="roman">khǎo khà-yǎn riian mâak khâ</div><div class="eng">He/she studies very diligently.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ขยันเรียน", "en": "study diligently"}]' data-eng="hardworking" data-ex-eng="He/she studies very diligently." data-ex-rom="khǎo khà-yǎn riian mâak khâ" data-ex-thai="เขาขยันเรียนมากค่ะ" data-grammar="形容做事勤勞。" data-rom="khà-yǎn" data-thai="ขยัน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ขี้เกียจ</div><div class="roman">khîi-gìat</div><div class="eng">lazy</div></div></td><td>Adjective</td><td>口語高頻，常用於不想做某事。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ขี้เกียจทำงานบ้าน" role="button" tabindex="0"><span class="thai">ขี้เกียจทำงานบ้าน</span><span class="en-colloc">too lazy to do housework</span></span></div></td><td><div class="triad"><div class="thai">วันนี้ฉันขี้เกียจทำงานบ้านค่ะ</div><div class="roman">wan-níi chǎn khîi-gìat tham-ngaan-bâan khâ</div><div class="eng">I am too lazy to do housework today.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Adjective" data-colloc='[{"thai": "ขี้เกียจทำงานบ้าน", "en": "too lazy to do housework"}]' data-eng="lazy" data-ex-eng="I am too lazy to do housework today." data-ex-rom="wan-níi chǎn khîi-gìat tham-ngaan-bâan khâ" data-ex-thai="วันนี้ฉันขี้เกียจทำงานบ้านค่ะ" data-grammar="口語高頻，常用於不想做某事。" data-rom="khîi-gìat" data-thai="ขี้เกียจ" type="button">♡ 收藏</button></td></tr></tbody></table></div></section><section class="tab-content" id="classifiers">
+<h2>Classifier Table｜量詞整理</h2>
+<div class="tip blue"><strong>本課重點：</strong>租屋、價格與合約情境最常遇到「房間、文件、卡片、次數」這幾組量詞。</div>
+<table><thead><tr><th>Classifier</th><th>Used For</th><th>Why this classifier is used</th><th>Correct Example</th><th>Common Mistake</th></tr></thead><tbody>
+<tr><td><div class="triad"><div class="thai">ห้อง</div><div class="roman">hɔ̂ng</div><div class="eng">room classifier</div></div></td><td><div class="triad"><div class="thai">ห้อง</div><div class="roman">hɔ̂ng</div><div class="eng">room</div></div></td><td>房間本身可作量詞。</td><td><div class="triad"><div class="thai">ห้องหนึ่ง</div><div class="roman">hɔ̂ng nʉ̀ng</div><div class="eng">one room</div></div></td><td>不必重複說 <span class="thai">ห้องหนึ่งห้อง</span>。</td></tr>
+<tr><td><div class="triad"><div class="thai">ฉบับ</div><div class="roman">chà-bàp</div><div class="eng">document-copy classifier</div></div></td><td><div class="triad"><div class="thai">สัญญา</div><div class="roman">sǎn-yaa</div><div class="eng">contract</div></div></td><td>用於合約、文件、信件、法規等完整文本。</td><td><div class="triad"><div class="thai">สัญญาหนึ่งฉบับ</div><div class="roman">sǎn-yaa nʉ̀ng chà-bàp</div><div class="eng">one contract</div></div></td><td>正式文件不要直接全部用 <span class="thai">อัน</span>。</td></tr>
+<tr><td><div class="triad"><div class="thai">ใบ</div><div class="roman">bai</div><div class="eng">flat-item classifier</div></div></td><td><div class="triad"><div class="thai">บัตร</div><div class="roman">bàt</div><div class="eng">card</div></div></td><td>用於卡片、票、單據等平面物。</td><td><div class="triad"><div class="thai">บัตรหนึ่งใบ</div><div class="roman">bàt nʉ̀ng bai</div><div class="eng">one card</div></div></td><td>卡片不是 <span class="thai">หนึ่งแผ่น</span>。</td></tr>
+<tr><td><div class="triad"><div class="thai">ครั้ง</div><div class="roman">khráng</div><div class="eng">occasion classifier</div></div></td><td><div class="triad"><div class="thai">การโทร / การคุย</div><div class="roman">gaan thoo / gaan khui</div><div class="eng">calling / talking</div></div></td><td>用於動作發生的次數。</td><td><div class="triad"><div class="thai">หนึ่งครั้ง</div><div class="roman">nʉ̀ng khráng</div><div class="eng">one time / once</div></div></td><td>次數不要用 <span class="thai">อัน</span>。</td></tr>
+</tbody></table>
+</section><section class="tab-content" id="supplement"><h2>Supplement</h2><div class="supplement-section">
+<h3 class="supplement-section-title">Opinion｜นะคะ、หรือคะ、คิดว่า、หรอก</h3>
+<h3>1. N + Adj + นะคะ</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Noun + Adjective + นะคะ</div>
+<div class="roman">Noun + Adjective + ná khá</div>
+<div class="eng">Noun is adjective, you know / right?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>English</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div></td>
+<td>Textbook example</td>
+<td>說話者覺得這件事對方應該也能感受到。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทยยากนะคะ</div><div class="roman">phaa-sǎa thai yâak ná khá</div><div class="eng">Thai is difficult, you know.</div></div></td>
+<td>Textbook example</td>
+<td>語氣像「泰文真的蠻難的耶」。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ค่าเช่าห้องนี้แพงนะคะ</div><div class="roman">khâa-châo hɔ̂ng níi phɛɛng ná khá</div><div class="eng">The rent for this room is expensive, you know.</div></div></td>
+<td>Rental</td>
+<td>看房時可以和朋友討論。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">รถติดมากนะคะ</div><div class="roman">rót dtìt mâak ná khá</div><div class="eng">The traffic is really bad, you know.</div></div></td>
+<td>Bangkok life</td>
+<td>曼谷生活高頻句。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2. Soft disagreement</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">หรือคะ + ฉัน/ผม + คิดว่า + Noun + ไม่ + Adj + หรอกค่ะ/ครับ</div>
+<div class="roman">rʉ̌ʉ khá + chǎn/phǒm + khít wâa + Noun + mâi + Adj + rɔ̀ɔk khâ/khráp</div>
+<div class="eng">Really? I think noun is not adjective, actually.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Original Statement</th>
+<th>Soft Disagreement</th>
+<th>Local Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div></td>
+<td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าเมืองไทยไม่ร้อนหรอกค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa mʉang-thai mâi rɔ́ɔn rɔ̀ɔk khâ</div><div class="eng">Really? I think Thailand is not hot, actually.</div></div></td>
+<td><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่ค่อยร้อนค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi khɔ̂i rɔ́ɔn khâ</div><div class="eng">Really? I feel it’s not very hot.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทยยากนะคะ</div><div class="roman">phaa-sǎa thai yâak ná khá</div><div class="eng">Thai is difficult, you know.</div></div></td>
+<td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าภาษาไทยไม่ยากหรอกค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa phaa-sǎa thai mâi yâak rɔ̀ɔk khâ</div><div class="eng">Really? I think Thai is not difficult, actually.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันว่าไม่ยากมากค่ะ แต่เสียงยากค่ะ</div><div class="roman">chǎn wâa mâi yâak mâak khâ, dtɛ̀ɛ sǐang yâak khâ</div><div class="eng">I think it’s not very difficult, but the tones are difficult.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ห้องนี้เล็กนะคะ</div><div class="roman">hɔ̂ng níi lék ná khá</div><div class="eng">This room is small, you know.</div></div></td>
+<td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าไม่เล็กหรอกค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa mâi lék rɔ̀ɔk khâ</div><div class="eng">Really? I think it’s not small, actually.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันว่าโอเคนะคะ อยู่คนเดียวพอดีค่ะ</div><div class="roman">chǎn wâa oo-khee ná khá, yùu khon-diaw phɔɔ-dii khâ</div><div class="eng">I think it’s okay. It’s just right for living alone.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip blue">
+<strong>曼谷口語小撇步：</strong>
+      教材的 <span class="thai">ดิฉันคิดว่า</span> / <span class="roman">dì-chǎn khít wâa</span> / <span class="eng">I think that</span> 比較正式；日常更常聽到
+      <span class="thai">ฉันว่า</span> / <span class="roman">chǎn wâa</span> / <span class="eng">I feel / I think</span>。
+    </div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Degree Scale｜程度副詞 0% → 100%+++</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Noun + Adjective + ไหมคะ</div>
+<div class="roman">Noun + Adjective + mái khá</div>
+<div class="eng">Is noun adjective?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Degree</th>
+<th>Thai / Romanization / English</th>
+<th>Feeling</th>
+<th>Example 1</th>
+<th>Example 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td><div class="triad"><div class="thai">ไม่ + Adj + เลย</div><div class="roman">mâi + Adj + ləəy</div><div class="eng">not adjective at all</div></div></td>
+<td>完全不。</td>
+<td><div class="triad"><div class="thai">ไม่แพงเลยค่ะ</div><div class="roman">mâi phɛɛng ləəy khâ</div><div class="eng">It is not expensive at all.</div></div></td>
+<td><div class="triad"><div class="thai">ไม่เผ็ดเลยค่ะ</div><div class="roman">mâi phèt ləəy khâ</div><div class="eng">It is not spicy at all.</div></div></td>
+</tr>
+<tr>
+<td>10%</td>
+<td><div class="triad"><div class="thai">ไม่ + Adj</div><div class="roman">mâi + Adj</div><div class="eng">not adjective</div></div></td>
+<td>一般否定。</td>
+<td><div class="triad"><div class="thai">ไม่ยากค่ะ</div><div class="roman">mâi yâak khâ</div><div class="eng">It is not difficult.</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนี้ไม่เล็กค่ะ</div><div class="roman">hɔ̂ng níi mâi lék khâ</div><div class="eng">This room is not small.</div></div></td>
+</tr>
+<tr>
+<td>20–30%</td>
+<td><div class="triad"><div class="thai">ไม่ค่อย + Adj</div><div class="roman">mâi khɔ̂i + Adj</div><div class="eng">not very adjective</div></div></td>
+<td>不太……。</td>
+<td><div class="triad"><div class="thai">ไม่ค่อยไกลค่ะ</div><div class="roman">mâi khɔ̂i glai khâ</div><div class="eng">It is not very far.</div></div></td>
+<td><div class="triad"><div class="thai">ไม่ค่อยหิวค่ะ</div><div class="roman">mâi khɔ̂i hǐw khâ</div><div class="eng">I’m not very hungry.</div></div></td>
+</tr>
+<tr>
+<td>20–30%</td>
+<td><div class="triad"><div class="thai">ไม่ + Adj + เท่าไร</div><div class="roman">mâi + Adj + thâo-rai</div><div class="eng">not that adjective</div></div></td>
+<td>不怎麼……，很口語。</td>
+<td><div class="triad"><div class="thai">ไม่แพงเท่าไรค่ะ</div><div class="roman">mâi phɛɛng thâo-rai khâ</div><div class="eng">It is not that expensive.</div></div></td>
+<td><div class="triad"><div class="thai">ไม่สนุกเท่าไรค่ะ</div><div class="roman">mâi sà-nùk thâo-rai khâ</div><div class="eng">It is not that fun.</div></div></td>
+</tr>
+<tr>
+<td>40–50%</td>
+<td><div class="triad"><div class="thai">Adj + นิดหน่อย</div><div class="roman">Adj + nít-nɔ̀i</div><div class="eng">a little adjective</div></div></td>
+<td>有一點點。</td>
+<td><div class="triad"><div class="thai">เผ็ดนิดหน่อยค่ะ</div><div class="roman">phèt nít-nɔ̀i khâ</div><div class="eng">It is a little spicy.</div></div></td>
+<td><div class="triad"><div class="thai">เหนื่อยนิดหน่อยค่ะ</div><div class="roman">nʉ̀ai nít-nɔ̀i khâ</div><div class="eng">I’m a little tired.</div></div></td>
+</tr>
+<tr>
+<td>100%</td>
+<td><div class="triad"><div class="thai">Adj</div><div class="roman">Adj</div><div class="eng">adjective</div></div></td>
+<td>普通肯定。</td>
+<td><div class="triad"><div class="thai">ร้อนค่ะ</div><div class="roman">rɔ́ɔn khâ</div><div class="eng">It is hot.</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนี้สะอาดค่ะ</div><div class="roman">hɔ̂ng níi sà-àat khâ</div><div class="eng">This room is clean.</div></div></td>
+</tr>
+<tr>
+<td>100%+</td>
+<td><div class="triad"><div class="thai">Adj + มาก / จัง / จังเลย</div><div class="roman">Adj + mâak / jang / jang ləəy</div><div class="eng">very / so adjective</div></div></td>
+<td><span class="thai">มาก</span> 中性；<span class="thai">จังเลย</span> 感嘆口語。</td>
+<td><div class="triad"><div class="thai">สวยมากค่ะ</div><div class="roman">sǔai mâak khâ</div><div class="eng">Very beautiful.</div></div></td>
+<td><div class="triad"><div class="thai">ร้อนจังเลยค่ะ</div><div class="roman">rɔ́ɔn jang ləəy khâ</div><div class="eng">It is so hot!</div></div></td>
+</tr>
+<tr>
+<td>100%+++ negative</td>
+<td><div class="triad"><div class="thai">Adj + เกินไป / ไป</div><div class="roman">Adj + gəən-bpai / bpai</div><div class="eng">too adjective</div></div></td>
+<td>太……了，偏負面。</td>
+<td><div class="triad"><div class="thai">แพงเกินไปค่ะ</div><div class="roman">phɛɛng gəən-bpai khâ</div><div class="eng">It is too expensive.</div></div></td>
+<td><div class="triad"><div class="thai">หวานไปค่ะ</div><div class="roman">wǎan bpai khâ</div><div class="eng">It is too sweet.</div></div></td>
+</tr>
+<tr>
+<td>100%+++ positive</td>
+<td><div class="triad"><div class="thai">Adj + เหลือเกิน</div><div class="roman">Adj + lʉ̌a-gəən</div><div class="eng">extremely adjective</div></div></td>
+<td>比較感嘆、書面/戲劇感高。</td>
+<td><div class="triad"><div class="thai">สวยเหลือเกินค่ะ</div><div class="roman">sǔai lʉ̌a-gəən khâ</div><div class="eng">It is extremely beautiful.</div></div></td>
+<td><div class="triad"><div class="thai">ดีใจเหลือเกินค่ะ</div><div class="roman">dii-jai lʉ̌a-gəən khâ</div><div class="eng">I’m extremely happy.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Money &amp; Contract｜錢、費用、押金、簽約、有效期</h3>
+<h3>ค่า...｜費用前綴</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Meaning</th>
+<th>Example 1</th>
+<th>Example 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ค่าอาหาร</div><div class="roman">khâa aa-hǎan</div><div class="eng">food cost / meal cost</div></div></td>
+<td>餐費</td>
+<td><div class="triad"><div class="thai">ค่าอาหารเท่าไรคะ</div><div class="roman">khâa aa-hǎan thâo-rai khá</div><div class="eng">How much is the food cost?</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ฉันจ่ายค่าอาหารค่ะ</div><div class="roman">wan-níi chǎn jàai khâa aa-hǎan khâ</div><div class="eng">Today I’ll pay for the meal.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ค่าเรียน</div><div class="roman">khâa riian</div><div class="eng">tuition / class fee</div></div></td>
+<td>學費</td>
+<td><div class="triad"><div class="thai">ค่าเรียนภาษาไทยแพงไหมคะ</div><div class="roman">khâa riian phaa-sǎa thai phɛɛng mái khá</div><div class="eng">Is Thai tuition expensive?</div></div></td>
+<td><div class="triad"><div class="thai">ต้องจ่ายค่าเรียนวันนี้ค่ะ</div><div class="roman">dtɔ̂ng jàai khâa riian wan-níi khâ</div><div class="eng">I have to pay tuition today.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ค่าน้ำ</div><div class="roman">khâa náam</div><div class="eng">water bill</div></div></td>
+<td>水費</td>
+<td><div class="triad"><div class="thai">ค่าน้ำเดือนละเท่าไรคะ</div><div class="roman">khâa náam dʉan lá thâo-rai khá</div><div class="eng">How much is the water bill per month?</div></div></td>
+<td><div class="triad"><div class="thai">ค่าน้ำรวมในค่าเช่าไหมคะ</div><div class="roman">khâa náam ruam nai khâa-châo mái khá</div><div class="eng">Is the water bill included in the rent?</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ค่าไฟ</div><div class="roman">khâa fai</div><div class="eng">electricity bill</div></div></td>
+<td>電費</td>
+<td><div class="triad"><div class="thai">ค่าไฟแพงมากค่ะ</div><div class="roman">khâa fai phɛɛng mâak khâ</div><div class="eng">The electricity bill is very expensive.</div></div></td>
+<td><div class="triad"><div class="thai">ค่าไฟหน่วยละเท่าไรคะ</div><div class="roman">khâa fai nùai lá thâo-rai khá</div><div class="eng">How much is electricity per unit?</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ค่าเช่า</div><div class="roman">khâa-châo</div><div class="eng">rent</div></div></td>
+<td>租金</td>
+<td><div class="triad"><div class="thai">ค่าเช่าเดือนละหนึ่งหมื่นบาทค่ะ</div><div class="roman">khâa-châo dʉan lá nʉ̀ng mʉ̀ʉn bàat khâ</div><div class="eng">The rent is 10,000 baht per month.</div></div></td>
+<td><div class="triad"><div class="thai">ค่าเช่าห้องนี้ถูกกว่าห้องนั้นค่ะ</div><div class="roman">khâa-châo hɔ̂ng níi thùuk gwàa hɔ̂ng nán khâ</div><div class="eng">This room’s rent is cheaper than that room’s.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Contract Validity</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Noun + มีอายุ + Time</div>
+<div class="roman">Noun + mii aa-yú + Time</div>
+<div class="eng">Noun is valid for time.</div>
+</div>
+<div class="triad">
+<div class="thai">Noun + หมดอายุ + Time</div>
+<div class="roman">Noun + mòt aa-yú + Time</div>
+<div class="eng">Noun expires at time.</div>
+</div>
+<div class="triad">
+<div class="thai">ต่ออายุ + Noun</div>
+<div class="roman">dtɔ̀ɔ aa-yú + Noun</div>
+<div class="eng">renew noun.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Thai / Romanization / English</th>
+<th>Real-life Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效期一年</td>
+<td><div class="triad"><div class="thai">สัญญามีอายุหนึ่งปีค่ะ</div><div class="roman">sǎn-yaa mii aa-yú nʉ̀ng bpii khâ</div><div class="eng">The contract is valid for one year.</div></div></td>
+<td>租約、會員、保險。</td>
+</tr>
+<tr>
+<td>下個月到期</td>
+<td><div class="triad"><div class="thai">สัญญาหมดอายุเดือนหน้าค่ะ</div><div class="roman">sǎn-yaa mòt aa-yú dʉan nâa khâ</div><div class="eng">The contract expires next month.</div></div></td>
+<td>租屋續約前。</td>
+</tr>
+<tr>
+<td>續約</td>
+<td><div class="triad"><div class="thai">ต่ออายุสัญญาได้ไหมคะ</div><div class="roman">dtɔ̀ɔ aa-yú sǎn-yaa dâai mái khá</div><div class="eng">Can I renew the contract?</div></div></td>
+<td>問房東或 agent。</td>
+</tr>
+<tr>
+<td>簽證續期</td>
+<td><div class="triad"><div class="thai">ต้องต่ออายุวีซ่าค่ะ</div><div class="roman">dtɔ̂ng dtɔ̀ɔ aa-yú wii-sâa khâ</div><div class="eng">I have to renew my visa.</div></div></td>
+<td>外國人在泰國生活很實用。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Number Units</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Value</th>
+<th>Money Example</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><div class="triad"><div class="thai">สิบ</div><div class="roman">sìp</div><div class="eng">ten</div></div></td><td>10</td><td><div class="triad"><div class="thai">สิบบาท</div><div class="roman">sìp bàat</div><div class="eng">10 baht</div></div></td></tr>
+<tr><td><div class="triad"><div class="thai">ร้อย</div><div class="roman">rɔ́ɔi</div><div class="eng">hundred</div></div></td><td>100</td><td><div class="triad"><div class="thai">สองร้อยบาท</div><div class="roman">sɔ̌ɔng rɔ́ɔi bàat</div><div class="eng">200 baht</div></div></td></tr>
+<tr><td><div class="triad"><div class="thai">พัน</div><div class="roman">phan</div><div class="eng">thousand</div></div></td><td>1,000</td><td><div class="triad"><div class="thai">สามพันบาท</div><div class="roman">sǎam phan bàat</div><div class="eng">3,000 baht</div></div></td></tr>
+<tr><td><div class="triad"><div class="thai">หมื่น</div><div class="roman">mʉ̀ʉn</div><div class="eng">ten thousand</div></div></td><td>10,000</td><td><div class="triad"><div class="thai">หนึ่งหมื่นบาท</div><div class="roman">nʉ̀ng mʉ̀ʉn bàat</div><div class="eng">10,000 baht</div></div></td></tr>
+<tr><td><div class="triad"><div class="thai">แสน</div><div class="roman">sɛ̌ɛn</div><div class="eng">hundred thousand</div></div></td><td>100,000</td><td><div class="triad"><div class="thai">หนึ่งแสนบาท</div><div class="roman">nʉ̀ng sɛ̌ɛn bàat</div><div class="eng">100,000 baht</div></div></td></tr>
+<tr><td><div class="triad"><div class="thai">ล้าน</div><div class="roman">láan</div><div class="eng">million</div></div></td><td>1,000,000</td><td><div class="triad"><div class="thai">หนึ่งล้านบาท</div><div class="roman">nʉ̀ng láan bàat</div><div class="eng">1,000,000 baht</div></div></td></tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Synonyms｜同義詞 / 近義詞補充</h3>
+<div class="tip blue">
+<strong>學習方式：</strong>
+      近義詞不是完全一樣。這裡會用「語氣、正式度、常用場合」區分，並且每個都給例句。
+    </div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Meaning</th>
+<th>Words</th>
+<th>Example A</th>
+<th>Example B</th>
+<th>Usage Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我覺得</td>
+<td>
+<div class="triad"><div class="thai">ฉันคิดว่า</div><div class="roman">chǎn khít wâa</div><div class="eng">I think that</div></div>
+<div class="triad"><div class="thai">ฉันว่า</div><div class="roman">chǎn wâa</div><div class="eng">I feel / I think</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันคิดว่าภาษาไทยสนุกค่ะ</div><div class="roman">chǎn khít wâa phaa-sǎa thai sà-nùk khâ</div><div class="eng">I think Thai is fun.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันว่าร้านนี้อร่อยค่ะ</div><div class="roman">chǎn wâa ráan níi à-rɔ̀i khâ</div><div class="eng">I think this restaurant is delicious.</div></div></td>
+<td><span class="thai">ฉันคิดว่า</span> 較完整；<span class="thai">ฉันว่า</span> 更口語。</td>
+</tr>
+<tr>
+<td>真的嗎？</td>
+<td>
+<div class="triad"><div class="thai">หรือคะ</div><div class="roman">rʉ̌ʉ khá</div><div class="eng">Really? Is that so?</div></div>
+<div class="triad"><div class="thai">จริงเหรอคะ</div><div class="roman">jing rʉ̌ə khá</div><div class="eng">Really?</div></div>
+</td>
+<td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าไม่แพงค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa mâi phɛɛng khâ</div><div class="eng">Really? I think it’s not expensive.</div></div></td>
+<td><div class="triad"><div class="thai">จริงเหรอคะ ฉันไม่รู้เลยค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn mâi rúu ləəy khâ</div><div class="eng">Really? I didn’t know at all.</div></div></td>
+<td><span class="thai">จริงเหรอ</span> 比較口語自然。</td>
+</tr>
+<tr>
+<td>不太</td>
+<td>
+<div class="triad"><div class="thai">ไม่ค่อย...</div><div class="roman">mâi khɔ̂i...</div><div class="eng">not very...</div></div>
+<div class="triad"><div class="thai">ไม่...เท่าไร</div><div class="roman">mâi...thâo-rai</div><div class="eng">not that...</div></div>
+</td>
+<td><div class="triad"><div class="thai">ไม่ค่อยหิวค่ะ</div><div class="roman">mâi khɔ̂i hǐw khâ</div><div class="eng">I’m not very hungry.</div></div></td>
+<td><div class="triad"><div class="thai">ไม่อร่อยเท่าไรค่ะ</div><div class="roman">mâi à-rɔ̀i thâo-rai khâ</div><div class="eng">It’s not that delicious.</div></div></td>
+<td>兩個都常用；<span class="thai">ไม่...เท่าไร</span> 評價食物/價格時很自然。</td>
+</tr>
+<tr>
+<td>太……了</td>
+<td>
+<div class="triad"><div class="thai">...เกินไป</div><div class="roman">...gəən-bpai</div><div class="eng">too...</div></div>
+<div class="triad"><div class="thai">...ไปหน่อย</div><div class="roman">...bpai nɔ̀i</div><div class="eng">a little too...</div></div>
+</td>
+<td><div class="triad"><div class="thai">ห้องนี้มืดเกินไปค่ะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ</div><div class="eng">This room is too dark.</div></div></td>
+<td><div class="triad"><div class="thai">ราคานี้แพงไปหน่อยค่ะ</div><div class="roman">raa-khaa níi phɛɛng bpai nɔ̀i khâ</div><div class="eng">This price is a little too expensive.</div></div></td>
+<td><span class="thai">ไปหน่อย</span> 比 <span class="thai">เกินไป</span> 更柔和。</td>
+</tr>
+<tr>
+<td>合約到期</td>
+<td>
+<div class="triad"><div class="thai">หมดอายุ</div><div class="roman">mòt aa-yú</div><div class="eng">expire</div></div>
+<div class="triad"><div class="thai">ครบ</div><div class="roman">khróp</div><div class="eng">complete / reach the end</div></div>
+</td>
+<td><div class="triad"><div class="thai">สัญญาหมดอายุเดือนหน้าค่ะ</div><div class="roman">sǎn-yaa mòt aa-yú dʉan nâa khâ</div><div class="eng">The contract expires next month.</div></div></td>
+<td><div class="triad"><div class="thai">สัญญาครบเดือนหน้าค่ะ</div><div class="roman">sǎn-yaa khróp dʉan nâa khâ</div><div class="eng">The contract ends next month.</div></div></td>
+<td><span class="thai">หมดอายุ</span> 是有效期到期；<span class="thai">ครบ</span> 租屋口語常聽。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Opposites｜反義詞大量例句</h3>
+<div class="tip orange">
+<strong>重點：</strong>
+      反義詞不要只背 pair。每一組都要能放進不同生活場景：看房、交通、吃飯、聊天、情緒、學習、購物。
+    </div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Thai / Romanization / English</th>
+<th>Example for A</th>
+<th>Example for B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高 / 矮</td>
+<td><div class="triad"><div class="thai">สูง / เตี้ย</div><div class="roman">sǔung / dtîa</div><div class="eng">tall, high / short in height</div></div></td>
+<td><div class="triad"><div class="thai">คอนโดนี้สูงมากค่ะ</div><div class="roman">khɔɔn-doo níi sǔung mâak khâ</div><div class="eng">This condo is very tall.</div></div></td>
+<td><div class="triad"><div class="thai">โต๊ะนี้เตี้ยไปหน่อยค่ะ</div><div class="roman">dtó níi dtîa bpai nɔ̀i khâ</div><div class="eng">This table is a little too low.</div></div></td>
+</tr>
+<tr>
+<td>小 / 大</td>
+<td><div class="triad"><div class="thai">เล็ก / ใหญ่</div><div class="roman">lék / yài</div><div class="eng">small / big</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนี้เล็กแต่สะอาดค่ะ</div><div class="roman">hɔ̂ng níi lék dtɛ̀ɛ sà-àat khâ</div><div class="eng">This room is small but clean.</div></div></td>
+<td><div class="triad"><div class="thai">ห้างนี้ใหญ่มาก เดินเหนื่อยค่ะ</div><div class="roman">hâang níi yài mâak, dəən nʉ̀ai khâ</div><div class="eng">This mall is very big. Walking is tiring.</div></div></td>
+</tr>
+<tr>
+<td>近 / 遠</td>
+<td><div class="triad"><div class="thai">ใกล้ / ไกล</div><div class="roman">glâi / glai</div><div class="eng">near / far</div></div></td>
+<td><div class="triad"><div class="thai">คอนโดนี้ใกล้บีทีเอสค่ะ</div><div class="roman">khɔɔn-doo níi glâi BTS khâ</div><div class="eng">This condo is near the BTS.</div></div></td>
+<td><div class="triad"><div class="thai">ร้านนี้ไกลจากบ้านฉันค่ะ</div><div class="roman">ráan níi glai jàak bâan chǎn khâ</div><div class="eng">This restaurant is far from my home.</div></div></td>
+</tr>
+<tr>
+<td>快 / 慢</td>
+<td><div class="triad"><div class="thai">เร็ว / ช้า</div><div class="roman">rew / cháa</div><div class="eng">fast / slow, late</div></div></td>
+<td><div class="triad"><div class="thai">บีทีเอสเร็วมากค่ะ</div><div class="roman">BTS rew mâak khâ</div><div class="eng">The BTS is very fast.</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้รถเมล์ช้ามากค่ะ</div><div class="roman">wan-níi rót-mee cháa mâak khâ</div><div class="eng">The bus is very slow today.</div></div></td>
+</tr>
+<tr>
+<td>輕/小聲 / 重/大聲/強</td>
+<td><div class="triad"><div class="thai">เบา / หนัก / ดัง / แรง</div><div class="roman">bao / nàk / dang / rɛɛng</div><div class="eng">light, soft / heavy / loud / strong</div></div></td>
+<td><div class="triad"><div class="thai">กระเป๋าใบนี้เบาค่ะ</div><div class="roman">grà-bpǎo bai níi bao khâ</div><div class="eng">This bag is light.</div></div></td>
+<td><div class="triad"><div class="thai">แอร์แรงเกินไปค่ะ</div><div class="roman">ɛɛ rɛɛng gəən-bpai khâ</div><div class="eng">The air conditioner is too strong.</div></div></td>
+</tr>
+<tr>
+<td>多 / 少</td>
+<td><div class="triad"><div class="thai">มาก / น้อย</div><div class="roman">mâak / nɔ́ɔi</div><div class="eng">much, many, very / little, few</div></div></td>
+<td><div class="triad"><div class="thai">คนเยอะมากค่ะ</div><div class="roman">khon yə́ mâak khâ</div><div class="eng">There are a lot of people.</div></div></td>
+<td><div class="triad"><div class="thai">ขอน้ำตาลน้อยค่ะ</div><div class="roman">khɔ̌ɔ nám-dtaan nɔ́ɔi khâ</div><div class="eng">Less sugar, please.</div></div></td>
+</tr>
+<tr>
+<td>味道組 / 淡</td>
+<td><div class="triad"><div class="thai">เปรี้ยว / หวาน / เค็ม / เผ็ด / ขม / จืด</div><div class="roman">bprîao / wǎan / khem / phèt / khǒm / jʉ̀ʉt</div><div class="eng">sour / sweet / salty / spicy / bitter / bland</div></div></td>
+<td><div class="triad"><div class="thai">ต้มยำร้านนี้เปรี้ยวเผ็ด อร่อยมากค่ะ</div><div class="roman">dtôm-yam ráan níi bprîao phèt, à-rɔ̀i mâak khâ</div><div class="eng">This shop’s tom yum is sour and spicy, very delicious.</div></div></td>
+<td><div class="triad"><div class="thai">ซุปนี้จืดไปหน่อยค่ะ</div><div class="roman">súp níi jʉ̀ʉt bpai nɔ̀i khâ</div><div class="eng">This soup is a little too bland.</div></div></td>
+</tr>
+<tr>
+<td>簡單 / 難</td>
+<td><div class="triad"><div class="thai">ง่าย / ยาก</div><div class="roman">ngâai / yâak</div><div class="eng">easy / difficult</div></div></td>
+<td><div class="triad"><div class="thai">บทนี้ง่ายกว่าบทที่แล้วค่ะ</div><div class="roman">bòt níi ngâai gwàa bòt thîi lɛ́ɛw khâ</div><div class="eng">This lesson is easier than the previous lesson.</div></div></td>
+<td><div class="triad"><div class="thai">เสียงวรรณยุกต์ยากที่สุดค่ะ</div><div class="roman">sǐang wan-ná-yúk yâak thîi-sùt khâ</div><div class="eng">Tones are the most difficult.</div></div></td>
+</tr>
+<tr>
+<td>勤勞 / 懶惰</td>
+<td><div class="triad"><div class="thai">ขยัน / ขี้เกียจ</div><div class="roman">khà-yǎn / khîi-gìat</div><div class="eng">hardworking / lazy</div></div></td>
+<td><div class="triad"><div class="thai">เธอขยันเรียนภาษาไทยมากค่ะ</div><div class="roman">thəə khà-yǎn riian phaa-sǎa thai mâak khâ</div><div class="eng">She studies Thai very diligently.</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ฉันขี้เกียจทำงานบ้านค่ะ</div><div class="roman">wan-níi chǎn khîi-gìat tham-ngaan-bâan khâ</div><div class="eng">Today I’m too lazy to do housework.</div></div></td>
+</tr>
+<tr>
+<td>乾淨 / 髒</td>
+<td><div class="triad"><div class="thai">สะอาด / สกปรก</div><div class="roman">sà-àat / sòk-gà-bpròk</div><div class="eng">clean / dirty</div></div></td>
+<td><div class="triad"><div class="thai">ห้องน้ำสะอาดมากค่ะ</div><div class="roman">hɔ̂ng-náam sà-àat mâak khâ</div><div class="eng">The bathroom is very clean.</div></div></td>
+<td><div class="triad"><div class="thai">พื้นสกปรกนิดหน่อยค่ะ</div><div class="roman">phʉ́ʉn sòk-gà-bpròk nít-nɔ̀i khâ</div><div class="eng">The floor is a little dirty.</div></div></td>
+</tr>
+<tr>
+<td>熱 / 涼 / 冷 / 溫</td>
+<td><div class="triad"><div class="thai">ร้อน / เย็น / หนาว / อุ่น</div><div class="roman">rɔ́ɔn / yen / nǎao / ùn</div><div class="eng">hot / cool or cold drink / cold weather / warm</div></div></td>
+<td><div class="triad"><div class="thai">กาแฟร้อนแก้วหนึ่งค่ะ</div><div class="roman">gaa-fɛɛ rɔ́ɔn gɛ̂ɛw nʉ̀ng khâ</div><div class="eng">One hot coffee, please.</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ห้องเรียนหนาวมากค่ะ</div><div class="roman">wan-níi hɔ̂ng-riian nǎao mâak khâ</div><div class="eng">The classroom is very cold today.</div></div></td>
+</tr>
+<tr>
+<td>醒 / 睡著 / 起身</td>
+<td><div class="triad"><div class="thai">ตื่น / หลับ / ลุก</div><div class="roman">dtʉ̀ʉn / làp / lúk</div><div class="eng">wake up / sleep, fall asleep / get up physically</div></div></td>
+<td><div class="triad"><div class="thai">ฉันตื่นเจ็ดโมงเช้าค่ะ</div><div class="roman">chǎn dtʉ̀ʉn jèt moong cháo khâ</div><div class="eng">I wake up at 7 a.m.</div></div></td>
+<td><div class="triad"><div class="thai">ตื่นแล้วแต่ยังไม่ลุกค่ะ</div><div class="roman">dtʉ̀ʉn lɛ́ɛw dtɛ̀ɛ yang mâi lúk khâ</div><div class="eng">I’m awake but haven’t gotten up yet.</div></div></td>
+</tr>
+<tr>
+<td>貴 / 便宜 / 正確 / 錯</td>
+<td><div class="triad"><div class="thai">แพง / ถูก / ผิด</div><div class="roman">phɛɛng / thùuk / phìt</div><div class="eng">expensive / cheap or correct / wrong</div></div></td>
+<td><div class="triad"><div class="thai">ชุดแต่งงานแพงมากค่ะ</div><div class="roman">chút-dtɛ̀ng-ngaan phɛɛng mâak khâ</div><div class="eng">The wedding dress is very expensive.</div></div></td>
+<td><div class="triad"><div class="thai">คำตอบนี้ถูก แต่คำตอบนั้นผิดค่ะ</div><div class="roman">kham-dtɔ̀ɔp níi thùuk, dtɛ̀ɛ kham-dtɔ̀ɔp nán phìt khâ</div><div class="eng">This answer is correct, but that answer is wrong.</div></div></td>
+</tr>
+<tr>
+<td>借 / 還</td>
+<td><div class="triad"><div class="thai">ยืม / คืน</div><div class="roman">yʉʉm / khʉʉn</div><div class="eng">borrow / return</div></div></td>
+<td><div class="triad"><div class="thai">ขอยืมโทรศัพท์หน่อยได้ไหมคะ</div><div class="roman">khɔ̌ɔ yʉʉm thoo-rá-sàp nɔ̀i dâai mái khá</div><div class="eng">Can I borrow your phone?</div></div></td>
+<td><div class="triad"><div class="thai">พรุ่งนี้ฉันจะคืนหนังสือค่ะ</div><div class="roman">phrûng-níi chǎn jà khʉʉn nǎng-sʉ̌ʉ khâ</div><div class="eng">Tomorrow I will return the book.</div></div></td>
+</tr>
+<tr>
+<td>上 / 下</td>
+<td><div class="triad"><div class="thai">ขึ้น / ลง</div><div class="roman">khʉ̂n / long</div><div class="eng">go up, get on / go down, get off</div></div></td>
+<td><div class="triad"><div class="thai">ขึ้นบีทีเอสที่สถานีโพธิ์นิมิตรค่ะ</div><div class="roman">khʉ̂n BTS thîi sà-thǎa-nii phoo-ní-mít khâ</div><div class="eng">Get on the BTS at Pho Nimit station.</div></div></td>
+<td><div class="triad"><div class="thai">ลงที่สถานีสยามค่ะ</div><div class="roman">long thîi sà-thǎa-nii sà-yǎam khâ</div><div class="eng">Get off at Siam station.</div></div></td>
+</tr>
+<tr>
+<td>去 / 來</td>
+<td><div class="triad"><div class="thai">ไป / มา</div><div class="roman">bpai / maa</div><div class="eng">go / come</div></div></td>
+<td><div class="triad"><div class="thai">ฉันไปโรงเรียนตอนเช้าค่ะ</div><div class="roman">chǎn bpai roong-riian dtɔɔn cháo khâ</div><div class="eng">I go to school in the morning.</div></div></td>
+<td><div class="triad"><div class="thai">เพื่อนมาหาฉันที่คอนโดค่ะ</div><div class="roman">phʉ̂an maa hǎa chǎn thîi khɔɔn-doo khâ</div><div class="eng">My friend came to see me at the condo.</div></div></td>
+</tr>
+<tr>
+<td>暗 / 亮</td>
+<td><div class="triad"><div class="thai">มืด / สว่าง</div><div class="roman">mʉ̂ʉt / sà-wàang</div><div class="eng">dark / bright</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนี้มืดเกินไปค่ะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ</div><div class="eng">This room is too dark.</div></div></td>
+<td><div class="triad"><div class="thai">ห้องนี้สว่างและน่าอยู่ค่ะ</div><div class="roman">hɔ̂ng níi sà-wàang lɛ́ nâa-yùu khâ</div><div class="eng">This room is bright and nice to live in.</div></div></td>
+</tr>
+<tr>
+<td>餓 / 飽</td>
+<td><div class="triad"><div class="thai">หิว / อิ่ม</div><div class="roman">hǐw / ìm</div><div class="eng">hungry / full</div></div></td>
+<td><div class="triad"><div class="thai">ฉันหิวมาก อยากกินข้าวค่ะ</div><div class="roman">chǎn hǐw mâak, yàak gin khâaw khâ</div><div class="eng">I’m very hungry. I want to eat.</div></div></td>
+<td><div class="triad"><div class="thai">อิ่มแล้วค่ะ กินไม่ไหวแล้ว</div><div class="roman">ìm lɛ́ɛw khâ, gin mâi wǎi lɛ́ɛw</div><div class="eng">I’m full already. I can’t eat anymore.</div></div></td>
+</tr>
+<tr>
+<td>帥/美 / 醜</td>
+<td><div class="triad"><div class="thai">หล่อ / สวย / ขี้เหร่</div><div class="roman">lɔ̀ɔ / sǔai / khîi-rèe</div><div class="eng">handsome / beautiful / ugly</div></div></td>
+<td><div class="triad"><div class="thai">แฟนเธอหล่อมากค่ะ</div><div class="roman">fɛɛn thəə lɔ̀ɔ mâak khâ</div><div class="eng">Her boyfriend is very handsome.</div></div></td>
+<td><div class="triad"><div class="thai">คำนี้แรงไป อย่าพูดว่าเขาขี้เหร่ค่ะ</div><div class="roman">kham níi rɛɛng bpai, yàa phûut wâa khǎo khîi-rèe khâ</div><div class="eng">This word is too harsh. Don’t say that they are ugly.</div></div></td>
+</tr>
+<tr>
+<td>有趣 / 無聊</td>
+<td><div class="triad"><div class="thai">สนุก / เบื่อ</div><div class="roman">sà-nùk / bʉ̀a</div><div class="eng">fun / bored</div></div></td>
+<td><div class="triad"><div class="thai">เรียนกับครูคนนี้สนุกมากค่ะ</div><div class="roman">riian gàp khruu khon níi sà-nùk mâak khâ</div><div class="eng">Studying with this teacher is very fun.</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ฉันเบื่อ ไม่อยากออกไปไหนค่ะ</div><div class="roman">wan-níi chǎn bʉ̀a, mâi yàak ɔ̀ɔk bpai nǎi khâ</div><div class="eng">Today I’m bored. I don’t want to go anywhere.</div></div></td>
+</tr>
+<tr>
+<td>開心 / 難過</td>
+<td><div class="triad"><div class="thai">ดีใจ / เสียใจ</div><div class="roman">dii-jai / sǐa-jai</div><div class="eng">glad, happy / sad, sorry</div></div></td>
+<td><div class="triad"><div class="thai">ดีใจที่ได้เจอคุณค่ะ</div><div class="roman">dii-jai thîi dâai jəə khun khâ</div><div class="eng">I’m glad to meet you.</div></div></td>
+<td><div class="triad"><div class="thai">เสียใจที่ไปไม่ได้ค่ะ</div><div class="roman">sǐa-jai thîi bpai mâi dâai khâ</div><div class="eng">I’m sorry that I can’t go.</div></div></td>
+</tr>
+<tr>
+<td>好 / 糟</td>
+<td><div class="triad"><div class="thai">ดี / แย่</div><div class="roman">dii / yɛ̂ɛ</div><div class="eng">good / bad, terrible</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้อากาศดีค่ะ</div><div class="roman">wan-níi aa-gàat dii khâ</div><div class="eng">The weather is good today.</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้รถติดแย่มากค่ะ</div><div class="roman">wan-níi rót dtìt yɛ̂ɛ mâak khâ</div><div class="eng">The traffic is terrible today.</div></div></td>
+</tr>
+<tr>
+<td>聰明 / 笨</td>
+<td><div class="triad"><div class="thai">ฉลาด / โง่</div><div class="roman">chà-làat / ngôo</div><div class="eng">smart / stupid</div></div></td>
+<td><div class="triad"><div class="thai">เด็กคนนี้ฉลาดมากค่ะ</div><div class="roman">dèk khon níi chà-làat mâak khâ</div><div class="eng">This child is very smart.</div></div></td>
+<td><div class="triad"><div class="thai">คำว่าโง่แรงมาก อย่าใช้กับคนอื่นค่ะ</div><div class="roman">kham wâa ngôo rɛɛng mâak, yàa chái gàp khon ʉ̀ʉn khâ</div><div class="eng">The word stupid is very harsh. Don’t use it with others.</div></div></td>
+</tr>
+<tr>
+<td>冷靜 / 急躁</td>
+<td><div class="triad"><div class="thai">ใจเย็น / ใจร้อน</div><div class="roman">jai-yen / jai-rɔ́ɔn</div><div class="eng">calm / impatient, hot-headed</div></div></td>
+<td><div class="triad"><div class="thai">ครูคนนี้ใจเย็นมากค่ะ</div><div class="roman">khruu khon níi jai-yen mâak khâ</div><div class="eng">This teacher is very patient and calm.</div></div></td>
+<td><div class="triad"><div class="thai">เวลาหิว ฉันใจร้อนนิดหน่อยค่ะ</div><div class="roman">wee-laa hǐw, chǎn jai-rɔ́ɔn nít-nɔ̀i khâ</div><div class="eng">When I’m hungry, I get a little impatient.</div></div></td>
+</tr>
+<tr>
+<td>開 / 關</td>
+<td><div class="triad"><div class="thai">เปิด / ปิด</div><div class="roman">bpə̀ət / bpìt</div><div class="eng">open, turn on / close, turn off</div></div></td>
+<td><div class="triad"><div class="thai">เปิดไฟหน่อยได้ไหมคะ</div><div class="roman">bpə̀ət fai nɔ̀i dâai mái khá</div><div class="eng">Could you turn on the light?</div></div></td>
+<td><div class="triad"><div class="thai">ปิดแอร์ก่อนออกจากห้องนะคะ</div><div class="roman">bpìt ɛɛ gɔ̀ɔn ɔ̀ɔk jàak hɔ̂ng ná khá</div><div class="eng">Turn off the air conditioner before leaving the room.</div></div></td>
+</tr>
+<tr>
+<td>第一個 / 最後一個</td>
+<td><div class="triad"><div class="thai">คนแรก / อันแรก / ครั้งแรก / คนสุดท้าย / อันสุดท้าย / ครั้งสุดท้าย</div><div class="roman">khon rɛ̂ɛk / an rɛ̂ɛk / khráng rɛ̂ɛk / khon sùt-tháai / an sùt-tháai / khráng sùt-tháai</div><div class="eng">first person / first item / first time / last person / last item / last time</div></div></td>
+<td><div class="triad"><div class="thai">นี่เป็นครั้งแรกที่ฉันมาไทยค่ะ</div><div class="roman">nîi bpen khráng rɛ̂ɛk thîi chǎn maa thai khâ</div><div class="eng">This is the first time I came to Thailand.</div></div></td>
+<td><div class="triad"><div class="thai">ครั้งสุดท้ายที่มาไทย ฉันอยู่สองเดือนค่ะ</div><div class="roman">khráng sùt-tháai thîi maa thai, chǎn yùu sɔ̌ɔng dʉan khâ</div><div class="eng">The last time I came to Thailand, I stayed for two months.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div></section>
+<section class="tab-content" id="structures">
+<h2>Sentence Structures</h2>
+<h3>1. Soft statement</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Noun + Adjective + นะคะ</div>
+<div class="roman">Noun + Adjective + ná khá</div>
+<div class="eng">Noun is adjective, you know.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Example</th>
+<th>Additional Variations</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div></td>
+<td>
+<div class="triad"><div class="thai">กรุงเทพฯ รถติดนะคะ</div><div class="roman">grung-thêep rót dtìt ná khá</div><div class="eng">Bangkok has heavy traffic, you know.</div></div>
+<div class="triad"><div class="thai">ร้านนี้อร่อยนะคะ</div><div class="roman">ráan níi à-rɔ̀i ná khá</div><div class="eng">This restaurant is good, you know.</div></div>
+<div class="triad"><div class="thai">ห้องนี้มืดนะคะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt ná khá</div><div class="eng">This room is dark, you know.</div></div>
+</td>
+<td>不是問句，是帶提醒/共感的陳述。</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Soft disagreement</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">หรือคะ / จริงเหรอคะ + ฉันคิดว่า / ฉันว่า + Sentence</div>
+<div class="roman">rʉ̌ʉ khá / jing rʉ̌ə khá + chǎn khít wâa / chǎn wâa + Sentence</div>
+<div class="eng">Really? I think / I feel that...</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Sentence</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不同意「太貴」</td>
+<td><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่แพงเท่าไรค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi phɛɛng thâo-rai khâ</div><div class="eng">Really? I think it’s not that expensive.</div></div></td>
+<td>買東西、看房時好用。</td>
+</tr>
+<tr>
+<td>不同意「不好吃」</td>
+<td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าอร่อยนะคะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa à-rɔ̀i ná khá</div><div class="eng">Really? I think it’s delicious.</div></div></td>
+<td>保留禮貌，不直接反駁。</td>
+</tr>
+<tr>
+<td>不同意「太遠」</td>
+<td><div class="triad"><div class="thai">ฉันว่าไม่ค่อยไกลค่ะ เดินได้ค่ะ</div><div class="roman">chǎn wâa mâi khɔ̂i glai khâ, dəən dâai khâ</div><div class="eng">I think it’s not very far. We can walk.</div></div></td>
+<td>曼谷交通/約朋友見面。</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Degree answer</h3>
+<div class="pattern">
+<span class="label textbook">Textbook-based</span>
+<div class="triad">
+<div class="thai">Noun + Adjective + ไหมคะ</div>
+<div class="roman">Noun + Adjective + mái khá</div>
+<div class="eng">Is noun adjective?</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Natural Answers</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ภาษาไทยยากไหมคะ</div><div class="roman">phaa-sǎa thai yâak mái khá</div><div class="eng">Is Thai difficult?</div></div></td>
+<td>
+<div class="triad"><div class="thai">ไม่ยากเลยค่ะ</div><div class="roman">mâi yâak ləəy khâ</div><div class="eng">Not difficult at all.</div></div>
+<div class="triad"><div class="thai">ยากนิดหน่อยค่ะ</div><div class="roman">yâak nít-nɔ̀i khâ</div><div class="eng">A little difficult.</div></div>
+<div class="triad"><div class="thai">เสียงยากเกินไปค่ะ</div><div class="roman">sǐang yâak gəən-bpai khâ</div><div class="eng">The tones are too difficult.</div></div>
+</td>
+<td>練習把程度副詞放進真實回答。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="street">
+<h2>Textbook vs Street Thai</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Textbook / Polite</th>
+<th>Street / Local Bangkok</th>
+<th>小撇步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我覺得</td>
+<td><div class="triad"><div class="thai">ดิฉันคิดว่า...</div><div class="roman">dì-chǎn khít wâa...</div><div class="eng">I think that...</div></div></td>
+<td><div class="triad"><div class="thai">ฉันว่า...</div><div class="roman">chǎn wâa...</div><div class="eng">I feel / I think...</div></div></td>
+<td>和朋友聊天用 <span class="thai">ฉันว่า</span> 更自然。</td>
+</tr>
+<tr>
+<td>柔和不同意</td>
+<td><div class="triad"><div class="thai">หรือคะ ฉันคิดว่าไม่แพงหรอกค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn khít wâa mâi phɛɛng rɔ̀ɔk khâ</div><div class="eng">Really? I think it’s not expensive.</div></div></td>
+<td><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่แพงเท่าไรค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi phɛɛng thâo-rai khâ</div><div class="eng">Really? I feel it’s not that expensive.</div></div></td>
+<td>口語中 <span class="thai">ไม่...เท่าไร</span> 很自然。</td>
+</tr>
+<tr>
+<td>太貴了</td>
+<td><div class="triad"><div class="thai">แพงเกินไปค่ะ</div><div class="roman">phɛɛng gəən-bpai khâ</div><div class="eng">It’s too expensive.</div></div></td>
+<td><div class="triad"><div class="thai">แพงไปหน่อยค่ะ</div><div class="roman">phɛɛng bpai nɔ̀i khâ</div><div class="eng">It’s a little too expensive.</div></div></td>
+<td>買東西或談房租時，<span class="thai">ไปหน่อย</span> 比較不衝。</td>
+</tr>
+<tr>
+<td>押金多少</td>
+<td><div class="triad"><div class="thai">ค่ามัดจำเท่าไรคะ</div><div class="roman">khâa-mát-jam thâo-rai khá</div><div class="eng">How much is the deposit?</div></div></td>
+<td><div class="triad"><div class="thai">ต้องวางมัดจำเท่าไรคะ</div><div class="roman">dtɔ̂ng waang mát-jam thâo-rai khá</div><div class="eng">How much deposit do I need to put down?</div></div></td>
+<td>租屋現場常聽 <span class="thai">วางมัดจำ</span>。</td>
+</tr>
+<tr>
+<td>合約到期</td>
+<td><div class="triad"><div class="thai">สัญญาหมดอายุเมื่อไรคะ</div><div class="roman">sǎn-yaa mòt aa-yú mʉ̂a-rai khá</div><div class="eng">When does the contract expire?</div></div></td>
+<td><div class="triad"><div class="thai">สัญญาครบเมื่อไรคะ</div><div class="roman">sǎn-yaa khróp mʉ̂a-rai khá</div><div class="eng">When does the contract end?</div></div></td>
+<td><span class="thai">ครบ</span> 在租屋合約很常見。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="bangkok">
+<h2>Practical Usage Bank｜曼谷實戰句庫</h2>
+<h3>Renting in Bangkok</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問租金</td>
+<td><div class="triad"><div class="thai">ค่าเช่าเดือนละเท่าไรคะ</div><div class="roman">khâa-châo dʉan lá thâo-rai khá</div><div class="eng">How much is the rent per month?</div></div></td>
+<td>看房第一句。</td>
+</tr>
+<tr>
+<td>問水電</td>
+<td><div class="triad"><div class="thai">ค่าน้ำค่าไฟรวมไหมคะ</div><div class="roman">khâa náam khâa fai ruam mái khá</div><div class="eng">Are water and electricity included?</div></div></td>
+<td><span class="thai">รวม</span> = included。</td>
+</tr>
+<tr>
+<td>問押金</td>
+<td><div class="triad"><div class="thai">ต้องวางมัดจำเท่าไรคะ</div><div class="roman">dtɔ̂ng waang mát-jam thâo-rai khá</div><div class="eng">How much deposit do I need to put down?</div></div></td>
+<td>比單純問 <span class="thai">ค่ามัดจำเท่าไร</span> 更像租屋現場。</td>
+</tr>
+<tr>
+<td>覺得太暗</td>
+<td><div class="triad"><div class="thai">ห้องนี้มืดเกินไปค่ะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ</div><div class="eng">This room is too dark.</div></div></td>
+<td>看房評價。</td>
+</tr>
+</tbody>
+</table>
+<h3>Shopping / Food</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問價格</td>
+<td><div class="triad"><div class="thai">ราคาเท่าไรคะ</div><div class="roman">raa-khaa thâo-rai khá</div><div class="eng">How much is it?</div></div></td>
+<td>店面/市場都可用。</td>
+</tr>
+<tr>
+<td>有點貴</td>
+<td><div class="triad"><div class="thai">แพงไปหน่อยค่ะ</div><div class="roman">phɛɛng bpai nɔ̀i khâ</div><div class="eng">It’s a little too expensive.</div></div></td>
+<td>不會太直接。</td>
+</tr>
+<tr>
+<td>太甜</td>
+<td><div class="triad"><div class="thai">หวานเกินไปค่ะ</div><div class="roman">wǎan gəən-bpai khâ</div><div class="eng">It’s too sweet.</div></div></td>
+<td><span class="label review">Review</span> 點飲料甜度。</td>
+</tr>
+<tr>
+<td>不辣</td>
+<td><div class="triad"><div class="thai">ไม่เผ็ดเลยค่ะ</div><div class="roman">mâi phèt ləəy khâ</div><div class="eng">It’s not spicy at all.</div></div></td>
+<td>吃飯評價。</td>
+</tr>
+</tbody>
+</table>
+<h3>Conversation Reactions</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>同意天氣熱</td>
+<td><div class="triad"><div class="thai">ใช่ค่ะ ร้อนมากเลยค่ะ</div><div class="roman">châi khâ, rɔ́ɔn mâak ləəy khâ</div><div class="eng">Yes, it’s really hot.</div></div></td>
+<td>自然回應。</td>
+</tr>
+<tr>
+<td>不同意太貴</td>
+<td><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่แพงเท่าไรค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi phɛɛng thâo-rai khâ</div><div class="eng">Really? I think it’s not that expensive.</div></div></td>
+<td>柔和不同意。</td>
+</tr>
+<tr>
+<td>覺得還可以</td>
+<td><div class="triad"><div class="thai">ก็โอเคนะคะ</div><div class="roman">gɔ̂ɔ oo-khee ná khá</div><div class="eng">It’s okay, I think.</div></div></td>
+<td>口語高頻。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="dialogues">
+<h2>Real-life Dialogues｜真實場景對話</h2>
+<h3>1. 朋友聊天：泰國很熱吧？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ใช่ค่ะ กรุงเทพฯ ร้อนมากเลยค่ะ</div><div class="roman">châi khâ, grung-thêep rɔ́ɔn mâak ləəy khâ</div><div class="eng">Yes, Bangkok is really hot.</div></div></div>
+<div class="bubble a"><span class="speaker a">Thai Friend</span><div class="triad"><div class="thai">แต่ตอนเย็นไม่ค่อยร้อนนะคะ</div><div class="roman">dtɛ̀ɛ dtɔɔn yen mâi khɔ̂i rɔ́ɔn ná khá</div><div class="eng">But in the evening it’s not very hot, you know.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">จริงค่ะ ตอนเย็นอากาศดีค่ะ</div><div class="roman">jing khâ, dtɔɔn yen aa-gàat dii khâ</div><div class="eng">True. The weather is nice in the evening.</div></div></div>
+</div>
+<h3>2. 柔和不同意：泰文難不難？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Teacher</span><div class="triad"><div class="thai">ภาษาไทยยากนะคะ</div><div class="roman">phaa-sǎa thai yâak ná khá</div><div class="eng">Thai is difficult, you know.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่ยากมากค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi yâak mâak khâ</div><div class="eng">Really? I think it’s not very difficult.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">แต่เสียงวรรณยุกต์ยากนิดหน่อยค่ะ</div><div class="roman">dtɛ̀ɛ sǐang wan-ná-yúk yâak nít-nɔ̀i khâ</div><div class="eng">But the tones are a little difficult.</div></div></div>
+</div>
+<h3>3. 看房：房租、押金、水電費</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ค่าเช่าเดือนละเท่าไรคะ</div><div class="roman">khâa-châo dʉan lá thâo-rai khá</div><div class="eng">How much is the rent per month?</div></div></div>
+<div class="bubble a"><span class="speaker a">Agent</span><div class="triad"><div class="thai">เดือนละหนึ่งหมื่นสองพันบาทค่ะ</div><div class="roman">dʉan lá nʉ̀ng mʉ̀ʉn sɔ̌ɔng phan bàat khâ</div><div class="eng">12,000 baht per month.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ค่าน้ำค่าไฟรวมไหมคะ</div><div class="roman">khâa náam khâa fai ruam mái khá</div><div class="eng">Are water and electricity included?</div></div></div>
+<div class="bubble a"><span class="speaker a">Agent</span><div class="triad"><div class="thai">ไม่รวมค่ะ</div><div class="roman">mâi ruam khâ</div><div class="eng">Not included.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันว่าแพงไปหน่อยค่ะ</div><div class="roman">chǎn wâa phɛɛng bpai nɔ̀i khâ</div><div class="eng">I think it’s a little too expensive.</div></div></div>
+</div>
+<h3>4. 合約：簽約、到期、續約</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ขออ่านสัญญาก่อนเซ็นได้ไหมคะ</div><div class="roman">khɔ̌ɔ àan sǎn-yaa gɔ̀ɔn sen dâai mái khá</div><div class="eng">Can I read the contract before signing?</div></div></div>
+<div class="bubble a"><span class="speaker a">Agent</span><div class="triad"><div class="thai">ได้ค่ะ สัญญามีอายุหนึ่งปีค่ะ</div><div class="roman">dâai khâ, sǎn-yaa mii aa-yú nʉ̀ng bpii khâ</div><div class="eng">Yes. The contract is valid for one year.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ถ้าอยู่ต่อ ต่ออายุสัญญาได้ไหมคะ</div><div class="roman">thâa yùu dtɔ̀ɔ, dtɔ̀ɔ aa-yú sǎn-yaa dâai mái khá</div><div class="eng">If I stay longer, can I renew the contract?</div></div></div>
+<div class="bubble a"><span class="speaker a">Agent</span><div class="triad"><div class="thai">ได้ค่ะ คุยกันก่อนได้ค่ะ</div><div class="roman">dâai khâ, khui gan gɔ̀ɔn dâai khâ</div><div class="eng">Yes, we can discuss it first.</div></div></div>
+</div>
+<h3>5. 點飲料：甜度、太甜、不太甜</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ชาไทยหวานไหมคะ</div><div class="roman">chaa thai wǎan mái khá</div><div class="eng">Is Thai tea sweet?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">บางร้านหวานเกินไปค่ะ</div><div class="roman">baang ráan wǎan gəən-bpai khâ</div><div class="eng">Some shops make it too sweet.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">แล้วคุณสั่งยังไงคะ</div><div class="roman">lɛ́ɛw khun sàng yang-ngai khá</div><div class="eng">Then how do you order?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">สั่งหวานน้อยค่ะ</div><div class="roman">sàng wǎan nɔ́ɔi khâ</div><div class="eng">I order it less sweet.</div></div></div>
+</div>
+<h3>6. 借東西與還東西</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ขอยืมปากกาหน่อยได้ไหมคะ</div><div class="roman">khɔ̌ɔ yʉʉm bpàak-gaa nɔ̀i dâai mái khá</div><div class="eng">Can I borrow a pen?</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ได้ค่ะ แต่คืนพรุ่งนี้นะคะ</div><div class="roman">dâai khâ, dtɛ̀ɛ khʉʉn phrûng-níi ná khá</div><div class="eng">Sure, but please return it tomorrow.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ได้ค่ะ ขอบคุณค่ะ</div><div class="roman">dâai khâ, khɔ̀ɔp-khun khâ</div><div class="eng">Okay, thank you.</div></div></div>
+</div>
+</section>
+<section class="tab-content" id="mistakes">
+<h2>Common Mistakes &amp; Quick Review</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why It’s Wrong / Risky</th>
+<th>Better Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">把 นะคะ 當成ไหมคะ</div><div class="roman">ná khá vs mái khá</div><div class="eng">soft particle vs question particle</div></div></td>
+<td><span class="thai">นะคะ</span> 是柔和確認；<span class="thai">ไหมคะ</span> 才是 yes/no question。</td>
+<td>
+<div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div>
+<div class="triad"><div class="thai">เมืองไทยร้อนไหมคะ</div><div class="roman">mʉang-thai rɔ́ɔn mái khá</div><div class="eng">Is Thailand hot?</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">不同意時太直接</div><div class="roman">mâi châi</div><div class="eng">No / not true</div></div></td>
+<td>直接說 <span class="thai">ไม่ใช่</span> 有時很硬。可以先說 <span class="thai">จริงเหรอคะ</span>。</td>
+<td><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่ค่อยแพงค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi khɔ̂i phɛɛng khâ</div><div class="eng">Really? I think it’s not very expensive.</div></div></td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ถูก 的意思搞混</div><div class="roman">thùuk</div><div class="eng">cheap / correct</div></div></td>
+<td><span class="thai">ถูก</span> 可以是便宜，也可以是正確，要看上下文。</td>
+<td>
+<div class="triad"><div class="thai">ราคาถูกค่ะ</div><div class="roman">raa-khaa thùuk khâ</div><div class="eng">The price is cheap.</div></div>
+<div class="triad"><div class="thai">คำตอบถูกค่ะ</div><div class="roman">kham-dtɔ̀ɔp thùuk khâ</div><div class="eng">The answer is correct.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">แพงเกินไป 用太重</div><div class="roman">phɛɛng gəən-bpai</div><div class="eng">too expensive</div></div></td>
+<td><span class="thai">เกินไป</span> 比較直接、負面；談價格可用 <span class="thai">ไปหน่อย</span> 柔和。</td>
+<td>
+<div class="triad"><div class="thai">แพงไปหน่อยค่ะ</div><div class="roman">phɛɛng bpai nɔ̀i khâ</div><div class="eng">It’s a little too expensive.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ยืม / คืน 方向相反</div><div class="roman">yʉʉm / khʉʉn</div><div class="eng">borrow / return</div></div></td>
+<td><span class="thai">ยืม</span> 是借來；<span class="thai">คืน</span> 是還回去。</td>
+<td>
+<div class="triad"><div class="thai">ขอยืมหนังสือค่ะ</div><div class="roman">khɔ̌ɔ yʉʉm nǎng-sʉ̌ʉ khâ</div><div class="eng">I’d like to borrow the book.</div></div>
+<div class="triad"><div class="thai">พรุ่งนี้คืนหนังสือค่ะ</div><div class="roman">phrûng-níi khʉʉn nǎng-sʉ̌ʉ khâ</div><div class="eng">I’ll return the book tomorrow.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="tip red">
+<strong>本課最重要記憶點：</strong>
+<p>1. <span class="thai">เมืองไทยร้อนนะคะ</span> / <span class="roman">mʉang-thai rɔ́ɔn ná khá</span> / <span class="eng">Thailand is hot, you know.</span></p>
+<p>2. <span class="thai">จริงเหรอคะ ฉันว่าไม่ค่อยแพงค่ะ</span> / <span class="roman">jing rʉ̌ə khá, chǎn wâa mâi khɔ̂i phɛɛng khâ</span> / <span class="eng">Really? I think it’s not very expensive.</span></p>
+<p>3. <span class="thai">แพงไปหน่อยค่ะ</span> / <span class="roman">phɛɛng bpai nɔ̀i khâ</span> / <span class="eng">It’s a little too expensive.</span></p>
+<p>4. <span class="thai">ต้องวางมัดจำเท่าไรคะ</span> / <span class="roman">dtɔ̂ng waang mát-jam thâo-rai khá</span> / <span class="eng">How much deposit do I need to put down?</span></p>
+<p>5. <span class="thai">สัญญาหมดอายุเดือนหน้าค่ะ</span> / <span class="roman">sǎn-yaa mòt aa-yú dʉan nâa khâ</span> / <span class="eng">The contract expires next month.</span></p>
+</div>
+</section>
+<section class="tab-content" id="practice">
+<h2>Practice Questions</h2>
+<h3>A. Vocabulary Recall</h3>
+<details>
+<summary>1. price / deposit / contract</summary>
+<div class="triad"><div class="thai">ราคา / ค่ามัดจำ / สัญญา</div><div class="roman">raa-khaa / khâa-mát-jam / sǎn-yaa</div><div class="eng">price / deposit / contract</div></div>
+</details>
+<details>
+<summary>2. borrow / return</summary>
+<div class="triad"><div class="thai">ยืม / คืน</div><div class="roman">yʉʉm / khʉʉn</div><div class="eng">borrow / return</div></div>
+</details>
+<details>
+<summary>3. expire / renew</summary>
+<div class="triad"><div class="thai">หมดอายุ / ต่ออายุ</div><div class="roman">mòt aa-yú / dtɔ̀ɔ aa-yú</div><div class="eng">expire / renew</div></div>
+</details>
+<h3>B. Translation Practice</h3>
+<details>
+<summary>1. Thailand is hot, you know.</summary>
+<div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div>
+</details>
+<details>
+<summary>2. Really? I think it’s not that expensive.</summary>
+<div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่แพงเท่าไรค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi phɛɛng thâo-rai khâ</div><div class="eng">Really? I think it’s not that expensive.</div></div>
+</details>
+<details>
+<summary>3. How much deposit do I need to put down?</summary>
+<div class="triad"><div class="thai">ต้องวางมัดจำเท่าไรคะ</div><div class="roman">dtɔ̂ng waang mát-jam thâo-rai khá</div><div class="eng">How much deposit do I need to put down?</div></div>
+</details>
+<details>
+<summary>4. This room is too dark.</summary>
+<div class="triad"><div class="thai">ห้องนี้มืดเกินไปค่ะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ</div><div class="eng">This room is too dark.</div></div>
+</details>
+<details>
+<summary>5. Can I renew the contract?</summary>
+<div class="triad"><div class="thai">ต่ออายุสัญญาได้ไหมคะ</div><div class="roman">dtɔ̀ɔ aa-yú sǎn-yaa dâai mái khá</div><div class="eng">Can I renew the contract?</div></div>
+</details>
+<h3>C. Opposite Practice</h3>
+<details>
+<summary>1. ใกล้ / glâi / near 的相反詞是？請造句。</summary>
+<div class="triad"><div class="thai">ไกล</div><div class="roman">glai</div><div class="eng">far</div></div>
+<div class="triad"><div class="thai">บ้านฉันไกลจากโรงเรียนค่ะ</div><div class="roman">bâan chǎn glai jàak roong-riian khâ</div><div class="eng">My home is far from school.</div></div>
+</details>
+<details>
+<summary>2. แพง / phɛɛng / expensive 的相反詞是？請造句。</summary>
+<div class="triad"><div class="thai">ถูก</div><div class="roman">thùuk</div><div class="eng">cheap / correct</div></div>
+<div class="triad"><div class="thai">ร้านนี้ราคาถูกค่ะ</div><div class="roman">ráan níi raa-khaa thùuk khâ</div><div class="eng">This shop is cheap.</div></div>
+</details>
+<details>
+<summary>3. มืด / mʉ̂ʉt / dark 的相反詞是？請造句。</summary>
+<div class="triad"><div class="thai">สว่าง</div><div class="roman">sà-wàang</div><div class="eng">bright</div></div>
+<div class="triad"><div class="thai">คาเฟ่นี้สว่างและสวยค่ะ</div><div class="roman">gaa-fɛɛ níi sà-wàang lɛ́ sǔai khâ</div><div class="eng">This café is bright and beautiful.</div></div>
+</details>
+<h3>D. Mini Role-play</h3>
+<div class="tip blue">
+      情境：你在曼谷看房，要問租金、押金、水電費、合約多久，最後柔和說有點貴。
+    </div>
+<details>
+<summary>Suggested Answer</summary>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ค่าเช่าเดือนละเท่าไรคะ</div><div class="roman">khâa-châo dʉan lá thâo-rai khá</div><div class="eng">How much is the rent per month?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ต้องวางมัดจำเท่าไรคะ</div><div class="roman">dtɔ̂ng waang mát-jam thâo-rai khá</div><div class="eng">How much deposit do I need to put down?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ค่าน้ำค่าไฟรวมไหมคะ</div><div class="roman">khâa náam khâa fai ruam mái khá</div><div class="eng">Are water and electricity included?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">สัญญามีอายุกี่เดือนคะ</div><div class="roman">sǎn-yaa mii aa-yú gìi dʉan khá</div><div class="eng">How many months is the contract valid for?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันว่าแพงไปหน่อยค่ะ</div><div class="roman">chǎn wâa phɛɛng bpai nɔ̀i khâ</div><div class="eng">I think it is a little too expensive.</div></div></div>
+</div>
+</details>
+
+
+
+<h3>Practice Booster｜量詞與口語回應</h3>
+<details><summary>1. one contract</summary><div class="triad"><div class="thai">สัญญาหนึ่งฉบับ</div><div class="roman">sǎn-yaa nʉ̀ng chà-bàp</div><div class="eng">one contract</div></div><p><strong>Chinese Explanation:</strong> 合約、文件用 <span class="thai">ฉบับ</span>。</p></details>
+<details><summary>2. This room is a little too expensive.</summary><div class="triad"><div class="thai">ห้องนี้แพงไปหน่อยค่ะ</div><div class="roman">hɔ̂ng níi phɛɛng bpai nɔ̀i khâ</div><div class="eng">This room is a little too expensive.</div></div></details>
+<details><summary>3. Really? I think the rent is not that high.</summary><div class="triad"><div class="thai">หรือคะ ฉันว่าค่าเช่าไม่แพงเท่าไรค่ะ</div><div class="roman">rʉ̌ʉ khá, chǎn wâa khâa-châo mâi phɛɛng thâo-rai khâ</div><div class="eng">Really? I think the rent is not that high.</div></div></details>
+<details><summary>4. Complete: A: สัญญาหมดอายุเมื่อไรคะ? B: ______</summary><div class="triad"><div class="thai">เดือนหน้าค่ะ</div><div class="roman">dʉan nâa khâ</div><div class="eng">Next month.</div></div></details>
+</section><section class="tab-content" id="top10"><h2>今日最重要 10 句</h2><table>
+<thead><tr><th>#</th><th>Thai / Romanization / English</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><div class="triad"><div class="thai">เมืองไทยร้อนนะคะ</div><div class="roman">mʉang-thai rɔ́ɔn ná khá</div><div class="eng">Thailand is hot, you know.</div></div></td><td>柔和陳述</td></tr>
+<tr><td>2</td><td><div class="triad"><div class="thai">จริงเหรอคะ ฉันว่าไม่ค่อยร้อนค่ะ</div><div class="roman">jing rʉ̌ə khá, chǎn wâa mâi khɔ̂i rɔ́ɔn khâ</div><div class="eng">Really? I think it’s not very hot.</div></div></td><td>柔和不同意</td></tr>
+<tr><td>3</td><td><div class="triad"><div class="thai">ไม่แพงเท่าไรค่ะ</div><div class="roman">mâi phɛɛng thâo-rai khâ</div><div class="eng">It’s not that expensive.</div></div></td><td>價格評價</td></tr>
+<tr><td>4</td><td><div class="triad"><div class="thai">แพงไปหน่อยค่ะ</div><div class="roman">phɛɛng bpai nɔ̀i khâ</div><div class="eng">It’s a little too expensive.</div></div></td><td>柔和說太貴</td></tr>
+<tr><td>5</td><td><div class="triad"><div class="thai">ต้องวางมัดจำเท่าไรคะ</div><div class="roman">dtɔ̂ng waang mát-jam thâo-rai khá</div><div class="eng">How much deposit do I need to put down?</div></div></td><td>租屋押金</td></tr>
+<tr><td>6</td><td><div class="triad"><div class="thai">ขออ่านสัญญาก่อนเซ็นได้ไหมคะ</div><div class="roman">khɔ̌ɔ àan sǎn-yaa gɔ̀ɔn sen dâai mái khá</div><div class="eng">Can I read the contract before signing?</div></div></td><td>簽約</td></tr>
+<tr><td>7</td><td><div class="triad"><div class="thai">ต่ออายุสัญญาได้ไหมคะ</div><div class="roman">dtɔ̀ɔ aa-yú sǎn-yaa dâai mái khá</div><div class="eng">Can I renew the contract?</div></div></td><td>續約</td></tr>
+<tr><td>8</td><td><div class="triad"><div class="thai">ขอยืมปากกาหน่อยได้ไหมคะ</div><div class="roman">khɔ̌ɔ yʉʉm bpàak-gaa nɔ̀i dâai mái khá</div><div class="eng">Can I borrow a pen?</div></div></td><td>借東西</td></tr>
+<tr><td>9</td><td><div class="triad"><div class="thai">พรุ่งนี้คืนหนังสือค่ะ</div><div class="roman">phrûng-níi khʉʉn nǎng-sʉ̌ʉ khâ</div><div class="eng">I’ll return the book tomorrow.</div></div></td><td>還東西</td></tr>
+<tr><td>10</td><td><div class="triad"><div class="thai">ห้องนี้มืดเกินไปค่ะ</div><div class="roman">hɔ̂ng níi mʉ̂ʉt gəən-bpai khâ</div><div class="eng">This room is too dark.</div></div></td><td>看房評價</td></tr>
+</tbody>
+</table></section><section class="tab-content" id="favorites"><h2>♥｜收藏字卡</h2><p class="favorites-intro">收藏會儲存在目前瀏覽器。點 Vocabulary 表格右側的「♡ 收藏」即可加入。</p><div class="favorites-list" id="favoritesList"></div></section>
+</div>
+<script>
+  function openTab(event, tabId) {
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+
+    contents.forEach(content => content.classList.remove('active'));
+    buttons.forEach(button => button.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+// ── TTS ──────────────────────────────────────────────
+let thaiVoice = null;
+let activBtn  = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  thaiVoice = voices.find(v => v.lang === 'th-TH') ||
+              voices.find(v => v.lang.startsWith('th')) ||
+              null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function isAudioPill(btn) {
+  return btn && btn.classList && btn.classList.contains('audio-pill');
+}
+
+function resetSpeakButton(btn) {
+  if (!btn) return;
+  btn.classList.remove('speaking');
+  if (!isAudioPill(btn)) btn.textContent = '🔊';
+}
+
+function markSpeakButton(btn) {
+  if (!btn) return;
+  btn.classList.add('speaking');
+  if (!isAudioPill(btn)) btn.textContent = '⏸';
+}
+
+function speakThai(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+  if (activBtn === btn && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    resetSpeakButton(btn);
+    activBtn = null;
+    return;
+  }
+  speechSynthesis.cancel();
+  if (activBtn) resetSpeakButton(activBtn);
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang  = 'th-TH';
+  utter.rate  = 0.85;
+  utter.pitch = 1.0;
+  if (thaiVoice) utter.voice = thaiVoice;
+  utter.onstart = () => {
+    markSpeakButton(btn);
+    activBtn = btn;
+  };
+  utter.onend = utter.onerror = () => {
+    resetSpeakButton(btn);
+    activBtn = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div.thai').forEach(el => {
+    if (el.closest('.audio-pill, .collocation-pills')) return;
+    const rawText = el.textContent.trim();
+    if (!rawText) return;
+    const span = document.createElement('span');
+    span.className = 'thai-text';
+    span.textContent = rawText;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '🔊';
+    btn.title = '唸出泰文';
+    btn.setAttribute('aria-label', '播放發音');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(rawText, btn);
+    });
+    el.textContent = '';
+    el.appendChild(span);
+    el.appendChild(btn);
+  });
+});
+</script>
+<script>
+(function () {
+  function speakText(text, el) {
+    if (!text || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.colloc-chip.speaking').forEach(function (node) {
+      node.classList.remove('speaking');
+    });
+    if (el) el.classList.add('speaking');
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.82;
+    utterance.onend = function () { if (el) el.classList.remove('speaking'); };
+    utterance.onerror = function () { if (el) el.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  document.addEventListener('click', function (event) {
+    var pill = event.target.closest('.colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var pill = event.target.closest && event.target.closest('.colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+})();
+</script>
+<script id="thai-book2-dailynotes-favorites-core">
+/* Daily Notes-style favorites: fixed card fields + explicit per-row data. */
+(function () {
+  const key = 'thaiBook2_day3_favorites';
+  const list = document.getElementById('favoritesList');
+
+  function idOf(f) {
+    return [f.thai || '', f.rom || '', f.eng || ''].join('\u241f');
+  }
+
+  function itemFromButton(btn) {
+    return {
+      thai: btn.dataset.thai || '',
+      rom: btn.dataset.rom || '',
+      eng: btn.dataset.eng || '',
+      cat: btn.dataset.cat || '',
+      exThai: btn.dataset.exThai || '',
+      exRom: btn.dataset.exRom || '',
+      exEng: btn.dataset.exEng || '',
+      grammar: btn.dataset.grammar || '',
+      colloc: btn.dataset.colloc || ''
+    };
+  }
+
+  function getRegistry() {
+    const registry = new Map();
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      registry.set(idOf(item), item);
+    });
+    return registry;
+  }
+
+  function hydrateItem(item, registry) {
+    const base = registry.get(idOf(item)) || {};
+    return {
+      thai: item.thai || base.thai || '',
+      rom: item.rom || base.rom || '',
+      eng: item.eng || base.eng || '',
+      cat: item.cat || base.cat || '',
+      exThai: item.exThai || base.exThai || '',
+      exRom: item.exRom || base.exRom || '',
+      exEng: item.exEng || base.exEng || '',
+      grammar: item.grammar || base.grammar || '',
+      colloc: item.colloc || base.colloc || ''
+    };
+  }
+
+  function getFavs() {
+    let items = [];
+    try {
+      items = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      items = [];
+    }
+    const registry = getRegistry();
+    const hydrated = items.map(function (item) { return hydrateItem(item || {}, registry); });
+    const unique = [];
+    const seen = new Set();
+    hydrated.forEach(function (item) {
+      const id = idOf(item);
+      if (item.thai && !seen.has(id)) {
+        seen.add(id);
+        unique.push(item);
+      }
+    });
+    return unique;
+  }
+
+  function saveFavs(items) {
+    localStorage.setItem(key, JSON.stringify(items));
+  }
+
+  function categoryClass(category) {
+    const text = (category || '').toLowerCase();
+    if (text.includes('textbook')) return 'textbook';
+    if (text.includes('local')) return 'local';
+    if (text.includes('review')) return 'review';
+    if (text.includes('mistake')) return 'warn';
+    return 'practical';
+  }
+
+  function speak(text, button) {
+    if (!text) return;
+    if (typeof window.speakThai === 'function') {
+      window.speakThai(text, button);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.85;
+    if (button) button.classList.add('speaking');
+    utterance.onend = utterance.onerror = function () {
+      if (button) button.classList.remove('speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function makeAudioButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'speak-btn';
+    button.textContent = '🔊';
+    button.title = '唸出泰文';
+    button.setAttribute('aria-label', '播放發音');
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      speak(text, button);
+    });
+    return button;
+  }
+
+  function updateButtons() {
+    const ids = new Set(getFavs().map(idOf));
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      const active = ids.has(idOf(item));
+      btn.classList.toggle('is-favorite', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '★ 已收藏' : '♡ 收藏';
+    });
+  }
+
+  function renderFavorites() {
+    if (!list) return;
+    const favorites = getFavs();
+    list.innerHTML = '';
+
+    if (!favorites.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = '目前還沒有收藏字卡，點 Vocabulary 裡的「♡ 收藏」來加入。';
+      list.appendChild(empty);
+      return;
+    }
+
+    favorites.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'favorite-card';
+
+      const thai = document.createElement('div');
+      thai.className = 'favorite-thai';
+      thai.append(document.createTextNode(item.thai || ''));
+      thai.appendChild(makeAudioButton(item.thai || ''));
+
+      const rom = document.createElement('div');
+      rom.className = 'roman';
+      rom.textContent = item.rom || '';
+
+      const eng = document.createElement('div');
+      eng.className = 'eng';
+      eng.textContent = item.eng || '';
+
+      const category = document.createElement('div');
+      category.className = 'favorite-category';
+      const tag = document.createElement('span');
+      tag.className = 'label ' + categoryClass(item.cat);
+      tag.textContent = item.cat || 'Vocabulary';
+      category.appendChild(tag);
+
+      const example = document.createElement('div');
+      example.className = 'favorite-example';
+      const exampleTitle = document.createElement('div');
+      exampleTitle.className = 'favorite-example-title';
+      exampleTitle.textContent = 'Example';
+      example.appendChild(exampleTitle);
+
+      const exampleThai = document.createElement('div');
+      exampleThai.className = 'thai';
+      exampleThai.append(document.createTextNode(item.exThai || '—'));
+      if (item.exThai) exampleThai.appendChild(makeAudioButton(item.exThai));
+      example.appendChild(exampleThai);
+
+      const exampleRom = document.createElement('div');
+      exampleRom.className = 'roman';
+      exampleRom.textContent = item.exRom || '';
+      example.appendChild(exampleRom);
+
+      const exampleEng = document.createElement('div');
+      exampleEng.className = 'eng';
+      exampleEng.textContent = item.exEng || '';
+      example.appendChild(exampleEng);
+
+      const expand = buildExpandSection(item);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-fav';
+      remove.textContent = '移除收藏';
+      remove.addEventListener('click', function () {
+        const updated = getFavs().filter(function (fav) { return idOf(fav) !== idOf(item); });
+        saveFavs(updated);
+        renderFavorites();
+        updateButtons();
+      });
+
+      card.append(thai, rom, eng, category, example);
+      if (expand) card.appendChild(expand);
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  function buildExpandSection(item) {
+    let collocList = [];
+    try { collocList = JSON.parse(item.colloc || '[]'); } catch (e) { collocList = []; }
+    const hasGrammar = !!(item.grammar && item.grammar.trim());
+    if (!hasGrammar && !collocList.length) return null;
+
+    const details = document.createElement('details');
+    details.className = 'fav-expand';
+    const summary = document.createElement('summary');
+    summary.textContent = '展開更多：用法 / 搭配詞';
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'fav-expand-body';
+
+    if (hasGrammar) {
+      const sec = document.createElement('div');
+      sec.className = 'fav-expand-section';
+      const title = document.createElement('div');
+      title.className = 'fav-expand-title';
+      title.textContent = 'Usage';
+      sec.appendChild(title);
+      const text = document.createElement('div');
+      text.className = 'fav-expand-usage';
+      text.innerHTML = item.grammar;
+      sec.appendChild(text);
+      body.appendChild(sec);
+    }
+
+    if (collocList.length) {
+      const sec2 = document.createElement('div');
+      sec2.className = 'fav-expand-section';
+      const title2 = document.createElement('div');
+      title2.className = 'fav-expand-title';
+      title2.textContent = 'Collocations';
+      sec2.appendChild(title2);
+      const pillWrap = document.createElement('div');
+      pillWrap.className = 'fav-expand-colloc';
+      collocList.forEach(function (c) {
+        const chip = document.createElement('span');
+        chip.className = 'colloc-chip';
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.dataset.thai = c.thai || '';
+        const t = document.createElement('span');
+        t.className = 'thai';
+        t.textContent = c.thai || '';
+        chip.appendChild(t);
+        if (c.en) {
+          const en = document.createElement('span');
+          en.className = 'en-colloc';
+          en.textContent = c.en;
+          chip.appendChild(en);
+        }
+        pillWrap.appendChild(chip);
+      });
+      sec2.appendChild(pillWrap);
+      body.appendChild(sec2);
+    }
+
+    details.appendChild(body);
+    return details;
+  }
+
+  function toggleFavorite(btn) {
+    const item = itemFromButton(btn);
+    if (!item.thai) return;
+    const favorites = getFavs();
+    const id = idOf(item);
+    const index = favorites.findIndex(function (fav) { return idOf(fav) === id; });
+    if (index >= 0) favorites.splice(index, 1);
+    else favorites.push(item);
+    saveFavs(favorites);
+    updateButtons();
+    renderFavorites();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavorite(btn);
+      });
+    });
+    const hydrated = getFavs();
+    if (hydrated.length) saveFavs(hydrated);
+    updateButtons();
+    renderFavorites();
+  });
+})();
+</script></body>
+</html>

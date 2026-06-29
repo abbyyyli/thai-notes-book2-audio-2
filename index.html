@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>泰文學習系統｜Speaking 2 進階實戰</title>
+<style>
+    :root {
+      --bg: #fffaf4;
+      --text: #302820;
+      --muted: #7a6f63;
+      --line: rgba(88,63,35,.16);
+      --card: rgba(255,255,255,.9);
+      --red: #c9524a;
+      --red-soft: #fdecea;
+      --red-mid: #f5b2ae;
+      --orange: #f2a35d;
+      --orange-soft: #fff1df;
+      --shadow: 0 12px 28px rgba(74,45,18,.08);
+      --shadow-hover: 0 20px 40px rgba(74,45,18,.13);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Noto Sans Thai", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(201,82,74,.12), transparent 36%),
+        radial-gradient(circle at top right, rgba(242,163,93,.10), transparent 38%),
+        linear-gradient(135deg, #fffaf4 0%, #fffbf8 55%, #fff8f4 100%);
+      color: var(--text);
+      padding: 52px 20px 72px;
+      line-height: 1.68;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    /* ── Header ── */
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 720;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 860;
+      letter-spacing: -.03em;
+      line-height: 1.16;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+
+    .header-tag {
+      font-size: 0.76rem;
+      font-weight: 650;
+      border-radius: 999px;
+      padding: 4px 11px;
+      background: var(--red-soft);
+      color: #9a1a1a;
+      border: 1px solid var(--red-mid);
+    }
+
+    /* ── Section heading ── */
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 760;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 38px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--orange));
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(201,82,74,.25);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-day {
+      font-size: 0.75rem;
+      font-weight: 780;
+      color: var(--red);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 780;
+      color: var(--text);
+      margin-bottom: 7px;
+      letter-spacing: -.01em;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.58;
+      flex-grow: 1;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .footer-links { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .footer-link {
+      font-size: 0.81rem;
+      font-weight: 660;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      transition: all .18s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--red);
+      border-color: rgba(201,82,74,.3);
+      background: var(--red-soft);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 34px 14px 56px; }
+      h1 { font-size: 1.9rem; }
+      .grid { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+<div class="eyebrow">RTL Speaking 2 · Day 1–20</div>
+<h1>泰文基礎篇：Level 2</h1>
+<div class="subtitle">根據 RTL 語言學校教材 Speaking 2（Day 1–20）精準編排，涵蓋生活表達、語法進階與實戰情境。</div>
+<div class="header-tags">
+<span class="header-tag">進階生活實戰</span>
+<span class="header-tag">TTS Audio</span>
+<span class="header-tag">Speaking 2</span>
+<span class="header-tag">ABBY.</span>
+</div>
+<div class="section-title">🕒 基礎強化與描述</div>
+<div class="grid">
+<a class="card" href="thai-02-ch1-audio.html">
+<div class="card-day">Day 1</div>
+<div class="card-title">通勤時間與料理點餐</div>
+<div class="card-desc">練習幾點出門、幾點到公司、交通方式、從 A 到 B 花多久；同時整理炸/炒/烤/煮/蒸等料理動詞與曼谷點餐味道表達。</div>
+</a>
+<a class="card" href="thai-02-ch2-audio.html">
+<div class="card-day">Day 2</div>
+<div class="card-title">正在進行、ให้ 與家事比較</div>
+<div class="card-desc">掌握 กำลัง...อยู่ 的「正在做」、ให้ 的給/為/讓/使四種用法，搭配家事清潔、自己做、一天時段與比較級/最高級。</div>
+</a>
+<a class="card" href="thai-02-ch3-audio.html">
+<div class="card-day">Day 3</div>
+<div class="card-title">柔和意見、程度與租屋金錢</div>
+<div class="card-desc">用 นะคะ 柔和確認、หรือคะ 禮貌表達不同看法；延伸程度副詞、價格/費用/押金/合約、借還與有效期。</div>
+</a>
+</div>
+<div class="section-title">📞 社交禮儀與通訊</div>
+<div class="grid">
+<a class="card" href="thai-02-ch4-audio.html">
+<div class="card-day">Day 4</div>
+<div class="card-title">進出方向、生活禮貌與禁止</div>
+<div class="card-desc">分辨 ข้างใน/ข้างนอก、เข้ามา/ออกไป 等空間方向；學請進、敲門、按鈴、不用客氣、要不要與不要/禁止的生活句型。</div>
+</a>
+<a class="card" href="thai-02-ch5-audio.html">
+<div class="card-day">Day 5</div>
+<div class="card-title">如果情境與正式電話流程</div>
+<div class="card-desc">練習 ถ้า...จะทำยังไง「如果…怎麼辦」，並完整整理電話號碼、接電話、找人、轉接、稍等、留言、請回電與重複確認。</div>
+</a>
+<a class="card" href="thai-02-ch6-audio.html">
+<div class="card-day">Day 6</div>
+<div class="card-title">列舉、帶東西與帶人</div>
+<div class="card-desc">用 บ้าง/มั่ง 問「有哪些」；分辨 เอา...มา/ไป 帶東西、พา...มา/ไป 帶人，延伸海邊用品、延簽與移民局情境。</div>
+</a>
+<a class="card" href="thai-02-ch7-audio.html">
+<div class="card-day">Day 7</div>
+<div class="card-title">地址、文件與地理介紹</div>
+<div class="card-desc">學泰國地址、郵局文件、行政區、國家/首都/省市/地區方向；能說自己從哪裡來、哪裡有名、第一次來/去的時間。</div>
+</a>
+</div>
+<div class="section-title">🏥 生活細節與健康</div>
+<div class="grid">
+<a class="card" href="thai-02-ch8-audio.html">
+<div class="card-day">Day 8</div>
+<div class="card-title">放置收納、位置詞與身體部位</div>
+<div class="card-desc">練習東西在哪裡、放在哪裡、拿上來/拿下去；整理家具容器、樓上樓下、前後左右，以及用眼/耳/手等身體部位做動作。</div>
+</a>
+<a class="card" href="thai-02-ch9-audio.html">
+<div class="card-day">Day 9</div>
+<div class="card-title">時間先後、一起/相同與交通</div>
+<div class="card-desc">用 เมื่อก่อน/ตอนนี้、ก่อน/หลัง 表達以前現在與先後順序；比較 เหมือนกัน/ด้วยกัน/เท่ากัน/พร้อมกัน/เดียวกัน，套入 BTS/MRT 等交通情境。</div>
+</a>
+<a class="card" href="thai-02-ch10-audio.html">
+<div class="card-day">Day 10</div>
+<div class="card-title">時間副詞、先後順序與 ฝาก 用法</div>
+<div class="card-desc">用 เวลา 表達「做 A 的時候做 B」，練習 ก่อน...แล้วก็...ทีหลัง 的先後流程；重點掌握 ฝาก 的寄放、託買、託帶與 ของฝาก 生活用法。</div>
+</a>
+<a class="card" href="thai-02-ch11-audio.html">
+<div class="card-day">Day 11</div>
+<div class="card-title">月份、直到/整段時間與建議句</div>
+<div class="card-desc">整理十二個月份、จนถึง/ตลอด 的時間範圍；用 ที่ 修飾名詞，並練習 ก่อน...ก็ต้อง...、ควร/ไม่ควร、แนะนำ 等建議與必要條件句。</div>
+</a>
+</div>
+<div class="section-title">💡 進階語法實戰</div>
+<div class="grid">
+<a class="card" href="thai-02-ch12-audio.html">
+<div class="card-day">Day 12</div>
+<div class="card-title">季節天氣、可能性與還要多久到</div>
+<div class="card-desc">學泰國季節、天氣溫度、自然景象與水上活動；用 จะ/อาจจะ/คงจะ 表達可能性，並用 อีก...จะถึง... 說還幾站/多久會到。</div>
+</a>
+<a class="card" href="thai-02-ch13-audio.html">
+<div class="card-day">Day 13</div>
+<div class="card-title">拿去/來取、提醒禁止與生活服務</div>
+<div class="card-desc">練習 เอา...ไปที่...、มาเอา...ที่... 請人來拿東西；套入洗衣店、裁縫店、理髮店/髮廊，學會提醒慢一點、不要太多與修改需求。</div>
+</a>
+<a class="card" href="thai-02-ch14-audio.html">
+<div class="card-day">Day 14</div>
+<div class="card-title">平常/特別、假設與訂票訂房</div>
+<div class="card-desc">用 ตามธรรมดา、เป็นพิเศษ 描述平常與特別情況；練習 ถ้า...、สมมุติว่า...、ต้องการ...，套入機票/巴士/火車訂票、座位等級與飯店房型。</div>
+</a>
+<a class="card" href="thai-02-ch15-audio.html">
+<div class="card-day">Day 15</div>
+<div class="card-title">造成結果、破損修補與小心提醒</div>
+<div class="card-desc">用 ทำ + N + Adj、ทำให้ 說造成結果；分辨 ขาด/หัก/แตก/ร้าว/บิ่น 等破損狀態，並學修補、清理、剛剛/等一下、追問與 ไม่...หรอก。</div>
+</a>
+<a class="card" href="thai-02-ch16-audio.html">
+<div class="card-day">Day 16</div>
+<div class="card-title">相同相似不同、能力與語言學習</div>
+<div class="card-desc">比較 เหมือนกัน/คล้ายกัน/ต่างกัน；練習 เป็น/ได้/ไหว 的能力差異，搭配ออกเสียง、ความหมาย、แต่งประโยค、พูดให้คล่อง/ชัด 等上課實用語。</div>
+</a>
+<a class="card" href="thai-02-ch17-audio.html">
+<div class="card-day">Day 17</div>
+<div class="card-title">醫院藥局、症狀與吃藥指示</div>
+<div class="card-desc">學感冒、腸胃、過敏、發燒等症狀說法；練習飯前飯後、一天幾次、ต้อง/อย่า/ห้าม/ควร 的醫囑語氣，以及藥局買藥、打針與量血壓情境。</div>
+</a>
+<a class="card" href="thai-02-ch18-audio.html">
+<div class="card-day">Day 18</div>
+<div class="card-title">持續多久、情緒感受與原因結果</div>
+<div class="card-desc">用 V + มา + time + แล้ว 說已經做多久；學情緒詞、รู้สึก...ที่จะ...、ตั้งใจ、ไม่แน่ใจว่าจะ...、หวังว่า...จะไม่...，並用 เพราะว่า/ก็เลย 串原因結果。</div>
+</a>
+<a class="card" href="thai-02-ch19-audio.html">
+<div class="card-day">Day 19</div>
+<div class="card-title">辦事先後、銀行開戶與金錢動作</div>
+<div class="card-desc">用 ต้อง V1 ก่อน V2、ก่อน V2 ต้อง V1、พอ...ก็...、V เสร็จแล้ว...ได้เลย 表達辦事流程；套入銀行開戶、提款、轉帳、換零錢與紙鈔硬幣。</div>
+</a>
+<a class="card" href="thai-02-ch20-audio.html">
+<div class="card-day">Day 20</div>
+<div class="card-title">Book 2 總複習</div>
+<div class="card-desc">Day 1–19 重點整理，全面鞏固進階語法與生活表達。</div>
+</a>
+</div>
+<footer class="footer">
+<div class="footer-note">Speaking 2 Edition · RTL 語言學校教材 · Created for ABBY.</div>
+<div class="footer-links">
+<a class="footer-link" href="https://abbyyyli.github.io/thai-index/">← 學習入口</a>
+<a class="footer-link" href="https://abbyyyli.github.io/thai-notes-book1-audio/">← Book 1</a>
+<a class="footer-link" href="https://translate.google.com" target="_blank">Google 翻譯</a>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Book 2｜Day 6 學習指南</title>
+<style>
+    :root {
+      --text: var(--color-text-primary, #1f2937);
+      --muted: #6b7280;
+      --line: rgba(107,114,128,.28);
+      --card: rgba(255,255,255,.72);
+      --orange: #f97316;
+      --orange-soft: rgba(249,115,22,.13);
+      --green: #16a34a;
+      --green-soft: rgba(22,163,74,.13);
+      --blue: #2563eb;
+      --blue-soft: rgba(37,99,235,.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124,58,237,.12);
+      --yellow: #ca8a04;
+      --yellow-soft: rgba(234,179,8,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      padding: 28px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(249,115,22,.10), rgba(22,163,74,.08), rgba(37,99,235,.06));
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+    h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 28px; font-size: 18px; }
+    h4 { margin: 18px 0 8px; font-size: 15px; }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 10px;
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.45);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .tab-btn {
+      border: .5px solid var(--line);
+      background: rgba(255,255,255,.65);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); background: rgba(249,250,251,.95); }
+
+    .tab-btn.active {
+      border-color: rgba(249,115,22,.55);
+      background: var(--orange-soft);
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 24px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.52);
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .label {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .label.textbook { background: var(--orange-soft); color: #c2410c; border: .5px solid rgba(249,115,22,.3); }
+    .label.local { background: var(--green-soft); color: #15803d; border: .5px solid rgba(22,163,74,.3); }
+    .label.review { background: var(--blue-soft); color: #1d4ed8; border: .5px solid rgba(37,99,235,.3); }
+    .label.warn { background: var(--red-soft); color: #b91c1c; border: .5px solid rgba(220,38,38,.3); }
+    .label.practical { background: var(--yellow-soft); color: #854d0e; border: .5px solid rgba(234,179,8,.35); }
+
+    .thai { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+    .roman { color: #6b7280; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .eng { font-size: 13px; color: var(--text); }
+
+    .triad { display: grid; gap: 2px; margin: 4px 0; }
+    .triad .thai::before,
+    .triad .roman::before,
+    .triad .eng::before { content: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: .5px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: rgba(243,244,246,.72); font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(249,250,251,.55); }
+
+    .tip {
+      border-left: 4px solid var(--green);
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .tip.orange { border-left-color: var(--orange); background: var(--orange-soft); }
+    .tip.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .tip.red { border-left-color: var(--red); background: var(--red-soft); }
+    .tip.yellow { border-left-color: var(--yellow); background: var(--yellow-soft); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      border: .5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .bubble-wrap { display: grid; gap: 10px; margin: 14px 0 24px; }
+
+    .bubble {
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 15px;
+      max-width: 84%;
+      background: rgba(255,255,255,.72);
+    }
+
+    .bubble.a { justify-self: start; border-left: 5px solid var(--blue); }
+    .bubble.b { justify-self: end; border-right: 5px solid var(--green); }
+    .bubble.c { justify-self: start; border-left: 5px solid var(--orange); }
+
+    .speaker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .speaker.a { background: var(--blue-soft); color: #1d4ed8; }
+    .speaker.b { background: var(--green-soft); color: #15803d; }
+    .speaker.c { background: var(--orange-soft); color: #c2410c; }
+
+    .pattern {
+      padding: 12px;
+      border: .5px dashed rgba(107,114,128,.45);
+      border-radius: 12px;
+      background: rgba(255,255,255,.5);
+      margin: 12px 0;
+    }
+
+    .classifier-chip {
+      display: inline-block;
+      color: var(--text);
+      padding: 0;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    details {
+      border: .5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.45);
+    }
+
+    summary { cursor: pointer; font-weight: 700; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+        .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: .5px solid rgba(37,99,235,.3);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all .15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+    .speak-btn:hover {
+      background: rgba(37,99,235,.22);
+      transform: scale(1.12);
+    }
+    .speak-btn.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.4);
+      color: #c2410c;
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.18); }
+    }
+    div.thai {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .thai-text { flex: 1; }
+
+
+
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .colloc-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(240,253,244,.78);
+      border-radius: 12px;
+      padding: 5px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+      transition: all .15s ease;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: 0 3px 9px rgba(15,23,42,.025);
+    }
+
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(255,247,237,.92);
+      border-color: rgba(249,115,22,.34);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .colloc-chip.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.45);
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+
+    .colloc-chip .thai {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.25;
+    }
+
+    .colloc-chip .en-colloc {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+@media (max-width: 720px) {
+      body { padding: 14px; }
+      .tab-content { padding: 16px; }
+      table { font-size: 13px; }
+      .bubble { max-width: 100%; }
+    }
+  
+
+    /* ── ch1-19 clean triad + collocation pill patch ───────── */
+    .triad .thai::before,
+    .triad .roman::before,
+    .triad .eng::before { content: none !important; }
+
+    .collocation-pills,
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+      margin: 4px 0;
+    }
+
+    .audio-pill,
+    .colloc-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: .5px solid rgba(22,163,74,.24);
+      background: rgba(240,253,244,.78);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 5px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background-color .12s ease, border-color .12s ease;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: none !important;
+      font: inherit;
+    }
+
+    .audio-pill:hover,
+    .audio-pill:focus-visible,
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(220,252,231,.86);
+      border-color: rgba(22,163,74,.32);
+      transform: none !important;
+      animation: none !important;
+      outline: none;
+    }
+
+    .audio-pill.speaking,
+    .colloc-chip.speaking {
+      background: rgba(220,252,231,.96) !important;
+      border-color: rgba(22,163,74,.38) !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill::before,
+    .audio-pill::after,
+    .colloc-chip::before,
+    .colloc-chip::after {
+      content: none !important;
+    }
+
+    .audio-pill .pill-thai,
+    .colloc-chip .thai {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "Noto Sans Thai", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .audio-pill .pill-eng,
+    .colloc-chip .en-colloc {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+  
+
+/* ── Daily Notes-style favorite cards ───────────────────────── */
+#favorites .favorites-intro{
+  color:var(--muted);
+  margin:0 0 14px;
+  font-size:13px;
+}
+.favorite-card{
+  position:relative;
+  border:.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  background:var(--card);
+  box-shadow:0 8px 20px rgba(0,0,0,.035);
+}
+.favorite-card .favorite-thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0 0 2px;
+  color:var(--text);
+  font-family:"Noto Sans Thai","Tahoma",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:1.35;
+}
+.favorite-card > .roman,
+.favorite-card > .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .favorite-category{
+  margin:10px 0 0;
+}
+.favorite-card .favorite-category .label{
+  font-size:11px;
+}
+.favorite-example{
+  margin-top:12px;
+  padding:11px;
+  border:.5px dashed var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.46);
+}
+.favorite-example-title{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.favorite-example .thai{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+}
+.favorite-example .roman,
+.favorite-example .eng{
+  display:block;
+  margin-top:2px;
+}
+.favorite-card .remove-fav{
+  margin-top:12px;
+}
+.fav-expand{
+  margin-top:12px;
+  border:.5px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:rgba(255,255,255,.32);
+}
+.fav-expand > summary{
+  cursor:pointer;
+  list-style:none;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  user-select:none;
+}
+.fav-expand > summary::-webkit-details-marker{ display:none; }
+.fav-expand > summary::before{ content:"▸ "; }
+.fav-expand[open] > summary::before{ content:"▾ "; }
+.fav-expand-body{
+  padding:2px 12px 12px;
+}
+.fav-expand-section{ margin-top:10px; }
+.fav-expand-section:first-child{ margin-top:0; }
+.fav-expand-title{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:5px;
+}
+.fav-expand-usage{ font-size:13px; line-height:1.6; }
+.fav-expand-colloc{ display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+<style id="thai-book2-dailynotes-favorites">
+/* ── Fixed Daily Notes-style Favorites (Book 2) ── */
+#vocab .vocab-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0 24px; }
+#vocab .vocab-scroll table { min-width: 1040px; margin: 0; table-layout: fixed; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width: 11%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width: 21%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width: 17%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width: 22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width: 7%; min-width: 104px; }
+.favorite-col,.fav-cell { text-align:center !important; vertical-align:middle !important; white-space:nowrap; }
+.fav-btn{border:.5px solid rgba(220,38,38,.30);border-radius:999px;padding:6px 10px;background:rgba(220,38,38,.07);color:#b91c1c;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.16s ease}
+.fav-btn:hover{background:rgba(220,38,38,.14);transform:translateY(-1px)}
+.fav-btn.is-favorite{background:rgba(234,179,8,.16);border-color:rgba(202,138,4,.40);color:#854d0e}
+#favorites .favorites-intro{color:var(--muted);font-size:13px;margin-bottom:14px}
+.favorites-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.favorites-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.favorites-list{grid-template-columns:1fr}}
+.favorite-card{position:relative;border:.5px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.favorite-card .favorite-thai{font-size:20px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.favorite-card .roman{display:block;margin-bottom:2px}.favorite-card .eng{display:block}
+.favorite-category{margin-top:8px}.favorite-example{margin-top:10px;padding:10px;border:.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+.favorite-example-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.remove-fav{margin-top:12px;border:.5px solid rgba(220,38,38,.28);border-radius:999px;background:transparent;color:#b91c1c;padding:5px 9px;cursor:pointer;font:inherit;font-size:12px}
+.empty-state{border:.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.35)}
+.classifier-note{margin-top:7px;padding-top:7px;border-top:.5px dashed var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:720px){#vocab .vocab-scroll table{min-width:980px}.fav-btn{padding:5px 8px}}
+</style><style id="lecture-clean-layout-style">
+/* ── Lecture layout cleanup ────────────────────────────────── */
+#vocab .vocab-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:12px 0 24px;
+  border-radius:12px;
+}
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:900px;
+  margin:0;
+  table-layout:fixed;
+}
+#vocab .vocab-scroll th,
+#vocab .vocab-scroll td { padding:8px 9px; overflow-wrap:anywhere; word-break:normal; }
+#vocab .vocab-scroll th:nth-child(1), #vocab .vocab-scroll td:nth-child(1) { width:21%; }
+#vocab .vocab-scroll th:nth-child(2), #vocab .vocab-scroll td:nth-child(2) { width:10%; }
+#vocab .vocab-scroll th:nth-child(3), #vocab .vocab-scroll td:nth-child(3) { width:20%; }
+#vocab .vocab-scroll th:nth-child(4), #vocab .vocab-scroll td:nth-child(4) { width:15%; }
+#vocab .vocab-scroll th:nth-child(5), #vocab .vocab-scroll td:nth-child(5) { width:22%; }
+#vocab .vocab-scroll th:nth-child(6), #vocab .vocab-scroll td:nth-child(6) { width:12%; min-width:96px; }
+#vocab .vocab-triad-header { white-space:normal; line-height:1.35; }
+#vocab .roman, #vocab .eng { overflow-wrap:anywhere; }
+#vocab .vocab-group-title {
+  margin:30px 0 8px;
+  padding-top:18px;
+  border-top:.5px solid var(--line);
+  font-size:17px;
+}
+#vocab .vocab-group-title:first-of-type { border-top:0; padding-top:0; }
+#supplement .supplement-section {
+  margin:26px 0 0;
+  padding-top:24px;
+  border-top:.5px solid var(--line);
+}
+#supplement .supplement-section:first-of-type { margin-top:0; padding-top:0; border-top:0; }
+#supplement .supplement-section-title {
+  margin:0 0 14px;
+  padding:0 0 8px;
+  font-size:18px;
+  border-bottom:.5px solid var(--line);
+}
+#supplement .supplement-section > h3:not(.supplement-section-title) { margin-top:22px; }
+#supplement .supplement-table-scroll {
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:14px 0 22px;
+  border-radius:12px;
+}
+#supplement .supplement-table-scroll table { min-width:720px; margin:0; }
+#supplement .supplement-review-section { background:rgba(37,99,235,.035); border-radius:14px; padding:18px; }
+#supplement .supplement-review-section .supplement-section-title { margin-top:0; }
+@media(max-width:720px){
+  #vocab .vocab-scroll table { min-width:860px !important; }
+  #vocab .vocab-scroll th, #vocab .vocab-scroll td { padding:8px; }
+  #supplement .supplement-section { padding-top:20px; }
+}
+</style>
+<style id="vocab-column-balance-final">
+/* Vocabulary column balance｜preserve original lesson emphasis on Collocations */
+#vocab .vocab-scroll table {
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+}
+/* Thai / Romanization / English */
+#vocab .vocab-scroll th:nth-child(1),
+#vocab .vocab-scroll td:nth-child(1) { width:20%; }
+/* Category */
+#vocab .vocab-scroll th:nth-child(2),
+#vocab .vocab-scroll td:nth-child(2) { width:9%; }
+/* Grammar Notes */
+#vocab .vocab-scroll th:nth-child(3),
+#vocab .vocab-scroll td:nth-child(3) { width:17%; }
+/* Collocations — intentionally the widest learning column */
+#vocab .vocab-scroll th:nth-child(4),
+#vocab .vocab-scroll td:nth-child(4) { width:28%; }
+/* Example Sentence */
+#vocab .vocab-scroll th:nth-child(5),
+#vocab .vocab-scroll td:nth-child(5) { width:18%; }
+/* Favorite — compact utility column only */
+#vocab .vocab-scroll th:nth-child(6),
+#vocab .vocab-scroll td:nth-child(6) { width:8%; min-width:90px; }
+#vocab .favorite-col,
+#vocab .fav-cell { padding-left:7px !important; padding-right:7px !important; }
+#vocab .fav-btn { padding:5px 8px; font-size:11.5px; }
+@media (max-width:720px){
+  #vocab .vocab-scroll table { min-width:1120px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="hero">
+<h1>Thai Book 2｜Day 6 學習指南</h1>
+<p class="subtitle">主題：บ้าง / มั่ง 有哪些、เอา...มา / เอา...ไป 帶來 / 帶去、海邊用品、簽證延期、移民局、พาใครมา / ไป 帶誰來 / 去</p>
+<p>
+<span class="label textbook">Textbook-based</span>
+<span class="label local">Supplement / Local usage</span>
+<span class="label practical">Practical Usage</span>
+<span class="label review">Review</span>
+<span class="label warn">Common mistake</span>
+</p>
+</section>
+<nav class="tabs">
+<button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button><button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button><button class="tab-btn" onclick="openTab(event, 'classifiers')">Classifiers</button><button class="tab-btn" onclick="openTab(event, 'supplement')" type="button">Supplement</button><button class="tab-btn" onclick="openTab(event, 'structures')">Structures</button><button class="tab-btn" onclick="openTab(event, 'street')">Textbook vs Street</button><button class="tab-btn" onclick="openTab(event, 'bangkok')">Bangkok Expansion</button><button class="tab-btn" onclick="openTab(event, 'dialogues')">Dialogues</button><button class="tab-btn" onclick="openTab(event, 'mistakes')">Mistakes</button><button class="tab-btn" onclick="openTab(event, 'practice')">Practice</button><button class="tab-btn" onclick="openTab(event, 'top10')">Top 10</button><button aria-label="收藏" class="tab-btn" id="favoritesTab" onclick="openTab(event, 'favorites')" title="收藏" type="button">♥</button></nav>
+<section class="tab-content active" id="overview">
+<h2>Lesson Overview</h2>
+<p>
+
+      Day 6 的主線是「列舉」與「帶東西 / 帶人」。教材先用
+      <span class="thai">บ้าง</span> /
+      <span class="roman">bâang</span> /
+      <span class="eng">some / what are some</span>
+      來問「有哪些？」。例如：
+    </p>
+<div class="pattern">
+<div class="triad">
+<div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div>
+<div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div>
+<div class="eng">What things did you bring to Thailand?</div>
+</div>
+</div>
+<p>
+      接著教材進入「來泰國帶什麼」、「去海邊帶什麼」、「延簽要帶什麼」，最後學
+      <span class="thai">พาใครมา/ไป</span> /
+      <span class="roman">phaa khrai maa/bpai</span> /
+      <span class="eng">bring/take whom here/there</span>。
+      這課很適合做成曼谷生活清單：出門要帶什麼、去海邊要帶什麼、去移民局要帶什麼、跟誰去。
+    </p>
+<div class="cards">
+<div class="card">
+<div class="mini-title">Ask for a list</div>
+<div class="triad">
+<div class="thai">คุณเอาอะไรไปบ้างคะ</div>
+<div class="roman">khun ao à-rai bpai bâang khá</div>
+<div class="eng">What things did you take?</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Bring here</div>
+<div class="triad">
+<div class="thai">ฉันเอาหนังสือเดินทางมาเมืองไทยค่ะ</div>
+<div class="roman">chǎn ao nǎng-sʉ̌ʉ-dəən-thaang maa mʉang-thai khâ</div>
+<div class="eng">I brought my passport to Thailand.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Take there</div>
+<div class="triad">
+<div class="thai">ฉันเอาครีมกันแดดไปทะเลค่ะ</div>
+<div class="roman">chǎn ao khriim gan-dɛ̀ɛt bpai thá-lee khâ</div>
+<div class="eng">I take sunscreen to the beach.</div>
+</div>
+</div>
+<div class="card">
+<div class="mini-title">Take a person</div>
+<div class="triad">
+<div class="thai">ฉันพาเพื่อนไปสำนักงานตรวจคนเข้าเมืองค่ะ</div>
+<div class="roman">chǎn phaa phʉ̂an bpai sǎm-nák-ngaan dtrùat khon khâo mʉang khâ</div>
+<div class="eng">I took my friend to the Immigration Office.</div>
+</div>
+</div>
+</div>
+<div class="tip orange">
+<strong>Review：</strong>
+      Day 3 已學過
+      <span class="thai">หมดอายุ</span> /
+      <span class="roman">mòt aa-yú</span> /
+      <span class="eng">expire</span>
+      和
+      <span class="thai">ต่ออายุ</span> /
+      <span class="roman">dtɔ̀ɔ aa-yú</span> /
+      <span class="eng">renew / extend</span>。
+      Day 6 放到簽證情境：
+      <span class="thai">วีซ่าหมดอายุ</span> /
+      <span class="roman">wii-sâa mòt aa-yú</span> /
+      <span class="eng">the visa expires</span>。
+    </div>
+<div class="tip blue">
+<strong>教材內容 vs 曼谷補充：</strong>
+      教材主軸是列舉句型、海邊用品、延簽用品、帶誰來/去。本指南另外補充真實曼谷情境，例如去移民局、去公寓看房、去健身房、去 BTS / MRT、去夜市、去小吃店、去咖啡店讀書時，怎麼問「要帶什麼 / 帶了哪些東西 / 跟誰去」。
+    </div>
+</section>
+<section class="tab-content" id="vocab">
+<h2>Vocabulary Table</h2>
+<h3>Question &amp; Listing Words</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td>
+<div class="triad"><div class="thai">บ้าง</div><div class="roman">bâang</div><div class="eng">some / what are some</div></div>
+</td><td>Question / listing particle</td><td>放在問句尾，表示「有哪些？」通常期待多個答案，不是單一答案。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อะไรบ้าง" role="button" tabindex="0"><span class="thai">อะไรบ้าง</span><span class="en-colloc">what things</span></span><span class="colloc-chip" data-thai="ที่ไหนบ้าง" role="button" tabindex="0"><span class="thai">ที่ไหนบ้าง</span><span class="en-colloc">which places</span></span><span class="colloc-chip" data-thai="ใครบ้าง" role="button" tabindex="0"><span class="thai">ใครบ้าง</span><span class="en-colloc">who all</span></span></div></td><td>
+<div class="triad"><div class="thai">คุณซื้ออะไรที่ตลาดบ้างคะ</div><div class="roman">khun sʉ́ʉ à-rai thîi dtà-làat bâang khá</div><div class="eng">What things did you buy at the market?</div></div>
+</td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Question / listing particle" data-colloc='[{"thai": "อะไรบ้าง", "en": "what things"}, {"thai": "ที่ไหนบ้าง", "en": "which places"}, {"thai": "ใครบ้าง", "en": "who all"}]' data-eng="some / what are some" data-ex-eng="What things did you buy at the market?" data-ex-rom="khun sʉ́ʉ à-rai thîi dtà-làat bâang khá" data-ex-thai="คุณซื้ออะไรที่ตลาดบ้างคะ" data-grammar="放在問句尾，表示「有哪些？」通常期待多個答案，不是單一答案。" data-rom="bâang" data-thai="บ้าง" type="button">♡ 收藏</button></td></tr><tr><td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">มั่ง</div><div class="roman">mâng</div><div class="eng">casual form of บ้าง</div></div>
+</td><td>Casual particle</td><td>口語版，朋友聊天常聽到。正式場合、老師面前、移民局不建議優先用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปไหนมั่ง" role="button" tabindex="0"><span class="thai">ไปไหนมั่ง</span><span class="en-colloc">where did you go</span></span><span class="colloc-chip" data-thai="ซื้ออะไรมามั่ง" role="button" tabindex="0"><span class="thai">ซื้ออะไรมามั่ง</span><span class="en-colloc">what did you buy</span></span><span class="colloc-chip" data-thai="มีอะไรมั่ง" role="button" tabindex="0"><span class="thai">มีอะไรมั่ง</span><span class="en-colloc">what is there</span></span></div></td><td>
+<div class="triad"><div class="thai">วันหยุดไปไหนมามั่ง</div><div class="roman">wan-yùt bpai nǎi maa mâng</div><div class="eng">Where did you go during the holiday?</div></div>
+</td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Casual particle" data-colloc='[{"thai": "ไปไหนมั่ง", "en": "where did you go"}, {"thai": "ซื้ออะไรมามั่ง", "en": "what did you buy"}, {"thai": "มีอะไรมั่ง", "en": "what is there"}]' data-eng="casual form of บ้าง" data-ex-eng="Where did you go during the holiday?" data-ex-rom="wan-yùt bpai nǎi maa mâng" data-ex-thai="วันหยุดไปไหนมามั่ง" data-grammar="口語版，朋友聊天常聽到。正式場合、老師面前、移民局不建議優先用。" data-rom="mâng" data-thai="มั่ง" type="button">♡ 收藏</button></td></tr><tr><td>
+<div class="triad"><div class="thai">เท่านั้น</div><div class="roman">thâo-nán</div><div class="eng">only / only that</div></div>
+</td><td>Limiting phrase</td><td>表示「只有……」。可以放在名詞後，也可以作為補充句。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อันนี้เท่านั้น" role="button" tabindex="0"><span class="thai">อันนี้เท่านั้น</span><span class="en-colloc">only this one</span></span><span class="colloc-chip" data-thai="เงินเท่านั้น" role="button" tabindex="0"><span class="thai">เงินเท่านั้น</span><span class="en-colloc">only money</span></span><span class="colloc-chip" data-thai="กระเป๋าใบนี้เท่านั้น" role="button" tabindex="0"><span class="thai">กระเป๋าใบนี้เท่านั้น</span><span class="en-colloc">only this bag</span></span></div></td><td>
+<div class="triad"><div class="thai">วันนี้ฉันเอากระเป๋าเป้มาเท่านั้นค่ะ</div><div class="roman">wan-níi chǎn ao grà-bpǎo bpêe maa thâo-nán khâ</div><div class="eng">Today I brought only a backpack.</div></div>
+</td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Limiting phrase" data-colloc='[{"thai": "อันนี้เท่านั้น", "en": "only this one"}, {"thai": "เงินเท่านั้น", "en": "only money"}, {"thai": "กระเป๋าใบนี้เท่านั้น", "en": "only this bag"}]' data-eng="only / only that" data-ex-eng="Today I brought only a backpack." data-ex-rom="wan-níi chǎn ao grà-bpǎo bpêe maa thâo-nán khâ" data-ex-thai="วันนี้ฉันเอากระเป๋าเป้มาเท่านั้นค่ะ" data-grammar="表示「只有……」。可以放在名詞後，也可以作為補充句。" data-rom="thâo-nán" data-thai="เท่านั้น" type="button">♡ 收藏</button></td></tr><tr><td>
+<div class="triad"><div class="thai">กับ</div><div class="roman">gàp</div><div class="eng">with / and</div></div>
+</td><td>Connector</td><td>可以表示「和某人一起」，也可以列舉兩個東西。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปกับเพื่อน" role="button" tabindex="0"><span class="thai">ไปกับเพื่อน</span><span class="en-colloc">go with a friend</span></span><span class="colloc-chip" data-thai="หนังสือเดินทางกับเงิน" role="button" tabindex="0"><span class="thai">หนังสือเดินทางกับเงิน</span><span class="en-colloc">passport and money</span></span><span class="colloc-chip" data-thai="แฟนกับเพื่อน" role="button" tabindex="0"><span class="thai">แฟนกับเพื่อน</span><span class="en-colloc">partner and friend</span></span></div></td><td>
+<div class="triad"><div class="thai">ฉันไปทะเลกับแฟนค่ะ</div><div class="roman">chǎn bpai thá-lee gàp fɛɛn khâ</div><div class="eng">I went to the beach with my partner.</div></div>
+</td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Connector" data-colloc='[{"thai": "ไปกับเพื่อน", "en": "go with a friend"}, {"thai": "หนังสือเดินทางกับเงิน", "en": "passport and money"}, {"thai": "แฟนกับเพื่อน", "en": "partner and friend"}]' data-eng="with / and" data-ex-eng="I went to the beach with my partner." data-ex-rom="chǎn bpai thá-lee gàp fɛɛn khâ" data-ex-thai="ฉันไปทะเลกับแฟนค่ะ" data-grammar="可以表示「和某人一起」，也可以列舉兩個東西。" data-rom="gàp" data-thai="กับ" type="button">♡ 收藏</button></td></tr><tr><td>
+<div class="triad"><div class="thai">แล้วก็</div><div class="roman">lɛ́ɛw gɔ̂ɔ</div><div class="eng">and then / also</div></div>
+</td><td>Connector</td><td>口語列舉很常見，像中文「然後還有」。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="แล้วก็อีกหลายอย่าง" role="button" tabindex="0"><span class="thai">แล้วก็อีกหลายอย่าง</span><span class="en-colloc">and many other things</span></span><span class="colloc-chip" data-thai="แล้วก็ไปต่อ" role="button" tabindex="0"><span class="thai">แล้วก็ไปต่อ</span><span class="en-colloc">then continue going</span></span><span class="colloc-chip" data-thai="แล้วก็ซื้อของ" role="button" tabindex="0"><span class="thai">แล้วก็ซื้อของ</span><span class="en-colloc">then buy things</span></span></div></td><td>
+<div class="triad"><div class="thai">ฉันเอาร่ม หมวก แล้วก็แว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao rôm, mùak, lɛ́ɛw gɔ̂ɔ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I took an umbrella, a hat, and sunglasses.</div></div>
+</td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Connector" data-colloc='[{"thai": "แล้วก็อีกหลายอย่าง", "en": "and many other things"}, {"thai": "แล้วก็ไปต่อ", "en": "then continue going"}, {"thai": "แล้วก็ซื้อของ", "en": "then buy things"}]' data-eng="and then / also" data-ex-eng="I took an umbrella, a hat, and sunglasses." data-ex-rom="chǎn ao rôm, mùak, lɛ́ɛw gɔ̂ɔ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาร่ม หมวก แล้วก็แว่นกันแดดไปค่ะ" data-grammar="口語列舉很常見，像中文「然後還有」。" data-rom="lɛ́ɛw gɔ̂ɔ" data-thai="แล้วก็" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Bags &amp; Travel Items</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">หนังสือเดินทาง</div><div class="roman">nǎng-sʉ̌ʉ-dəən-thaang</div><div class="eng">passport</div></div></td><td>Document</td><td>字面是「旅行的書」，所以量詞用 <span class="thai">เล่ม</span>。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">เล่ม</span><div class="roman">lêm</div><div class="eng">classifier for books/passports</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอาหนังสือเดินทางไป" role="button" tabindex="0"><span class="thai">เอาหนังสือเดินทางไป</span><span class="en-colloc">take a passport</span></span><span class="colloc-chip" data-thai="หนังสือเดินทางหมดอายุ" role="button" tabindex="0"><span class="thai">หนังสือเดินทางหมดอายุ</span><span class="en-colloc">passport expires</span></span></div></td><td><div class="triad"><div class="thai">เวลาต่อวีซ่า ต้องเอาหนังสือเดินทางไปค่ะ</div><div class="roman">wee-laa dtɔ̀ɔ wii-sâa, dtɔ̂ng ao nǎng-sʉ̌ʉ-dəən-thaang bpai khâ</div><div class="eng">When extending a visa, you have to take your passport.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Document" data-colloc='[{"thai": "เอาหนังสือเดินทางไป", "en": "take a passport"}, {"thai": "หนังสือเดินทางหมดอายุ", "en": "passport expires"}]' data-eng="passport" data-ex-eng="When extending a visa, you have to take your passport." data-ex-rom="wee-laa dtɔ̀ɔ wii-sâa, dtɔ̂ng ao nǎng-sʉ̌ʉ-dəən-thaang bpai khâ" data-ex-thai="เวลาต่อวีซ่า ต้องเอาหนังสือเดินทางไปค่ะ" data-grammar='字面是「旅行的書」，所以量詞用 &lt;span class="thai"&gt;เล่ม&lt;/span&gt;。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;เล่ม&lt;/span&gt;&lt;div class="roman"&gt;lêm&lt;/div&gt;&lt;div class="eng"&gt;classifier for books/passports&lt;/div&gt;&lt;/div&gt;' data-rom="nǎng-sʉ̌ʉ-dəən-thaang" data-thai="หนังสือเดินทาง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กระเป๋าเดินทาง</div><div class="roman">grà-bpǎo-dəən-thaang</div><div class="eng">suitcase / luggage</div></div></td><td>Bag</td><td><span class="label review">Review</span> 包包類多用 <span class="thai">ใบ</span>。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">ใบ</span><div class="roman">bai</div><div class="eng">classifier for bags</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ลากกระเป๋าเดินทาง" role="button" tabindex="0"><span class="thai">ลากกระเป๋าเดินทาง</span><span class="en-colloc">pull a suitcase</span></span><span class="colloc-chip" data-thai="กระเป๋าเดินทางใบใหญ่" role="button" tabindex="0"><span class="thai">กระเป๋าเดินทางใบใหญ่</span><span class="en-colloc">a big suitcase</span></span></div></td><td><div class="triad"><div class="thai">ฉันเอากระเป๋าเดินทางใบใหญ่มาเมืองไทยค่ะ</div><div class="roman">chǎn ao grà-bpǎo-dəən-thaang bai yài maa mʉang-thai khâ</div><div class="eng">I brought a big suitcase to Thailand.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bag" data-colloc='[{"thai": "ลากกระเป๋าเดินทาง", "en": "pull a suitcase"}, {"thai": "กระเป๋าเดินทางใบใหญ่", "en": "a big suitcase"}]' data-eng="suitcase / luggage" data-ex-eng="I brought a big suitcase to Thailand." data-ex-rom="chǎn ao grà-bpǎo-dəən-thaang bai yài maa mʉang-thai khâ" data-ex-thai="ฉันเอากระเป๋าเดินทางใบใหญ่มาเมืองไทยค่ะ" data-grammar='&lt;span class="label review"&gt;Review&lt;/span&gt; 包包類多用 &lt;span class="thai"&gt;ใบ&lt;/span&gt;。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;ใบ&lt;/span&gt;&lt;div class="roman"&gt;bai&lt;/div&gt;&lt;div class="eng"&gt;classifier for bags&lt;/div&gt;&lt;/div&gt;' data-rom="grà-bpǎo-dəən-thaang" data-thai="กระเป๋าเดินทาง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กระเป๋าเป้</div><div class="roman">grà-bpǎo bpêe</div><div class="eng">backpack</div></div></td><td>Bag</td><td>背包；去上課、去咖啡店、去旅行都很常用。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">ใบ</span><div class="roman">bai</div><div class="eng">classifier for bags</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="สะพายกระเป๋าเป้" role="button" tabindex="0"><span class="thai">สะพายกระเป๋าเป้</span><span class="en-colloc">carry a backpack</span></span><span class="colloc-chip" data-thai="กระเป๋าเป้ใบเล็ก" role="button" tabindex="0"><span class="thai">กระเป๋าเป้ใบเล็ก</span><span class="en-colloc">a small backpack</span></span></div></td><td><div class="triad"><div class="thai">เวลาไปเรียน ฉันเอากระเป๋าเป้ไปค่ะ</div><div class="roman">wee-laa bpai riian, chǎn ao grà-bpǎo bpêe bpai khâ</div><div class="eng">When I go to class, I take a backpack.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bag" data-colloc='[{"thai": "สะพายกระเป๋าเป้", "en": "carry a backpack"}, {"thai": "กระเป๋าเป้ใบเล็ก", "en": "a small backpack"}]' data-eng="backpack" data-ex-eng="When I go to class, I take a backpack." data-ex-rom="wee-laa bpai riian, chǎn ao grà-bpǎo bpêe bpai khâ" data-ex-thai="เวลาไปเรียน ฉันเอากระเป๋าเป้ไปค่ะ" data-grammar='背包；去上課、去咖啡店、去旅行都很常用。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;ใบ&lt;/span&gt;&lt;div class="roman"&gt;bai&lt;/div&gt;&lt;div class="eng"&gt;classifier for bags&lt;/div&gt;&lt;/div&gt;' data-rom="grà-bpǎo bpêe" data-thai="กระเป๋าเป้" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กระเป๋าสะพาย</div><div class="roman">grà-bpǎo sà-phaai</div><div class="eng">shoulder bag</div></div></td><td>Bag</td><td><span class="thai">สะพาย</span> / <span class="roman">sà-phaai</span> / <span class="eng">carry over shoulder</span>，指背在肩上的包。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">ใบ</span><div class="roman">bai</div><div class="eng">classifier for bags</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="สะพายกระเป๋า" role="button" tabindex="0"><span class="thai">สะพายกระเป๋า</span><span class="en-colloc">carry a bag over the shoulder</span></span><span class="colloc-chip" data-thai="กระเป๋าสะพายสีดำ" role="button" tabindex="0"><span class="thai">กระเป๋าสะพายสีดำ</span><span class="en-colloc">black shoulder bag</span></span></div></td><td><div class="triad"><div class="thai">เวลาไปห้าง ฉันเอากระเป๋าสะพายไปค่ะ</div><div class="roman">wee-laa bpai hâang, chǎn ao grà-bpǎo sà-phaai bpai khâ</div><div class="eng">When I go to the mall, I take a shoulder bag.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bag" data-colloc='[{"thai": "สะพายกระเป๋า", "en": "carry a bag over the shoulder"}, {"thai": "กระเป๋าสะพายสีดำ", "en": "black shoulder bag"}]' data-eng="shoulder bag" data-ex-eng="When I go to the mall, I take a shoulder bag." data-ex-rom="wee-laa bpai hâang, chǎn ao grà-bpǎo sà-phaai bpai khâ" data-ex-thai="เวลาไปห้าง ฉันเอากระเป๋าสะพายไปค่ะ" data-grammar='&lt;span class="thai"&gt;สะพาย&lt;/span&gt; / &lt;span class="roman"&gt;sà-phaai&lt;/span&gt; / &lt;span class="eng"&gt;carry over shoulder&lt;/span&gt;，指背在肩上的包。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;ใบ&lt;/span&gt;&lt;div class="roman"&gt;bai&lt;/div&gt;&lt;div class="eng"&gt;classifier for bags&lt;/div&gt;&lt;/div&gt;' data-rom="grà-bpǎo sà-phaai" data-thai="กระเป๋าสะพาย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กระเป๋าถือ</div><div class="roman">grà-bpǎo thʉ̌ʉ</div><div class="eng">handbag</div></div></td><td>Bag</td><td><span class="thai">ถือ</span> / <span class="roman">thʉ̌ʉ</span> / <span class="eng">hold</span>，手拿包。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">ใบ</span><div class="roman">bai</div><div class="eng">classifier for bags</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ถือกระเป๋า" role="button" tabindex="0"><span class="thai">ถือกระเป๋า</span><span class="en-colloc">hold a bag</span></span><span class="colloc-chip" data-thai="กระเป๋าถือใบใหม่" role="button" tabindex="0"><span class="thai">กระเป๋าถือใบใหม่</span><span class="en-colloc">a new handbag</span></span></div></td><td><div class="triad"><div class="thai">ฉันไม่อยากเอากระเป๋าใหญ่ไป เอากระเป๋าถือใบเล็กพอค่ะ</div><div class="roman">chǎn mâi yàak ao grà-bpǎo yài bpai, ao grà-bpǎo thʉ̌ʉ bai lék phɔɔ khâ</div><div class="eng">I don’t want to take a big bag. A small handbag is enough.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bag" data-colloc='[{"thai": "ถือกระเป๋า", "en": "hold a bag"}, {"thai": "กระเป๋าถือใบใหม่", "en": "a new handbag"}]' data-eng="handbag" data-ex-eng="I don’t want to take a big bag. A small handbag is enough." data-ex-rom="chǎn mâi yàak ao grà-bpǎo yài bpai, ao grà-bpǎo thʉ̌ʉ bai lék phɔɔ khâ" data-ex-thai="ฉันไม่อยากเอากระเป๋าใหญ่ไป เอากระเป๋าถือใบเล็กพอค่ะ" data-grammar='&lt;span class="thai"&gt;ถือ&lt;/span&gt; / &lt;span class="roman"&gt;thʉ̌ʉ&lt;/span&gt; / &lt;span class="eng"&gt;hold&lt;/span&gt;，手拿包。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;ใบ&lt;/span&gt;&lt;div class="roman"&gt;bai&lt;/div&gt;&lt;div class="eng"&gt;classifier for bags&lt;/div&gt;&lt;/div&gt;' data-rom="grà-bpǎo thʉ̌ʉ" data-thai="กระเป๋าถือ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กระเป๋าสตางค์</div><div class="roman">grà-bpǎo sà-dtaang</div><div class="eng">wallet</div></div></td><td>Bag / personal item</td><td><span class="label review">Review</span> Day 4 已學過「錢包不見」相關句型。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">ใบ</span><div class="roman">bai</div><div class="eng">classifier for wallets/bags</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="กระเป๋าสตางค์หาย" role="button" tabindex="0"><span class="thai">กระเป๋าสตางค์หาย</span><span class="en-colloc">wallet is missing</span></span><span class="colloc-chip" data-thai="ลืมกระเป๋าสตางค์" role="button" tabindex="0"><span class="thai">ลืมกระเป๋าสตางค์</span><span class="en-colloc">forget wallet</span></span></div></td><td><div class="triad"><div class="thai">ฉันลืมกระเป๋าสตางค์ไว้ที่คอนโดค่ะ</div><div class="roman">chǎn lʉʉm grà-bpǎo sà-dtaang wái thîi khɔɔn-doo khâ</div><div class="eng">I left my wallet at the condo.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bag / personal item" data-colloc='[{"thai": "กระเป๋าสตางค์หาย", "en": "wallet is missing"}, {"thai": "ลืมกระเป๋าสตางค์", "en": "forget wallet"}]' data-eng="wallet" data-ex-eng="I left my wallet at the condo." data-ex-rom="chǎn lʉʉm grà-bpǎo sà-dtaang wái thîi khɔɔn-doo khâ" data-ex-thai="ฉันลืมกระเป๋าสตางค์ไว้ที่คอนโดค่ะ" data-grammar='&lt;span class="label review"&gt;Review&lt;/span&gt; Day 4 已學過「錢包不見」相關句型。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;ใบ&lt;/span&gt;&lt;div class="roman"&gt;bai&lt;/div&gt;&lt;div class="eng"&gt;classifier for wallets/bags&lt;/div&gt;&lt;/div&gt;' data-rom="grà-bpǎo sà-dtaang" data-thai="กระเป๋าสตางค์" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3>Visa &amp; Immigration</h3>
+<div class="vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">วีซ่า</div><div class="roman">wii-sâa</div><div class="eng">visa</div></div></td><td>Immigration</td><td>外來語。常搭配到期、延長、旅遊簽。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ต่อวีซ่า" role="button" tabindex="0"><span class="thai">ต่อวีซ่า</span><span class="en-colloc">extend a visa</span></span><span class="colloc-chip" data-thai="วีซ่าหมดอายุ" role="button" tabindex="0"><span class="thai">วีซ่าหมดอายุ</span><span class="en-colloc">visa expires</span></span><span class="colloc-chip" data-thai="วีซ่าท่องเที่ยว" role="button" tabindex="0"><span class="thai">วีซ่าท่องเที่ยว</span><span class="en-colloc">tourist visa</span></span></div></td><td><div class="triad"><div class="thai">วีซ่าของฉันหมดอายุวันที่หนึ่งมีนาคมค่ะ</div><div class="roman">wii-sâa khɔ̌ɔng chǎn mòt aa-yú wan-thîi nʉ̀ng mii-naa-khom khâ</div><div class="eng">My visa expires on March 1st.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Immigration" data-colloc='[{"thai": "ต่อวีซ่า", "en": "extend a visa"}, {"thai": "วีซ่าหมดอายุ", "en": "visa expires"}, {"thai": "วีซ่าท่องเที่ยว", "en": "tourist visa"}]' data-eng="visa" data-ex-eng="My visa expires on March 1st." data-ex-rom="wii-sâa khɔ̌ɔng chǎn mòt aa-yú wan-thîi nʉ̀ng mii-naa-khom khâ" data-ex-thai="วีซ่าของฉันหมดอายุวันที่หนึ่งมีนาคมค่ะ" data-grammar="外來語。常搭配到期、延長、旅遊簽。" data-rom="wii-sâa" data-thai="วีซ่า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">วีซ่าท่องเที่ยว</div><div class="roman">wii-sâa thɔ̂ng-thîao</div><div class="eng">tourist visa</div></div></td><td>Immigration</td><td><span class="thai">ท่องเที่ยว</span> / <span class="roman">thɔ̂ng-thîao</span> / <span class="eng">travel / tourism</span>。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="วีซ่าท่องเที่ยวมีอายุสองเดือน" role="button" tabindex="0"><span class="thai">วีซ่าท่องเที่ยวมีอายุสองเดือน</span><span class="en-colloc">a tourist visa is valid for two months</span></span></div></td><td><div class="triad"><div class="thai">วีซ่าท่องเที่ยวมีอายุสองเดือนค่ะ</div><div class="roman">wii-sâa thɔ̂ng-thîao mii aa-yú sɔ̌ɔng dʉan khâ</div><div class="eng">The tourist visa is valid for two months.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Immigration" data-colloc='[{"thai": "วีซ่าท่องเที่ยวมีอายุสองเดือน", "en": "a tourist visa is valid for two months"}]' data-eng="tourist visa" data-ex-eng="The tourist visa is valid for two months." data-ex-rom="wii-sâa thɔ̂ng-thîao mii aa-yú sɔ̌ɔng dʉan khâ" data-ex-thai="วีซ่าท่องเที่ยวมีอายุสองเดือนค่ะ" data-grammar='&lt;span class="thai"&gt;ท่องเที่ยว&lt;/span&gt; / &lt;span class="roman"&gt;thɔ̂ng-thîao&lt;/span&gt; / &lt;span class="eng"&gt;travel / tourism&lt;/span&gt;。' data-rom="wii-sâa thɔ̂ng-thîao" data-thai="วีซ่าท่องเที่ยว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">สำนักงานตรวจคนเข้าเมือง</div><div class="roman">sǎm-nák-ngaan dtrùat khon khâo mʉang</div><div class="eng">Immigration Office</div></div></td><td>Place</td><td>完整正式名稱。口語常用縮寫。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปสำนักงานตรวจคนเข้าเมือง" role="button" tabindex="0"><span class="thai">ไปสำนักงานตรวจคนเข้าเมือง</span><span class="en-colloc">go to the Immigration Office</span></span><span class="colloc-chip" data-thai="ไป ตม." role="button" tabindex="0"><span class="thai">ไป ตม.</span><span class="en-colloc">go to Immigration</span></span></div></td><td><div class="triad"><div class="thai">พรุ่งนี้ฉันต้องไปสำนักงานตรวจคนเข้าเมืองค่ะ</div><div class="roman">phrûng-níi chǎn dtɔ̂ng bpai sǎm-nák-ngaan dtrùat khon khâo mʉang khâ</div><div class="eng">Tomorrow I have to go to the Immigration Office.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Place" data-colloc='[{"thai": "ไปสำนักงานตรวจคนเข้าเมือง", "en": "go to the Immigration Office"}, {"thai": "ไป ตม.", "en": "go to Immigration"}]' data-eng="Immigration Office" data-ex-eng="Tomorrow I have to go to the Immigration Office." data-ex-rom="phrûng-níi chǎn dtɔ̂ng bpai sǎm-nák-ngaan dtrùat khon khâo mʉang khâ" data-ex-thai="พรุ่งนี้ฉันต้องไปสำนักงานตรวจคนเข้าเมืองค่ะ" data-grammar="完整正式名稱。口語常用縮寫。" data-rom="sǎm-nák-ngaan dtrùat khon khâo mʉang" data-thai="สำนักงานตรวจคนเข้าเมือง" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เงิน</div><div class="roman">ngəən</div><div class="eng">money</div></div></td><td>Money</td><td>不可數名詞，不需要一般物品量詞。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอาเงินไป" role="button" tabindex="0"><span class="thai">เอาเงินไป</span><span class="en-colloc">take money</span></span><span class="colloc-chip" data-thai="จ่ายเงิน" role="button" tabindex="0"><span class="thai">จ่ายเงิน</span><span class="en-colloc">pay money</span></span><span class="colloc-chip" data-thai="เงินสด" role="button" tabindex="0"><span class="thai">เงินสด</span><span class="en-colloc">cash</span></span></div></td><td><div class="triad"><div class="thai">ไปตลาดควรเอาเงินสดไปค่ะ</div><div class="roman">bpai dtà-làat khuan ao ngəən-sòt bpai khâ</div><div class="eng">When going to the market, you should take cash.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Money" data-colloc='[{"thai": "เอาเงินไป", "en": "take money"}, {"thai": "จ่ายเงิน", "en": "pay money"}, {"thai": "เงินสด", "en": "cash"}]' data-eng="money" data-ex-eng="When going to the market, you should take cash." data-ex-rom="bpai dtà-làat khuan ao ngəən-sòt bpai khâ" data-ex-thai="ไปตลาดควรเอาเงินสดไปค่ะ" data-grammar="不可數名詞，不需要一般物品量詞。" data-rom="ngəən" data-thai="เงิน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">รูปถ่าย</div><div class="roman">rûup-thàai</div><div class="eng">photo</div></div></td><td>Document item</td><td>照片可用 <span class="thai">รูป</span> 數。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">รูป</span><div class="roman">rûup</div><div class="eng">classifier for photos</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ถ่ายรูป" role="button" tabindex="0"><span class="thai">ถ่ายรูป</span><span class="en-colloc">take a photo</span></span><span class="colloc-chip" data-thai="รูปถ่ายสองรูป" role="button" tabindex="0"><span class="thai">รูปถ่ายสองรูป</span><span class="en-colloc">two photos</span></span><span class="colloc-chip" data-thai="รูปถ่ายติดบัตร" role="button" tabindex="0"><span class="thai">รูปถ่ายติดบัตร</span><span class="en-colloc">ID photo</span></span></div></td><td><div class="triad"><div class="thai">ฉันต้องเอารูปถ่ายสองรูปไปค่ะ</div><div class="roman">chǎn dtɔ̂ng ao rûup-thàai sɔ̌ɔng rûup bpai khâ</div><div class="eng">I have to take two photos.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Document item" data-colloc='[{"thai": "ถ่ายรูป", "en": "take a photo"}, {"thai": "รูปถ่ายสองรูป", "en": "two photos"}, {"thai": "รูปถ่ายติดบัตร", "en": "ID photo"}]' data-eng="photo" data-ex-eng="I have to take two photos." data-ex-rom="chǎn dtɔ̂ng ao rûup-thàai sɔ̌ɔng rûup bpai khâ" data-ex-thai="ฉันต้องเอารูปถ่ายสองรูปไปค่ะ" data-grammar='照片可用 &lt;span class="thai"&gt;รูป&lt;/span&gt; 數。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;รูป&lt;/span&gt;&lt;div class="roman"&gt;rûup&lt;/div&gt;&lt;div class="eng"&gt;classifier for photos&lt;/div&gt;&lt;/div&gt;' data-rom="rûup-thàai" data-thai="รูปถ่าย" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เอกสาร</div><div class="roman">èek-gà-sǎan</div><div class="eng">document</div></div></td><td>Document</td><td>一份文件可用 <span class="thai">ฉบับ</span>；一套文件用 <span class="thai">ชุด</span>。<div class="classifier-note"><strong>量詞：</strong><span class="classifier-chip">ฉบับ / ชุด</span><div class="roman">chà-bàp / chút</div><div class="eng">copy / set</div></div></td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เตรียมเอกสาร" role="button" tabindex="0"><span class="thai">เตรียมเอกสาร</span><span class="en-colloc">prepare documents</span></span><span class="colloc-chip" data-thai="เอกสารครบ" role="button" tabindex="0"><span class="thai">เอกสารครบ</span><span class="en-colloc">documents complete</span></span><span class="colloc-chip" data-thai="เอกสารไม่ครบ" role="button" tabindex="0"><span class="thai">เอกสารไม่ครบ</span><span class="en-colloc">documents incomplete</span></span></div></td><td><div class="triad"><div class="thai">เอกสารยังไม่ครบค่ะ</div><div class="roman">èek-gà-sǎan yang mâi khróp khâ</div><div class="eng">The documents are still incomplete.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Document" data-colloc='[{"thai": "เตรียมเอกสาร", "en": "prepare documents"}, {"thai": "เอกสารครบ", "en": "documents complete"}, {"thai": "เอกสารไม่ครบ", "en": "documents incomplete"}]' data-eng="document" data-ex-eng="The documents are still incomplete." data-ex-rom="èek-gà-sǎan yang mâi khróp khâ" data-ex-thai="เอกสารยังไม่ครบค่ะ" data-grammar='一份文件可用 &lt;span class="thai"&gt;ฉบับ&lt;/span&gt;；一套文件用 &lt;span class="thai"&gt;ชุด&lt;/span&gt;。&lt;div class="classifier-note"&gt;&lt;strong&gt;量詞：&lt;/strong&gt;&lt;span class="classifier-chip"&gt;ฉบับ / ชุด&lt;/span&gt;&lt;div class="roman"&gt;chà-bàp / chút&lt;/div&gt;&lt;div class="eng"&gt;copy / set&lt;/div&gt;&lt;/div&gt;' data-rom="èek-gà-sǎan" data-thai="เอกสาร" type="button">♡ 收藏</button></td></tr></tbody></table></div>
+<h3 class="vocab-group-title">Immigration Actions &amp; Document Status｜延簽與文件</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ต่อวีซ่า</div><div class="roman">dtɔ̀ɔ wii-sâa</div><div class="eng">extend a visa</div></div></td><td>Immigration action</td><td>延長簽證。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปต่อวีซ่า" role="button" tabindex="0"><span class="thai">ไปต่อวีซ่า</span><span class="en-colloc">go extend a visa</span></span></div></td><td><div class="triad"><div class="thai">ฉันต้องไปต่อวีซ่าค่ะ</div><div class="roman">chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ</div><div class="eng">I have to go extend my visa.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Immigration action" data-colloc='[{"thai": "ไปต่อวีซ่า", "en": "go extend a visa"}]' data-eng="extend a visa" data-ex-eng="When extending a visa, you have to take your passport, money, photos, and documents to the Immigration Office." data-ex-rom="wee-laa dtɔ̀ɔ wii-sâa, dtɔ̂ng ao nǎng-sʉ̌ʉ-dəən-thaang, ngəən, rûup-thàai, lɛ́ èek-gà-sǎan bpai sǎm-nák-ngaan dtrùat khon khâo mʉang khâ" data-ex-thai="เวลาต่อวีซ่า ต้องเอาหนังสือเดินทาง เงิน รูปถ่าย และเอกสารไปสำนักงานตรวจคนเข้าเมืองค่ะ" data-example="ฉันต้องไปต่อวีซ่าค่ะ|chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ|I have to go extend my visa." data-grammar="延長簽證。" data-rom="dtɔ̀ɔ wii-sâa" data-thai="ต่อวีซ่า" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ต่ออายุ</div><div class="roman">dtɔ̀ɔ aa-yú</div><div class="eng">renew / extend validity</div></div></td><td>Validity action</td><td>延長有效期，可用於簽證、合約、會員。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ต่ออายุวีซ่า" role="button" tabindex="0"><span class="thai">ต่ออายุวีซ่า</span><span class="en-colloc">renew a visa</span></span></div></td><td><div class="triad"><div class="thai">ต่ออายุวีซ่าได้ไหมคะ</div><div class="roman">dtɔ̀ɔ aa-yú wii-sâa dâai mái khá</div><div class="eng">Can I renew the visa?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Validity action" data-colloc='[{"thai": "ต่ออายุวีซ่า", "en": "renew a visa"}]' data-eng="renew / extend validity" data-ex-eng="Can I renew the visa?" data-ex-rom="dtɔ̀ɔ aa-yú wii-sâa dâai mái khá" data-ex-thai="ต่ออายุวีซ่าได้ไหมคะ" data-example="ต่ออายุวีซ่าได้ไหมคะ|dtɔ̀ɔ aa-yú wii-sâa dâai mái khá|Can I renew the visa?" data-grammar="延長有效期，可用於簽證、合約、會員。" data-rom="dtɔ̀ɔ aa-yú" data-thai="ต่ออายุ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หมดอายุ</div><div class="roman">mòt aa-yú</div><div class="eng">expire</div></div></td><td>Validity status</td><td>Review Day 3；有效期結束。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="วีซ่าหมดอายุ" role="button" tabindex="0"><span class="thai">วีซ่าหมดอายุ</span><span class="en-colloc">visa expires</span></span></div></td><td><div class="triad"><div class="thai">วีซ่าของฉันหมดอายุแล้วค่ะ</div><div class="roman">wii-sâa khɔ̌ɔng chǎn mòt aa-yú lɛ́ɛw khâ</div><div class="eng">My visa has expired.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Validity status" data-colloc='[{"thai": "วีซ่าหมดอายุ", "en": "visa expires"}]' data-eng="expire" data-ex-eng="My visa expires on March 1st." data-ex-rom="wii-sâa khɔ̌ɔng chǎn mòt aa-yú wan-thîi nʉ̀ng mii-naa-khom khâ" data-ex-thai="วีซ่าของฉันหมดอายุวันที่หนึ่งมีนาคมค่ะ" data-example="วีซ่าของฉันหมดอายุแล้วค่ะ|wii-sâa khɔ̌ɔng chǎn mòt aa-yú lɛ́ɛw khâ|My visa has expired." data-grammar="Review Day 3；有效期結束。" data-rom="mòt aa-yú" data-thai="หมดอายุ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">มีอายุ</div><div class="roman">mii aa-yú</div><div class="eng">be valid for</div></div></td><td>Validity status</td><td>後面接時間長度。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="มีอายุสองเดือน" role="button" tabindex="0"><span class="thai">มีอายุสองเดือน</span><span class="en-colloc">valid for two months</span></span></div></td><td><div class="triad"><div class="thai">วีซ่าท่องเที่ยวมีอายุสองเดือนค่ะ</div><div class="roman">wii-sâa thɔ̂ng-thîao mii aa-yú sɔ̌ɔng dʉan khâ</div><div class="eng">A tourist visa is valid for two months.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Validity status" data-colloc='[{"thai": "มีอายุสองเดือน", "en": "valid for two months"}]' data-eng="be valid for" data-ex-eng="The tourist visa is valid for two months." data-ex-rom="wii-sâa thɔ̂ng-thîao mii aa-yú sɔ̌ɔng dʉan khâ" data-ex-thai="วีซ่าท่องเที่ยวมีอายุสองเดือนค่ะ" data-example="วีซ่าท่องเที่ยวมีอายุสองเดือนค่ะ|wii-sâa thɔ̂ng-thîao mii aa-yú sɔ̌ɔng dʉan khâ|A tourist visa is valid for two months." data-grammar="後面接時間長度。" data-rom="mii aa-yú" data-thai="มีอายุ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เตรียมเอกสาร</div><div class="roman">dtriam èek-gà-sǎan</div><div class="eng">prepare documents</div></div></td><td>Document action</td><td>去學校、銀行、移民局都實用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอกสารครบ" role="button" tabindex="0"><span class="thai">เอกสารครบ</span><span class="en-colloc">documents complete</span></span></div></td><td><div class="triad"><div class="thai">ต้องเตรียมเอกสารให้ครบค่ะ</div><div class="roman">dtɔ̂ng dtriam èek-gà-sǎan hâi khróp khâ</div><div class="eng">You have to prepare all the documents.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Document action" data-colloc='[{"thai": "เอกสารครบ", "en": "documents complete"}]' data-eng="prepare documents" data-ex-eng="You have to prepare all the documents." data-ex-rom="dtɔ̂ng dtriam èek-gà-sǎan hâi khróp khâ" data-ex-thai="ต้องเตรียมเอกสารให้ครบค่ะ" data-example="ต้องเตรียมเอกสารให้ครบค่ะ|dtɔ̂ng dtriam èek-gà-sǎan hâi khróp khâ|You have to prepare all the documents." data-grammar="去學校、銀行、移民局都實用。" data-rom="dtriam èek-gà-sǎan" data-thai="เตรียมเอกสาร" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">เอกสารไม่ครบ</div><div class="roman">èek-gà-sǎan mâi khróp</div><div class="eng">documents are incomplete</div></div></td><td>Document status</td><td>櫃台常聽到。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอกสารครบ" role="button" tabindex="0"><span class="thai">เอกสารครบ</span><span class="en-colloc">documents complete</span></span></div></td><td><div class="triad"><div class="thai">เอกสารไม่ครบค่ะ</div><div class="roman">èek-gà-sǎan mâi khróp khâ</div><div class="eng">The documents are incomplete.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Document status" data-colloc='[{"thai": "เอกสารครบ", "en": "documents complete"}]' data-eng="documents are incomplete" data-ex-eng="If the documents are incomplete, you have to come back again." data-ex-rom="thâa èek-gà-sǎan mâi khróp, dtɔ̂ng glàp maa mài khâ" data-ex-thai="ถ้าเอกสารไม่ครบ ต้องกลับมาใหม่ค่ะ" data-example="เอกสารไม่ครบค่ะ|èek-gà-sǎan mâi khróp khâ|The documents are incomplete." data-grammar="櫃台常聽到。" data-rom="èek-gà-sǎan mâi khróp" data-thai="เอกสารไม่ครบ" type="button">♡ 收藏</button></td></tr></tbody></table></div><h3 class="vocab-group-title">Beach &amp; Bangkok Carry-on Items｜海邊與曼谷隨身物品</h3><div class="vocab-scroll hybrid-vocab-scroll"><table><thead><tr><th class="vocab-triad-header">Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">ชุดว่ายน้ำ</div><div class="roman">chút wâai-náam</div><div class="eng">swimsuit</div></div></td><td>Beach item</td><td>量詞：ชุด。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอาชุดว่ายน้ำไป" role="button" tabindex="0"><span class="thai">เอาชุดว่ายน้ำไป</span><span class="en-colloc">take a swimsuit</span></span></div></td><td><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำไปทะเลค่ะ</div><div class="roman">chǎn ao chút wâai-náam bpai thá-lee khâ</div><div class="eng">I take a swimsuit to the beach.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "เอาชุดว่ายน้ำไป", "en": "take a swimsuit"}]' data-eng="swimsuit" data-ex-eng="I take a swimsuit, towel, sunscreen, and sunglasses." data-ex-rom="chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ" data-example="ฉันเอาชุดว่ายน้ำไปทะเลค่ะ|chǎn ao chút wâai-náam bpai thá-lee khâ|I take a swimsuit to the beach." data-grammar="量詞：ชุด。" data-rom="chút wâai-náam" data-thai="ชุดว่ายน้ำ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">แว่นตาว่ายน้ำ</div><div class="roman">wɛ̂ɛn-dtaa wâai-náam</div><div class="eng">swimming goggles</div></div></td><td>Beach item</td><td>量詞可用 คู่ / อัน。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใส่แว่นตาว่ายน้ำ" role="button" tabindex="0"><span class="thai">ใส่แว่นตาว่ายน้ำ</span><span class="en-colloc">wear goggles</span></span></div></td><td><div class="triad"><div class="thai">ถ้าว่ายน้ำในสระ ฉันชอบใส่แว่นตาว่ายน้ำค่ะ</div><div class="roman">thâa wâai-náam nai sà, chǎn chɔ̂ɔp sài wɛ̂ɛn-dtaa wâai-náam khâ</div><div class="eng">I like wearing goggles in a pool.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "ใส่แว่นตาว่ายน้ำ", "en": "wear goggles"}]' data-eng="swimming goggles" data-ex-eng="I like wearing goggles in a pool." data-ex-rom="thâa wâai-náam nai sà, chǎn chɔ̂ɔp sài wɛ̂ɛn-dtaa wâai-náam khâ" data-ex-thai="ถ้าว่ายน้ำในสระ ฉันชอบใส่แว่นตาว่ายน้ำค่ะ" data-example="ถ้าว่ายน้ำในสระ ฉันชอบใส่แว่นตาว่ายน้ำค่ะ|thâa wâai-náam nai sà, chǎn chɔ̂ɔp sài wɛ̂ɛn-dtaa wâai-náam khâ|I like wearing goggles in a pool." data-grammar="量詞可用 คู่ / อัน。" data-rom="wɛ̂ɛn-dtaa wâai-náam" data-thai="แว่นตาว่ายน้ำ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ผ้าเช็ดตัว</div><div class="roman">phâa-chét-dtua</div><div class="eng">towel</div></div></td><td>Beach item</td><td>量詞：ผืน。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ผ้าเช็ดตัวสองผืน" role="button" tabindex="0"><span class="thai">ผ้าเช็ดตัวสองผืน</span><span class="en-colloc">two towels</span></span></div></td><td><div class="triad"><div class="thai">ฉันเอาผ้าเช็ดตัวสองผืนไปค่ะ</div><div class="roman">chǎn ao phâa-chét-dtua sɔ̌ɔng phʉ̌ʉn bpai khâ</div><div class="eng">I take two towels.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "ผ้าเช็ดตัวสองผืน", "en": "two towels"}]' data-eng="towel" data-ex-eng="I take a swimsuit, towel, sunscreen, and sunglasses." data-ex-rom="chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ" data-example="ฉันเอาผ้าเช็ดตัวสองผืนไปค่ะ|chǎn ao phâa-chét-dtua sɔ̌ɔng phʉ̌ʉn bpai khâ|I take two towels." data-grammar="量詞：ผืน。" data-rom="phâa-chét-dtua" data-thai="ผ้าเช็ดตัว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ร่ม</div><div class="roman">rôm</div><div class="eng">umbrella</div></div></td><td>Beach item</td><td>量詞：คัน。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอาร่มไป" role="button" tabindex="0"><span class="thai">เอาร่มไป</span><span class="en-colloc">take an umbrella</span></span></div></td><td><div class="triad"><div class="thai">วันนี้แดดแรง เอาร่มไปด้วยค่ะ</div><div class="roman">wan-níi dɛ̀ɛt rɛɛng, ao rôm bpai dûai khâ</div><div class="eng">The sun is strong today; take an umbrella too.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "เอาร่มไป", "en": "take an umbrella"}]' data-eng="umbrella" data-ex-eng="I take a swimsuit, towel, umbrella, and sunglasses." data-ex-rom="chǎn ao chút wâai-náam, phâa-chét-dtua, rôm, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ร่ม และแว่นกันแดดไปค่ะ" data-example="วันนี้แดดแรง เอาร่มไปด้วยค่ะ|wan-níi dɛ̀ɛt rɛɛng, ao rôm bpai dûai khâ|The sun is strong today; take an umbrella too." data-grammar="量詞：คัน。" data-rom="rôm" data-thai="ร่ม" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">แว่นกันแดด</div><div class="roman">wɛ̂ɛn gan-dɛ̀ɛt</div><div class="eng">sunglasses</div></div></td><td>Beach item</td><td>量詞常用 คู่。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใส่แว่นกันแดด" role="button" tabindex="0"><span class="thai">ใส่แว่นกันแดด</span><span class="en-colloc">wear sunglasses</span></span></div></td><td><div class="triad"><div class="thai">ฉันใส่แว่นกันแดดเวลาไปทะเลค่ะ</div><div class="roman">chǎn sài wɛ̂ɛn gan-dɛ̀ɛt wee-laa bpai thá-lee khâ</div><div class="eng">I wear sunglasses when I go to the beach.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "ใส่แว่นกันแดด", "en": "wear sunglasses"}]' data-eng="sunglasses" data-ex-eng="I take a swimsuit, towel, sunscreen, and sunglasses." data-ex-rom="chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ" data-example="ฉันใส่แว่นกันแดดเวลาไปทะเลค่ะ|chǎn sài wɛ̂ɛn gan-dɛ̀ɛt wee-laa bpai thá-lee khâ|I wear sunglasses when I go to the beach." data-grammar="量詞常用 คู่。" data-rom="wɛ̂ɛn gan-dɛ̀ɛt" data-thai="แว่นกันแดด" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หมวก</div><div class="roman">mùak</div><div class="eng">hat / cap</div></div></td><td>Beach item</td><td>量詞：ใบ。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="หมวกใบใหญ่" role="button" tabindex="0"><span class="thai">หมวกใบใหญ่</span><span class="en-colloc">a large hat</span></span></div></td><td><div class="triad"><div class="thai">ฉันเอาหมวกไปด้วยค่ะ</div><div class="roman">chǎn ao mùak bpai dûai khâ</div><div class="eng">I take a hat too.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "หมวกใบใหญ่", "en": "a large hat"}]' data-eng="hat / cap" data-ex-eng="I’ll take a swimsuit, towel, hat, and sunglasses." data-ex-rom="chǎn ao chút wâai-náam, phâa-chét-dtua, mùak, lɛ́ɛw gɔ̂ɔ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว หมวก แล้วก็แว่นกันแดดไปค่ะ" data-example="ฉันเอาหมวกไปด้วยค่ะ|chǎn ao mùak bpai dûai khâ|I take a hat too." data-grammar="量詞：ใบ。" data-rom="mùak" data-thai="หมวก" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">รองเท้าแตะ</div><div class="roman">rɔɔng-tháo dtɛ̀</div><div class="eng">sandals / flip-flops</div></div></td><td>Beach item</td><td>量詞：คู่。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใส่รองเท้าแตะ" role="button" tabindex="0"><span class="thai">ใส่รองเท้าแตะ</span><span class="en-colloc">wear flip-flops</span></span></div></td><td><div class="triad"><div class="thai">ไปทะเลใส่รองเท้าแตะสบายค่ะ</div><div class="roman">bpai thá-lee sài rɔɔng-tháo dtɛ̀ sà-baai khâ</div><div class="eng">Flip-flops are comfortable at the beach.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Beach item" data-colloc='[{"thai": "ใส่รองเท้าแตะ", "en": "wear flip-flops"}]' data-eng="sandals / flip-flops" data-ex-eng="Flip-flops are comfortable at the beach." data-ex-rom="bpai thá-lee sài rɔɔng-tháo dtɛ̀ sà-baai khâ" data-ex-thai="ไปทะเลใส่รองเท้าแตะสบายค่ะ" data-example="ไปทะเลใส่รองเท้าแตะสบายค่ะ|bpai thá-lee sài rɔɔng-tháo dtɛ̀ sà-baai khâ|Flip-flops are comfortable at the beach." data-grammar="量詞：คู่。" data-rom="rɔɔng-tháo dtɛ̀" data-thai="รองเท้าแตะ" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">กล้องถ่ายรูป</div><div class="roman">glɔ̂ng-thàai-rûup</div><div class="eng">camera</div></div></td><td>Travel item</td><td>量詞：ตัว。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอากล้องไป" role="button" tabindex="0"><span class="thai">เอากล้องไป</span><span class="en-colloc">take a camera</span></span></div></td><td><div class="triad"><div class="thai">อย่าลืมเอากล้องถ่ายรูปไปนะคะ</div><div class="roman">yàa lʉʉm ao glɔ̂ng-thàai-rûup bpai ná khá</div><div class="eng">Do not forget to take a camera.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Travel item" data-colloc='[{"thai": "เอากล้องไป", "en": "take a camera"}]' data-eng="camera" data-ex-eng="I took a camera, a hat, and sunglasses." data-ex-rom="ao glɔ̂ng-thàai-rûup, mùak, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="เอากล้องถ่ายรูป หมวก และแว่นกันแดดไปค่ะ" data-example="อย่าลืมเอากล้องถ่ายรูปไปนะคะ|yàa lʉʉm ao glɔ̂ng-thàai-rûup bpai ná khá|Do not forget to take a camera." data-grammar="量詞：ตัว。" data-rom="glɔ̂ng-thàai-rûup" data-thai="กล้องถ่ายรูป" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ครีมกันแดด</div><div class="roman">khriim gan-dɛ̀ɛt</div><div class="eng">sunscreen</div></div></td><td>Bangkok add-on</td><td>泰國日照強，很實用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ทาครีมกันแดด" role="button" tabindex="0"><span class="thai">ทาครีมกันแดด</span><span class="en-colloc">apply sunscreen</span></span></div></td><td><div class="triad"><div class="thai">เวลาไปทะเล ฉันต้องเอาครีมกันแดดไปค่ะ</div><div class="roman">wee-laa bpai thá-lee chǎn dtɔ̂ng ao khriim gan-dɛ̀ɛt bpai khâ</div><div class="eng">I have to take sunscreen to the beach.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bangkok add-on" data-colloc='[{"thai": "ทาครีมกันแดด", "en": "apply sunscreen"}]' data-eng="sunscreen" data-ex-eng="I take a swimsuit, towel, sunscreen, and sunglasses." data-ex-rom="chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ" data-ex-thai="ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ" data-example="เวลาไปทะเล ฉันต้องเอาครีมกันแดดไปค่ะ|wee-laa bpai thá-lee chǎn dtɔ̂ng ao khriim gan-dɛ̀ɛt bpai khâ|I have to take sunscreen to the beach." data-grammar="泰國日照強，很實用。" data-rom="khriim gan-dɛ̀ɛt" data-thai="ครีมกันแดด" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">พาวเวอร์แบงก์</div><div class="roman">phaao-wə̂ə-bɛɛng</div><div class="eng">power bank</div></div></td><td>Bangkok add-on</td><td>一天外出、叫車、拍照常用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอาพาวเวอร์แบงก์ไป" role="button" tabindex="0"><span class="thai">เอาพาวเวอร์แบงก์ไป</span><span class="en-colloc">take a power bank</span></span></div></td><td><div class="triad"><div class="thai">ถ้าไปเที่ยวทั้งวัน ควรเอาพาวเวอร์แบงก์ไปค่ะ</div><div class="roman">thâa bpai thîao tháng wan khuan ao phaao-wə̂ə-bɛɛng bpai khâ</div><div class="eng">Bring a power bank when travelling all day.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bangkok add-on" data-colloc='[{"thai": "เอาพาวเวอร์แบงก์ไป", "en": "take a power bank"}]' data-eng="power bank" data-ex-eng="Bring a power bank when travelling all day." data-ex-rom="thâa bpai thîao tháng wan khuan ao phaao-wə̂ə-bɛɛng bpai khâ" data-ex-thai="ถ้าไปเที่ยวทั้งวัน ควรเอาพาวเวอร์แบงก์ไปค่ะ" data-example="ถ้าไปเที่ยวทั้งวัน ควรเอาพาวเวอร์แบงก์ไปค่ะ|thâa bpai thîao tháng wan khuan ao phaao-wə̂ə-bɛɛng bpai khâ|Bring a power bank when travelling all day." data-grammar="一天外出、叫車、拍照常用。" data-rom="phaao-wə̂ə-bɛɛng" data-thai="พาวเวอร์แบงก์" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ทิชชู่เปียก</div><div class="roman">thít-chûu bpìak</div><div class="eng">wet wipes</div></div></td><td>Bangkok add-on</td><td>夜市、海邊、小吃店都實用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="เอาทิชชู่เปียกไปด้วย" role="button" tabindex="0"><span class="thai">เอาทิชชู่เปียกไปด้วย</span><span class="en-colloc">take wet wipes too</span></span></div></td><td><div class="triad"><div class="thai">ฉันเอาทิชชู่เปียกไปด้วยค่ะ</div><div class="roman">chǎn ao thít-chûu bpìak bpai dûai khâ</div><div class="eng">I take wet wipes too.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Bangkok add-on" data-colloc='[{"thai": "เอาทิชชู่เปียกไปด้วย", "en": "take wet wipes too"}]' data-eng="wet wipes" data-ex-eng="I take wet wipes too." data-ex-rom="chǎn ao thít-chûu bpìak bpai dûai khâ" data-ex-thai="ฉันเอาทิชชู่เปียกไปด้วยค่ะ" data-example="ฉันเอาทิชชู่เปียกไปด้วยค่ะ|chǎn ao thít-chûu bpìak bpai dûai khâ|I take wet wipes too." data-grammar="夜市、海邊、小吃店都實用。" data-rom="thít-chûu bpìak" data-thai="ทิชชู่เปียก" type="button">♡ 收藏</button></td></tr></tbody></table></div></section>
+<section class="tab-content" id="classifiers">
+<h2>Classifier Table</h2>
+<table>
+<thead>
+<tr>
+<th>Classifier</th>
+<th>Used For</th>
+<th>Why this classifier is used</th>
+<th>Correct Example</th>
+<th>Common Mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="classifier-chip">ใบ</span><div class="triad"><div class="thai">ใบ</div><div class="roman">bai</div><div class="eng">classifier for bags, hats, helmets</div></div></td>
+<td><div class="triad"><div class="thai">กระเป๋า / หมวก / หมวกกันน็อก</div><div class="roman">grà-bpǎo / mùak / mùak gan-nɔ́k</div><div class="eng">bag / hat / helmet</div></div></td>
+<td>包包、帽子、安全帽這類物品常用。</td>
+<td><div class="triad"><div class="thai">กระเป๋าเป้หนึ่งใบ</div><div class="roman">grà-bpǎo bpêe nʉ̀ng bai</div><div class="eng">one backpack</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要說 <span class="thai">กระเป๋าเป้หนึ่งอัน</span> / <span class="roman">grà-bpǎo bpêe nʉ̀ng an</span> / <span class="eng">one backpack using wrong classifier</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">เล่ม</span><div class="triad"><div class="thai">เล่ม</div><div class="roman">lêm</div><div class="eng">classifier for books/passports</div></div></td>
+<td><div class="triad"><div class="thai">หนังสือ / หนังสือเดินทาง</div><div class="roman">nǎng-sʉ̌ʉ / nǎng-sʉ̌ʉ-dəən-thaang</div><div class="eng">book / passport</div></div></td>
+<td>護照泰文裡有「書」的概念，所以用書本量詞。</td>
+<td><div class="triad"><div class="thai">หนังสือเดินทางหนึ่งเล่ม</div><div class="roman">nǎng-sʉ̌ʉ-dəən-thaang nʉ̀ng lêm</div><div class="eng">one passport</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要用 <span class="thai">ใบ</span> / <span class="roman">bai</span> / <span class="eng">classifier for bags</span> 數護照。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">คู่</span><div class="triad"><div class="thai">คู่</div><div class="roman">khûu</div><div class="eng">pair</div></div></td>
+<td><div class="triad"><div class="thai">รองเท้า / แว่นตา</div><div class="roman">rɔɔng-tháo / wɛ̂ɛn-dtaa</div><div class="eng">shoes / glasses</div></div></td>
+<td>成雙成對的東西。</td>
+<td><div class="triad"><div class="thai">รองเท้าแตะหนึ่งคู่</div><div class="roman">rɔɔng-tháo dtɛ̀ nʉ̀ng khûu</div><div class="eng">one pair of sandals</div></div></td>
+<td><span class="label warn">Common mistake</span> 鞋子不要用 <span class="thai">ใบ</span> / <span class="roman">bai</span> / <span class="eng">classifier for bags</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">ตัว</span><div class="triad"><div class="thai">ตัว</div><div class="roman">dtua</div><div class="eng">classifier for clothes / some devices</div></div></td>
+<td><div class="triad"><div class="thai">เสื้อกันฝน / เสื้อกันหนาว / กล้องถ่ายรูป</div><div class="roman">sʉ̂a gan-fǒn / sʉ̂a gan-nǎao / glɔ̂ng-thàai-rûup</div><div class="eng">raincoat / jacket / camera</div></div></td>
+<td>衣服類常用；相機、某些裝置也常用。</td>
+<td><div class="triad"><div class="thai">เสื้อกันหนาวหนึ่งตัว</div><div class="roman">sʉ̂a gan-nǎao nʉ̀ng dtua</div><div class="eng">one jacket</div></div></td>
+<td><span class="label warn">Common mistake</span> 衣服不要用 <span class="thai">ใบ</span> / <span class="roman">bai</span> / <span class="eng">classifier for bags</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">ผืน</span><div class="triad"><div class="thai">ผืน</div><div class="roman">phʉ̌ʉn</div><div class="eng">classifier for cloth pieces</div></div></td>
+<td><div class="triad"><div class="thai">ผ้าเช็ดตัว / ผ้าห่ม / ผ้า</div><div class="roman">phâa-chét-dtua / phâa-hòm / phâa</div><div class="eng">towel / blanket / cloth</div></div></td>
+<td>布料、毛巾、大片布類。</td>
+<td><div class="triad"><div class="thai">ผ้าเช็ดตัวสองผืน</div><div class="roman">phâa-chét-dtua sɔ̌ɔng phʉ̌ʉn</div><div class="eng">two towels</div></div></td>
+<td><span class="label warn">Common mistake</span> 毛巾不要用 <span class="thai">ตัว</span> / <span class="roman">dtua</span> / <span class="eng">classifier for clothes</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">คัน</span><div class="triad"><div class="thai">คัน</div><div class="roman">khan</div><div class="eng">classifier for umbrellas/vehicles</div></div></td>
+<td><div class="triad"><div class="thai">ร่ม / รถ / มอเตอร์ไซค์</div><div class="roman">rôm / rót / mɔɔ-dtə̂ə-sai</div><div class="eng">umbrella / car / motorbike</div></div></td>
+<td>雨傘和交通工具常用。</td>
+<td><div class="triad"><div class="thai">ร่มหนึ่งคัน</div><div class="roman">rôm nʉ̀ng khan</div><div class="eng">one umbrella</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要說 <span class="thai">ร่มหนึ่งใบ</span> / <span class="roman">rôm nʉ̀ng bai</span> / <span class="eng">one umbrella using wrong classifier</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">รูป</span><div class="triad"><div class="thai">รูป</div><div class="roman">rûup</div><div class="eng">classifier for photos</div></div></td>
+<td><div class="triad"><div class="thai">รูปถ่าย</div><div class="roman">rûup-thàai</div><div class="eng">photo</div></div></td>
+<td>照片本身也可以用 <span class="thai">รูป</span> 數。</td>
+<td><div class="triad"><div class="thai">รูปถ่ายสองรูป</div><div class="roman">rûup-thàai sɔ̌ɔng rûup</div><div class="eng">two photos</div></div></td>
+<td><span class="label warn">Common mistake</span> 初學先避免全部用 <span class="thai">อัน</span> / <span class="roman">an</span> / <span class="eng">general object classifier</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-chip">ฉบับ / ชุด</span><div class="triad"><div class="thai">ฉบับ / ชุด</div><div class="roman">chà-bàp / chút</div><div class="eng">copy / set</div></div></td>
+<td><div class="triad"><div class="thai">เอกสาร / สัญญา</div><div class="roman">èek-gà-sǎan / sǎn-yaa</div><div class="eng">documents / contract</div></div></td>
+<td>單份文件用 <span class="thai">ฉบับ</span>；一套資料用 <span class="thai">ชุด</span>。</td>
+<td><div class="triad"><div class="thai">เอกสารหนึ่งชุด</div><div class="roman">èek-gà-sǎan nʉ̀ng chút</div><div class="eng">one set of documents</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要所有文件都用 <span class="thai">อัน</span> / <span class="roman">an</span> / <span class="eng">general object classifier</span>。</td>
+</tr>
+</tbody>
+</table>
+<div class="tip blue">
+<strong>Classifier Quick Review：</strong>
+<p><span class="thai">กระเป๋า / หมวก</span>｜<span class="roman">grà-bpǎo / mùak</span>｜<span class="eng">bag / hat</span> → <span class="classifier-chip">ใบ</span></p>
+<p><span class="thai">รองเท้า / แว่นตา</span>｜<span class="roman">rɔɔng-tháo / wɛ̂ɛn-dtaa</span>｜<span class="eng">shoes / glasses</span> → <span class="classifier-chip">คู่</span></p>
+<p><span class="thai">เสื้อ</span>｜<span class="roman">sʉ̂a</span>｜<span class="eng">shirt / clothing</span> → <span class="classifier-chip">ตัว</span></p>
+<p><span class="thai">ผ้า</span>｜<span class="roman">phâa</span>｜<span class="eng">cloth</span> → <span class="classifier-chip">ผืน</span></p>
+<p><span class="thai">หนังสือเดินทาง</span>｜<span class="roman">nǎng-sʉ̌ʉ-dəən-thaang</span>｜<span class="eng">passport</span> → <span class="classifier-chip">เล่ม</span></p>
+</div>
+</section><section class="tab-content" id="supplement"><h2>Supplement</h2><div class="supplement-section">
+<h3 class="supplement-section-title">บ้าง / มั่ง｜問「有哪些？」</h3>
+<h3>Core Pattern</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + Verb + Question Word + บ้าง + คะ/ครับ</div>
+<div class="roman">Subject + Verb + Question Word + bâang + khá/khráp</div>
+<div class="eng">What / where / who are some that subject verbs?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Question Word</th>
+<th>Thai / Romanization / English</th>
+<th>Example Question</th>
+<th>Natural Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What things?</td>
+<td><div class="triad"><div class="thai">อะไรบ้าง</div><div class="roman">à-rai bâang</div><div class="eng">what things / what are some</div></div></td>
+<td><div class="triad"><div class="thai">คุณเอาอะไรไปทะเลบ้างคะ</div><div class="roman">khun ao à-rai bpai thá-lee bâang khá</div><div class="eng">What things do you take to the beach?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาหมวก ร่ม แล้วก็แว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao mùak, rôm, lɛ́ɛw gɔ̂ɔ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I take a hat, umbrella, and sunglasses.</div></div></td>
+</tr>
+<tr>
+<td>Which places?</td>
+<td><div class="triad"><div class="thai">ที่ไหนบ้าง</div><div class="roman">thîi-nǎi bâang</div><div class="eng">which places</div></div></td>
+<td><div class="triad"><div class="thai">คุณไปที่ไหนบ้างคะ</div><div class="roman">khun bpai thîi-nǎi bâang khá</div><div class="eng">Which places did you go to?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันไปสยาม อโศก และทองหล่อค่ะ</div><div class="roman">chǎn bpai sà-yǎam, à-sɔ̀ɔk, lɛ́ thɔɔng-lɔ̀ɔ khâ</div><div class="eng">I went to Siam, Asok, and Thong Lo.</div></div></td>
+</tr>
+<tr>
+<td>Who all?</td>
+<td><div class="triad"><div class="thai">ใครบ้าง</div><div class="roman">khrai bâang</div><div class="eng">who all / who are some people</div></div></td>
+<td><div class="triad"><div class="thai">คุณพาใครไปทะเลบ้างคะ</div><div class="roman">khun phaa khrai bpai thá-lee bâang khá</div><div class="eng">Who did you take to the beach?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันพาแฟนกับเพื่อนไปค่ะ</div><div class="roman">chǎn phaa fɛɛn gàp phʉ̂an bpai khâ</div><div class="eng">I took my partner and friend.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Answer Levels</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Answer Type</th>
+<th>Pattern</th>
+<th>Example</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only A</td>
+<td><div class="triad"><div class="thai">A เท่านั้นค่ะ</div><div class="roman">A thâo-nán khâ</div><div class="eng">Only A.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอากระเป๋าเป้เท่านั้นค่ะ</div><div class="roman">chǎn ao grà-bpǎo bpêe thâo-nán khâ</div><div class="eng">I only brought a backpack.</div></div></td>
+<td>簡單清楚。</td>
+</tr>
+<tr>
+<td>A and B</td>
+<td><div class="triad"><div class="thai">A กับ B ค่ะ</div><div class="roman">A gàp B khâ</div><div class="eng">A and B.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาหนังสือเดินทางกับเงินมาค่ะ</div><div class="roman">chǎn ao nǎng-sʉ̌ʉ-dəən-thaang gàp ngəən maa khâ</div><div class="eng">I brought my passport and money.</div></div></td>
+<td>兩個東西時很自然。</td>
+</tr>
+<tr>
+<td>A, B, C and D</td>
+<td><div class="triad"><div class="thai">A, B, C และ D ค่ะ</div><div class="roman">A, B, C lɛ́ D khâ</div><div class="eng">A, B, C, and D.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาเงิน หนังสือเดินทาง รูปถ่าย และเอกสารไปค่ะ</div><div class="roman">chǎn ao ngəən, nǎng-sʉ̌ʉ-dəən-thaang, rûup-thàai, lɛ́ èek-gà-sǎan bpai khâ</div><div class="eng">I took money, passport, photos, and documents.</div></div></td>
+<td>正式列舉。</td>
+</tr>
+<tr>
+<td>A, B, C and many others</td>
+<td><div class="triad"><div class="thai">A, B, C แล้วก็อีกหลายอย่างค่ะ</div><div class="roman">A, B, C lɛ́ɛw gɔ̂ɔ ìik lǎai yàang khâ</div><div class="eng">A, B, C, and many other things.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำ ร่ม หมวก แล้วก็อีกหลายอย่างไปค่ะ</div><div class="roman">chǎn ao chút wâai-náam, rôm, mùak, lɛ́ɛw gɔ̂ɔ ìik lǎai yàang bpai khâ</div><div class="eng">I took a swimsuit, umbrella, hat, and many other things.</div></div></td>
+<td>口語、自然，不用把全部講完。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip blue">
+<strong>語感補充：</strong>
+<span class="thai">คุณเอาอะไรไปคะ</span> /
+      <span class="roman">khun ao à-rai bpai khá</span> /
+      <span class="eng">What did you take?</span>
+      可以問單一物品；
+      <span class="thai">คุณเอาอะไรไปบ้างคะ</span> /
+      <span class="roman">khun ao à-rai bpai bâang khá</span> /
+      <span class="eng">What things did you take?</span>
+      比較像「你都帶了哪些東西？」
+    </div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">เอาไป / เอามา｜帶去 / 帶來</h3>
+<h3>Core Difference</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Thai / Romanization / English</th>
+<th>Direction Logic</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bring here</td>
+<td><div class="triad"><div class="thai">เอา...มา</div><div class="roman">ao ... maa</div><div class="eng">bring ... here / bring ... to speaker’s side</div></div></td>
+<td><span class="thai">มา</span> 往說話者/目前焦點這邊。</td>
+<td><div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div></td>
+</tr>
+<tr>
+<td>take there</td>
+<td><div class="triad"><div class="thai">เอา...ไป</div><div class="roman">ao ... bpai</div><div class="eng">take ... there / take ... away</div></div></td>
+<td><span class="thai">ไป</span> 往別處/目的地去。</td>
+<td><div class="triad"><div class="thai">คุณเอาอะไรไปทะเลบ้างคะ</div><div class="roman">khun ao à-rai bpai thá-lee bâang khá</div><div class="eng">What things do you take to the beach?</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Textbook-style Questions</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Thai / Romanization / English</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帶什麼來泰國</td>
+<td><div class="triad"><div class="thai">เวลาคุณมาเมืองไทย คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">wee-laa khun maa mʉang-thai, khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">When you come to Thailand, what things do you bring to Thailand?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาหนังสือเดินทาง เงิน กระเป๋าเป้ แล้วก็อีกหลายอย่างมาค่ะ</div><div class="roman">chǎn ao nǎng-sʉ̌ʉ-dəən-thaang, ngəən, grà-bpǎo bpêe, lɛ́ɛw gɔ̂ɔ ìik lǎai yàang maa khâ</div><div class="eng">I brought a passport, money, a backpack, and many other things.</div></div></td>
+</tr>
+<tr>
+<td>帶什麼去海邊</td>
+<td><div class="triad"><div class="thai">เวลาคุณไปทะเล คุณเอาอะไรไปทะเลบ้างคะ</div><div class="roman">wee-laa khun bpai thá-lee, khun ao à-rai bpai thá-lee bâang khá</div><div class="eng">When you go to the beach, what do you take to the beach?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ร่ม และแว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao chút wâai-náam, phâa-chét-dtua, rôm, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I take a swimsuit, towel, umbrella, and sunglasses.</div></div></td>
+</tr>
+<tr>
+<td>帶什麼去移民局</td>
+<td><div class="triad"><div class="thai">เวลาคุณไปสำนักงานตรวจคนเข้าเมือง คุณเอาอะไรไปบ้างคะ</div><div class="roman">wee-laa khun bpai sǎm-nák-ngaan dtrùat khon khâo mʉang, khun ao à-rai bpai bâang khá</div><div class="eng">When you go to the Immigration Office, what do you take?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาหนังสือเดินทาง เงิน รูปถ่าย และเอกสารไปค่ะ</div><div class="roman">chǎn ao nǎng-sʉ̌ʉ-dəən-thaang, ngəən, rûup-thàai, lɛ́ èek-gà-sǎan bpai khâ</div><div class="eng">I take my passport, money, photos, and documents.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip orange">
+<strong>Review：</strong>
+      Day 4 已學 <span class="thai">มา / ไป</span> 的方向感。Day 6 的重點是把方向放進「帶東西」：
+      <span class="thai">เอามา</span> /
+      <span class="roman">ao maa</span> /
+      <span class="eng">bring here</span>；
+      <span class="thai">เอาไป</span> /
+      <span class="roman">ao bpai</span> /
+      <span class="eng">take there</span>。
+    </div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Beach Items｜去海邊帶什麼</h3>
+<h3>Beach Packing Table</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Classifier</th>
+<th>Usage Sentence</th>
+<th>Real-life Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ชุดว่ายน้ำ</div><div class="roman">chút wâai-náam</div><div class="eng">swimsuit</div></div></td>
+<td><span class="classifier-chip">ชุด</span></td>
+<td><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำไปทะเลค่ะ</div><div class="roman">chǎn ao chút wâai-náam bpai thá-lee khâ</div><div class="eng">I take a swimsuit to the beach.</div></div></td>
+<td>去海邊最基本。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">แว่นตาว่ายน้ำ</div><div class="roman">wɛ̂ɛn-dtaa wâai-náam</div><div class="eng">swimming goggles</div></div></td>
+<td><span class="classifier-chip">คู่ / อัน</span></td>
+<td><div class="triad"><div class="thai">ถ้าว่ายน้ำในสระ ฉันชอบใส่แว่นตาว่ายน้ำค่ะ</div><div class="roman">thâa wâai-náam nai sà, chǎn chɔ̂ɔp sài wɛ̂ɛn-dtaa wâai-náam khâ</div><div class="eng">If I swim in a pool, I like wearing swimming goggles.</div></div></td>
+<td>泳池比海邊更常用到。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ผ้าเช็ดตัว</div><div class="roman">phâa-chét-dtua</div><div class="eng">towel</div></div></td>
+<td><span class="classifier-chip">ผืน</span></td>
+<td><div class="triad"><div class="thai">ฉันเอาผ้าเช็ดตัวสองผืนไปค่ะ</div><div class="roman">chǎn ao phâa-chét-dtua sɔ̌ɔng phʉ̌ʉn bpai khâ</div><div class="eng">I take two towels.</div></div></td>
+<td>如果住飯店有時不用帶。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ร่ม</div><div class="roman">rôm</div><div class="eng">umbrella</div></div></td>
+<td><span class="classifier-chip">คัน</span></td>
+<td><div class="triad"><div class="thai">ถ้าแดดแรง ฉันจะเอาร่มไปค่ะ</div><div class="roman">thâa dɛ̀ɛt rɛɛng, chǎn jà ao rôm bpai khâ</div><div class="eng">If the sun is strong, I will take an umbrella.</div></div></td>
+<td>泰國太陽強，防曬重要。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">แว่นกันแดด</div><div class="roman">wɛ̂ɛn gan-dɛ̀ɛt</div><div class="eng">sunglasses</div></div></td>
+<td><span class="classifier-chip">คู่ / อัน</span></td>
+<td><div class="triad"><div class="thai">อย่าลืมแว่นกันแดดนะคะ</div><div class="roman">yàa lʉʉm wɛ̂ɛn gan-dɛ̀ɛt ná khá</div><div class="eng">Don’t forget your sunglasses.</div></div></td>
+<td>曼谷平常也常用。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">หมวก</div><div class="roman">mùak</div><div class="eng">hat / cap</div></div></td>
+<td><span class="classifier-chip">ใบ</span></td>
+<td><div class="triad"><div class="thai">ฉันซื้อหมวกใบใหม่ก่อนไปทะเลค่ะ</div><div class="roman">chǎn sʉ́ʉ mùak bai mài gɔ̀ɔn bpai thá-lee khâ</div><div class="eng">I bought a new hat before going to the beach.</div></div></td>
+<td>帽子量詞用 <span class="thai">ใบ</span>。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">รองเท้าแตะ</div><div class="roman">rɔɔng-tháo dtɛ̀</div><div class="eng">sandals / flip-flops</div></div></td>
+<td><span class="classifier-chip">คู่</span></td>
+<td><div class="triad"><div class="thai">ไปทะเลควรใส่รองเท้าแตะค่ะ</div><div class="roman">bpai thá-lee khuan sài rɔɔng-tháo dtɛ̀ khâ</div><div class="eng">You should wear sandals to the beach.</div></div></td>
+<td>鞋子量詞用 <span class="thai">คู่</span>。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">รองเท้าส้นสูง</div><div class="roman">rɔɔng-tháo sôn-sǔung</div><div class="eng">high heels</div></div></td>
+<td><span class="classifier-chip">คู่</span></td>
+<td><div class="triad"><div class="thai">ไปตลาดกลางคืนไม่ควรใส่รองเท้าส้นสูงค่ะ</div><div class="roman">bpai dtà-làat glaang-khʉʉn mâi khuan sài rɔɔng-tháo sôn-sǔung khâ</div><div class="eng">You shouldn’t wear high heels to a night market.</div></div></td>
+<td>高跟鞋不只海邊不適合，夜市也不方便。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">กล้องถ่ายรูป</div><div class="roman">glɔ̂ng-thàai-rûup</div><div class="eng">camera</div></div></td>
+<td><span class="classifier-chip">ตัว</span></td>
+<td><div class="triad"><div class="thai">ฉันเอากล้องถ่ายรูปไปถ่ายรูปค่ะ</div><div class="roman">chǎn ao glɔ̂ng-thàai-rûup bpai thàai-rûup khâ</div><div class="eng">I take a camera to take photos.</div></div></td>
+<td>現在也可用手機拍照。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Bangkok-local Add-ons</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Thai / Romanization / English</th>
+<th>Example</th>
+<th>Why useful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunscreen</td>
+<td><div class="triad"><div class="thai">ครีมกันแดด</div><div class="roman">khriim gan-dɛ̀ɛt</div><div class="eng">sunscreen</div></div></td>
+<td><div class="triad"><div class="thai">เวลาไปทะเล ฉันต้องเอาครีมกันแดดไปค่ะ</div><div class="roman">wee-laa bpai thá-lee, chǎn dtɔ̂ng ao khriim gan-dɛ̀ɛt bpai khâ</div><div class="eng">When I go to the beach, I have to take sunscreen.</div></div></td>
+<td>泰國日照強，非常實用。</td>
+</tr>
+<tr>
+<td>Power bank</td>
+<td><div class="triad"><div class="thai">พาวเวอร์แบงก์</div><div class="roman">phaao-wə̂ə-bɛɛng</div><div class="eng">power bank</div></div></td>
+<td><div class="triad"><div class="thai">ถ้าไปเที่ยวทั้งวัน ควรเอาพาวเวอร์แบงก์ไปค่ะ</div><div class="roman">thâa bpai thîao tháng wan, khuan ao phaao-wə̂ə-bɛɛng bpai khâ</div><div class="eng">If you travel all day, you should take a power bank.</div></div></td>
+<td>一天行程、拍照、叫車都需要。</td>
+</tr>
+<tr>
+<td>Wet wipes</td>
+<td><div class="triad"><div class="thai">ทิชชู่เปียก</div><div class="roman">thít-chûu bpìak</div><div class="eng">wet wipes</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาทิชชู่เปียกไปด้วยค่ะ</div><div class="roman">chǎn ao thít-chûu bpìak bpai dûai khâ</div><div class="eng">I also take wet wipes.</div></div></td>
+<td>小吃店、海邊、夜市都實用。</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Visa &amp; Immigration｜簽證延期與移民局</h3>
+<h3>Textbook Pattern</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">เวลาต่อวีซ่า ต้องเอา...ไปสำนักงานตรวจคนเข้าเมือง</div>
+<div class="roman">wee-laa dtɔ̀ɔ wii-sâa, dtɔ̂ng ao...bpai sǎm-nák-ngaan dtrùat khon khâo mʉang</div>
+<div class="eng">When extending a visa, you have to take...to the Immigration Office.</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Thai / Romanization / English</th>
+<th>Example Sentence</th>
+<th>Practical Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passport</td>
+<td><div class="triad"><div class="thai">หนังสือเดินทาง</div><div class="roman">nǎng-sʉ̌ʉ-dəən-thaang</div><div class="eng">passport</div></div></td>
+<td><div class="triad"><div class="thai">ต้องเอาหนังสือเดินทางไปค่ะ</div><div class="roman">dtɔ̂ng ao nǎng-sʉ̌ʉ-dəən-thaang bpai khâ</div><div class="eng">You have to take your passport.</div></div></td>
+<td>量詞 <span class="thai">เล่ม</span>。</td>
+</tr>
+<tr>
+<td>Money</td>
+<td><div class="triad"><div class="thai">เงิน</div><div class="roman">ngəən</div><div class="eng">money</div></div></td>
+<td><div class="triad"><div class="thai">ต้องเอาเงินไปด้วยค่ะ</div><div class="roman">dtɔ̂ng ao ngəən bpai dûai khâ</div><div class="eng">You have to take money too.</div></div></td>
+<td><span class="thai">ด้วย</span> = too / as well。</td>
+</tr>
+<tr>
+<td>Photo</td>
+<td><div class="triad"><div class="thai">รูปถ่าย</div><div class="roman">rûup-thàai</div><div class="eng">photo</div></div></td>
+<td><div class="triad"><div class="thai">ต้องเอารูปถ่ายไปค่ะ</div><div class="roman">dtɔ̂ng ao rûup-thàai bpai khâ</div><div class="eng">You have to take photos.</div></div></td>
+<td>文件照要注意尺寸，實際規定可能依當時政策而變。</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td><div class="triad"><div class="thai">เอกสาร</div><div class="roman">èek-gà-sǎan</div><div class="eng">documents</div></div></td>
+<td><div class="triad"><div class="thai">ต้องเตรียมเอกสารให้ครบค่ะ</div><div class="roman">dtɔ̂ng dtriam èek-gà-sǎan hâi khróp khâ</div><div class="eng">You have to prepare all documents completely.</div></div></td>
+<td><span class="thai">ครบ</span> = complete。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Validity &amp; Expiration</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Thai / Romanization / English</th>
+<th>Chinese Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>簽證有效兩個月</td>
+<td><div class="triad"><div class="thai">วีซ่าท่องเที่ยวมีอายุสองเดือนค่ะ</div><div class="roman">wii-sâa thɔ̂ng-thîao mii aa-yú sɔ̌ɔng dʉan khâ</div><div class="eng">The tourist visa is valid for two months.</div></div></td>
+<td><span class="thai">มีอายุ</span> = 有效期為……。</td>
+</tr>
+<tr>
+<td>簽證在 3/1 到期</td>
+<td><div class="triad"><div class="thai">วีซ่าหมดอายุวันที่หนึ่งมีนาคมค่ะ</div><div class="roman">wii-sâa mòt aa-yú wan-thîi nʉ̀ng mii-naa-khom khâ</div><div class="eng">The visa expires on March 1st.</div></div></td>
+<td><span class="label review">Review</span> Day 3 已學 <span class="thai">หมดอายุ</span>。</td>
+</tr>
+<tr>
+<td>我要去延簽</td>
+<td><div class="triad"><div class="thai">ฉันต้องไปต่อวีซ่าค่ะ</div><div class="roman">chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ</div><div class="eng">I have to go extend my visa.</div></div></td>
+<td>外國人在泰國生活很實用。</td>
+</tr>
+<tr>
+<td>文件不齊</td>
+<td><div class="triad"><div class="thai">เอกสารไม่ครบค่ะ</div><div class="roman">èek-gà-sǎan mâi khróp khâ</div><div class="eng">The documents are incomplete.</div></div></td>
+<td>移民局、學校、銀行都可能用到。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip red">
+<strong>注意：</strong>
+      這裡是語言學習句型，不是法律/簽證建議。實際延簽資料、費用、地點與政策可能變動，辦理前要確認官方最新規定。
+    </div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">พาใครมา/ไป｜帶誰來 / 帶誰去</h3>
+<h3>Core Pattern</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + พา + ใคร + มา/ไป + Place + คะ</div>
+<div class="roman">Subject + phaa + khrai + maa/bpai + Place + khá</div>
+<div class="eng">Whom did subject bring/take to place?</div>
+</div>
+</div>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Direction Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">คุณพาใครมาเมืองไทยคะ</div><div class="roman">khun phaa khrai maa mʉang-thai khá</div><div class="eng">Whom did you bring to Thailand?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันพาแม่มาเมืองไทยค่ะ</div><div class="roman">chǎn phaa mɛ̂ɛ maa mʉang-thai khâ</div><div class="eng">I brought my mom to Thailand.</div></div></td>
+<td><span class="thai">มา</span> = 帶來說話者/現在焦點這邊。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">คุณพาใครไปทะเลคะ</div><div class="roman">khun phaa khrai bpai thá-lee khá</div><div class="eng">Whom did you take to the beach?</div></div></td>
+<td><div class="triad"><div class="thai">ฉันพาแฟนไปทะเลค่ะ</div><div class="roman">chǎn phaa fɛɛn bpai thá-lee khâ</div><div class="eng">I took my partner to the beach.</div></div></td>
+<td><span class="thai">ไป</span> = 帶去另一個地方。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ใครพาคุณมาโรงเรียนคะ</div><div class="roman">khrai phaa khun maa roong-riian khá</div><div class="eng">Who brought you to school?</div></div></td>
+<td><div class="triad"><div class="thai">เพื่อนพาฉันมาโรงเรียนค่ะ</div><div class="roman">phʉ̂an phaa chǎn maa roong-riian khâ</div><div class="eng">My friend brought me to school.</div></div></td>
+<td>第 6 頁也有「誰帶某人來/去」的倒裝問法。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tip blue">
+<strong>พา vs เอา：</strong>
+<p><span class="thai">พา</span> / <span class="roman">phaa</span> / <span class="eng">bring/take a person or animal</span>：帶人、帶寵物。</p>
+<p><span class="thai">เอา</span> / <span class="roman">ao</span> / <span class="eng">take/bring an object</span>：帶東西。</p>
+<p>所以：帶媽媽用 <span class="thai">พาแม่ไป</span>；帶護照用 <span class="thai">เอาหนังสือเดินทางไป</span>。</p>
+</div>
+</div><div class="supplement-section">
+<h3 class="supplement-section-title">Synonyms &amp; Opposites｜同義詞 / 反義詞 / 對比詞</h3>
+<h3>Bring / Take / Carry</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Meaning</th>
+<th>Thai / Romanization / English</th>
+<th>Example A</th>
+<th>Example B</th>
+<th>Usage Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帶東西 / 帶人</td>
+<td>
+<div class="triad"><div class="thai">เอา</div><div class="roman">ao</div><div class="eng">take/bring object</div></div>
+<div class="triad"><div class="thai">พา</div><div class="roman">phaa</div><div class="eng">take/bring person/animal</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันเอาร่มไปตลาดค่ะ</div><div class="roman">chǎn ao rôm bpai dtà-làat khâ</div><div class="eng">I take an umbrella to the market.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันพาน้องสาวไปดูหนังค่ะ</div><div class="roman">chǎn phaa nɔ́ɔng-sǎaw bpai duu nǎng khâ</div><div class="eng">I take my younger sister to watch a movie.</div></div></td>
+<td>物品用 <span class="thai">เอา</span>；人/寵物用 <span class="thai">พา</span>。</td>
+</tr>
+<tr>
+<td>帶來 / 帶去</td>
+<td>
+<div class="triad"><div class="thai">เอามา</div><div class="roman">ao maa</div><div class="eng">bring here</div></div>
+<div class="triad"><div class="thai">เอาไป</div><div class="roman">ao bpai</div><div class="eng">take there</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันเอาขนมมาบ้านเพื่อนค่ะ</div><div class="roman">chǎn ao khà-nǒm maa bâan phʉ̂an khâ</div><div class="eng">I brought snacks to my friend’s house.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันเอาเอกสารไปโรงเรียนค่ะ</div><div class="roman">chǎn ao èek-gà-sǎan bpai roong-riian khâ</div><div class="eng">I take documents to school.</div></div></td>
+<td>看方向：往這裡 = <span class="thai">มา</span>；往那裡 = <span class="thai">ไป</span>。</td>
+</tr>
+<tr>
+<td>有哪些 / 口語有哪些</td>
+<td>
+<div class="triad"><div class="thai">บ้าง</div><div class="roman">bâang</div><div class="eng">what are some</div></div>
+<div class="triad"><div class="thai">มั่ง</div><div class="roman">mâng</div><div class="eng">casual บ้าง</div></div>
+</td>
+<td><div class="triad"><div class="thai">ต้องเตรียมอะไรบ้างคะ</div><div class="roman">dtɔ̂ng dtriam à-rai bâang khá</div><div class="eng">What do I need to prepare?</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ไปไหนมามั่ง</div><div class="roman">wan-níi bpai nǎi maa mâng</div><div class="eng">Where did you go today?</div></div></td>
+<td><span class="thai">มั่ง</span> 更口語，不建議在正式場合優先用。</td>
+</tr>
+<tr>
+<td>文件齊 / 文件缺</td>
+<td>
+<div class="triad"><div class="thai">ครบ</div><div class="roman">khróp</div><div class="eng">complete</div></div>
+<div class="triad"><div class="thai">ขาด</div><div class="roman">khàat</div><div class="eng">missing / lack</div></div>
+</td>
+<td><div class="triad"><div class="thai">เอกสารครบแล้วค่ะ</div><div class="roman">èek-gà-sǎan khróp lɛ́ɛw khâ</div><div class="eng">The documents are complete now.</div></div></td>
+<td><div class="triad"><div class="thai">ขาดสำเนาหนังสือเดินทางค่ะ</div><div class="roman">khàat sǎm-nao nǎng-sʉ̌ʉ-dəən-thaang khâ</div><div class="eng">A copy of the passport is missing.</div></div></td>
+<td>辦手續時非常重要，一個是「齊」，一個是「缺」。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Travel Item Opposites / Contrasts</h3>
+<div class="supplement-table-scroll"><table>
+<thead>
+<tr>
+<th>Pair / Contrast</th>
+<th>Thai / Romanization / English</th>
+<th>Example for A</th>
+<th>Example for B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帶 / 忘記帶</td>
+<td>
+<div class="triad"><div class="thai">เอา...ไป</div><div class="roman">ao...bpai</div><div class="eng">take...</div></div>
+<div class="triad"><div class="thai">ลืมเอา...ไป</div><div class="roman">lʉʉm ao...bpai</div><div class="eng">forget to take...</div></div>
+</td>
+<td><div class="triad"><div class="thai">ฉันเอารูปถ่ายไปค่ะ</div><div class="roman">chǎn ao rûup-thàai bpai khâ</div><div class="eng">I took photos.</div></div></td>
+<td><div class="triad"><div class="thai">ฉันลืมเอารูปถ่ายไปค่ะ</div><div class="roman">chǎn lʉʉm ao rûup-thàai bpai khâ</div><div class="eng">I forgot to take photos.</div></div></td>
+</tr>
+<tr>
+<td>到期 / 有效</td>
+<td>
+<div class="triad"><div class="thai">หมดอายุ</div><div class="roman">mòt aa-yú</div><div class="eng">expire</div></div>
+<div class="triad"><div class="thai">มีอายุ</div><div class="roman">mii aa-yú</div><div class="eng">be valid for</div></div>
+</td>
+<td><div class="triad"><div class="thai">วีซ่าหมดอายุวันที่หนึ่งมีนาคมค่ะ</div><div class="roman">wii-sâa mòt aa-yú wan-thîi nʉ̀ng mii-naa-khom khâ</div><div class="eng">The visa expires on March 1st.</div></div></td>
+<td><div class="triad"><div class="thai">วีซ่ามีอายุสองเดือนค่ะ</div><div class="roman">wii-sâa mii aa-yú sɔ̌ɔng dʉan khâ</div><div class="eng">The visa is valid for two months.</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div></section>
+<section class="tab-content" id="structures">
+<h2>Sentence Structures</h2>
+<h3>Structure 1｜Question Word + บ้าง：問「有哪些？」</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">Subject + Verb + Question Word + บ้าง + คะ/ครับ</div>
+<div class="roman">Subject + Verb + Question Word + bâang + khá/khráp</div>
+<div class="eng">What / where / who are some that subject verbs?</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Question Word</th>
+<th>Textbook Pattern</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">อะไรบ้าง</div><div class="roman">à-rai bâang</div><div class="eng">what things</div></div></td>
+<td><div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div></td>
+<td>
+<div class="triad"><div class="thai">ไปยิมต้องเอาอะไรไปบ้างคะ</div><div class="roman">bpai yim dtɔ̂ng ao à-rai bpai bâang khá</div><div class="eng">What things do I have to take to the gym?</div></div>
+<div class="triad"><div class="thai">ไป ตม. ต้องเตรียมอะไรบ้างคะ</div><div class="roman">bpai dtɔɔ-mɔɔ dtɔ̂ng dtriam à-rai bâang khá</div><div class="eng">What do I need to prepare for Immigration?</div></div>
+<div class="triad"><div class="thai">วันนี้ซื้ออะไรที่เซเว่นบ้างคะ</div><div class="roman">wan-níi sʉ́ʉ à-rai thîi see-wên bâang khá</div><div class="eng">What things did you buy at 7-Eleven today?</div></div>
+</td>
+<td>問多個東西或例子時，用 <span class="thai">บ้าง</span>。</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ที่ไหนบ้าง</div><div class="roman">thîi-nǎi bâang</div><div class="eng">which places</div></div></td>
+<td><div class="triad"><div class="thai">คุณไปที่ไหนบ้างคะ</div><div class="roman">khun bpai thîi-nǎi bâang khá</div><div class="eng">Which places did you go to?</div></div></td>
+<td>
+<div class="triad"><div class="thai">มาไทยครั้งนี้ไปที่ไหนบ้างคะ</div><div class="roman">maa thai khráng níi bpai thîi-nǎi bâang khá</div><div class="eng">This time in Thailand, which places did you go to?</div></div>
+<div class="triad"><div class="thai">แถวนี้มีคาเฟ่ที่ไหนบ้างคะ</div><div class="roman">thɛ̌ɛo níi mii gaa-fɛɛ thîi-nǎi bâang khá</div><div class="eng">What cafés are there around here?</div></div>
+<div class="triad"><div class="thai">คุณเคยไปตลาดกลางคืนที่ไหนบ้างคะ</div><div class="roman">khun khəəy bpai dtà-làat glaang-khʉʉn thîi-nǎi bâang khá</div><div class="eng">Which night markets have you been to?</div></div>
+</td>
+<td>問「哪些地方」時使用。</td>
+</tr>
+</tbody>
+</table>
+<h3>Structure 2｜เวลาต่อวีซ่า：延簽時要帶……</h3>
+<div class="pattern">
+<div class="triad">
+<div class="thai">เวลาต่อวีซ่า ต้องเอา + Items + ไป + สำนักงานตรวจคนเข้าเมือง</div>
+<div class="roman">wee-laa dtɔ̀ɔ wii-sâa, dtɔ̂ng ao + Items + bpai + sǎm-nák-ngaan dtrùat khon khâo mʉang</div>
+<div class="eng">When extending a visa, you have to take items to the Immigration Office.</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Textbook Example</th>
+<th>Life Variations</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">เวลาต่อวีซ่า ต้องเอาหนังสือเดินทาง เงิน รูปถ่าย และเอกสารไปสำนักงานตรวจคนเข้าเมืองค่ะ</div><div class="roman">wee-laa dtɔ̀ɔ wii-sâa, dtɔ̂ng ao nǎng-sʉ̌ʉ-dəən-thaang, ngəən, rûup-thàai, lɛ́ èek-gà-sǎan bpai sǎm-nák-ngaan dtrùat khon khâo mʉang khâ</div><div class="eng">When extending a visa, you have to take your passport, money, photos, and documents to the Immigration Office.</div></div></td>
+<td>
+<div class="triad"><div class="thai">ก่อนออกจากบ้าน ต้องเช็กเอกสารให้ครบค่ะ</div><div class="roman">gɔ̀ɔn ɔ̀ɔk jàak bâan, dtɔ̂ng chék èek-gà-sǎan hâi khróp khâ</div><div class="eng">Before leaving home, you have to check that your documents are complete.</div></div>
+<div class="triad"><div class="thai">ถ้าเอกสารไม่ครบ ต้องกลับมาใหม่ค่ะ</div><div class="roman">thâa èek-gà-sǎan mâi khróp, dtɔ̂ng glàp maa mài khâ</div><div class="eng">If the documents are incomplete, you have to come back again.</div></div>
+<div class="triad"><div class="thai">ไป ตม. ต้องเอาเงินสดไปด้วยค่ะ</div><div class="roman">bpai dtɔɔ-mɔɔ dtɔ̂ng ao ngəən-sòt bpai dûai khâ</div><div class="eng">When going to Immigration, you have to take cash too.</div></div>
+</td>
+<td><span class="thai">ต้อง</span> 表示必要性。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="street">
+<h2>Textbook vs Street Thai</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Textbook / Polite</th>
+<th>Street / Local Bangkok</th>
+<th>小撇步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問「帶了哪些東西？」</td>
+<td>
+<div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div>
+</td>
+<td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">เอาอะไรมามั่งคะ</div><div class="roman">ao à-rai maa mâng khá</div><div class="eng">What did you bring?</div></div>
+</td>
+<td><span class="thai">มั่ง</span> 比較口語，朋友間自然；正式場合用 <span class="thai">บ้าง</span>。</td>
+</tr>
+<tr>
+<td>去海邊帶什麼</td>
+<td>
+<div class="triad"><div class="thai">เวลาคุณไปทะเล คุณเอาอะไรไปทะเลบ้างคะ</div><div class="roman">wee-laa khun bpai thá-lee, khun ao à-rai bpai thá-lee bâang khá</div><div class="eng">When you go to the beach, what do you take to the beach?</div></div>
+</td>
+<td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">ไปทะเลเอาอะไรไปบ้างคะ</div><div class="roman">bpai thá-lee ao à-rai bpai bâang khá</div><div class="eng">Going to the beach, what do you take?</div></div>
+</td>
+<td>口語可省略前面的 <span class="thai">เวลา</span>。</td>
+</tr>
+<tr>
+<td>很多東西，不想全部列</td>
+<td>
+<div class="triad"><div class="thai">แล้วก็อีกหลายอย่างค่ะ</div><div class="roman">lɛ́ɛw gɔ̂ɔ ìik lǎai yàang khâ</div><div class="eng">and many other things.</div></div>
+</td>
+<td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">เยอะมากค่ะ</div><div class="roman">yə́ mâak khâ</div><div class="eng">A lot.</div></div>
+</td>
+<td><span class="thai">เยอะมาก</span> 比較口語、偷懶但自然；教材句比較完整。</td>
+</tr>
+<tr>
+<td>去移民局</td>
+<td>
+<div class="triad"><div class="thai">ไปสำนักงานตรวจคนเข้าเมือง</div><div class="roman">bpai sǎm-nák-ngaan dtrùat khon khâo mʉang</div><div class="eng">go to the Immigration Office</div></div>
+</td>
+<td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">ไป ตม.</div><div class="roman">bpai dtɔɔ-mɔɔ</div><div class="eng">go to Immigration</div></div>
+</td>
+<td>泰國人口語常說 <span class="thai">ตม.</span>。初學先認得完整名稱，再學縮寫。</td>
+</tr>
+<tr>
+<td>問文件帶齊了沒</td>
+<td>
+<div class="triad"><div class="thai">เอกสารครบไหมคะ</div><div class="roman">èek-gà-sǎan khróp mái khá</div><div class="eng">Are the documents complete?</div></div>
+</td>
+<td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">เอกสารครบหรือยังคะ</div><div class="roman">èek-gà-sǎan khróp rʉ̌ʉ-yang khá</div><div class="eng">Are the documents complete yet?</div></div>
+</td>
+<td><span class="thai">หรือยัง</span> 很適合問「好了沒、完成了沒」。</td>
+</tr>
+<tr>
+<td>問帶誰去</td>
+<td>
+<div class="triad"><div class="thai">คุณพาใครไปทะเลคะ</div><div class="roman">khun phaa khrai bpai thá-lee khá</div><div class="eng">Whom did you take to the beach?</div></div>
+</td>
+<td>
+<span class="label local">Supplement / Local usage</span>
+<div class="triad"><div class="thai">ไปกับใครคะ</div><div class="roman">bpai gàp khrai khá</div><div class="eng">Who are you going with?</div></div>
+</td>
+<td>如果只是問「跟誰去」，曼谷口語更常用 <span class="thai">ไปกับใคร</span>。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="bangkok">
+<h2>Practical Usage Bank｜曼谷實戰句庫</h2>
+<h3>Coming to Thailand｜來泰國帶什麼</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問朋友帶了什麼</td>
+<td><div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div></td>
+<td>教材第 3 頁核心。</td>
+</tr>
+<tr>
+<td>回答帶行李</td>
+<td><div class="triad"><div class="thai">ฉันเอากระเป๋าเดินทางหนึ่งใบกับกระเป๋าเป้มาค่ะ</div><div class="roman">chǎn ao grà-bpǎo-dəən-thaang nʉ̀ng bai gàp grà-bpǎo bpêe maa khâ</div><div class="eng">I brought one suitcase and a backpack.</div></div></td>
+<td>練包包量詞 <span class="thai">ใบ</span>。</td>
+</tr>
+<tr>
+<td>回答很多東西</td>
+<td><div class="triad"><div class="thai">ฉันเอาเสื้อผ้า เครื่องสำอาง แล้วก็อีกหลายอย่างมาค่ะ</div><div class="roman">chǎn ao sʉ̂a-phâa, khrʉ̂ang-sǎm-aang, lɛ́ɛw gɔ̂ɔ ìik lǎai yàang maa khâ</div><div class="eng">I brought clothes, cosmetics, and many other things.</div></div></td>
+<td>搬去泰國生活很常用。</td>
+</tr>
+</tbody>
+</table>
+<h3>Going to the Beach｜去海邊</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>問帶什麼</td>
+<td><div class="triad"><div class="thai">ไปทะเลเอาอะไรไปบ้างคะ</div><div class="roman">bpai thá-lee ao à-rai bpai bâang khá</div><div class="eng">Going to the beach, what do you take?</div></div></td>
+<td>口語版。</td>
+</tr>
+<tr>
+<td>實用清單</td>
+<td><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I take a swimsuit, towel, sunscreen, and sunglasses.</div></div></td>
+<td>補充生活必需品。</td>
+</tr>
+<tr>
+<td>提醒不要穿高跟鞋</td>
+<td><div class="triad"><div class="thai">ไปทะเลอย่าใส่รองเท้าส้นสูงนะคะ</div><div class="roman">bpai thá-lee yàa sài rɔɔng-tháo sôn-sǔung ná khá</div><div class="eng">Don’t wear high heels to the beach.</div></div></td>
+<td><span class="label review">Review</span> Day 4 已學 <span class="thai">อย่า</span>。</td>
+</tr>
+</tbody>
+</table>
+<h3>Immigration Office｜去移民局</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>我要延簽</td>
+<td><div class="triad"><div class="thai">ฉันต้องไปต่อวีซ่าค่ะ</div><div class="roman">chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ</div><div class="eng">I have to go extend my visa.</div></div></td>
+<td>最實用一句。</td>
+</tr>
+<tr>
+<td>問要帶什麼</td>
+<td><div class="triad"><div class="thai">ต้องเอาอะไรไปบ้างคะ</div><div class="roman">dtɔ̂ng ao à-rai bpai bâang khá</div><div class="eng">What things do I have to take?</div></div></td>
+<td>移民局/學校/銀行都可用。</td>
+</tr>
+<tr>
+<td>確認文件</td>
+<td><div class="triad"><div class="thai">เอกสารครบหรือยังคะ</div><div class="roman">èek-gà-sǎan khróp rʉ̌ʉ-yang khá</div><div class="eng">Are the documents complete yet?</div></div></td>
+<td>實戰必備。</td>
+</tr>
+<tr>
+<td>忘記帶照片</td>
+<td><div class="triad"><div class="thai">ฉันลืมเอารูปถ่ายไปค่ะ</div><div class="roman">chǎn lʉʉm ao rûup-thàai bpai khâ</div><div class="eng">I forgot to take the photos.</div></div></td>
+<td>如果現場才發現問題。</td>
+</tr>
+</tbody>
+</table>
+<h3>BTS / MRT / 日常出門</h3>
+<table>
+<thead><tr><th>Situation</th><th>Thai / Romanization / English</th><th>Usage Note</th></tr></thead>
+<tbody>
+<tr>
+<td>出門前問朋友</td>
+<td><div class="triad"><div class="thai">เอาบัตรกับเงินสดไปด้วยไหมคะ</div><div class="roman">ao bàt gàp ngəən-sòt bpai dûai mái khá</div><div class="eng">Did you take your card and cash too?</div></div></td>
+<td>坐 BTS / MRT、去夜市都實用。</td>
+</tr>
+<tr>
+<td>去健身房</td>
+<td><div class="triad"><div class="thai">ไปยิมฉันเอาผ้าเช็ดตัวกับขวดน้ำไปค่ะ</div><div class="roman">bpai yim chǎn ao phâa-chét-dtua gàp khùat-náam bpai khâ</div><div class="eng">When I go to the gym, I take a towel and a water bottle.</div></div></td>
+<td>量詞延伸：<span class="thai">ขวด</span> = bottle。</td>
+</tr>
+<tr>
+<td>去咖啡店讀書</td>
+<td><div class="triad"><div class="thai">ไปคาเฟ่ฉันเอาโน้ตบุ๊กกับที่ชาร์จไปค่ะ</div><div class="roman">bpai gaa-fɛɛ chǎn ao nóot-búk gàp thîi-cháat bpai khâ</div><div class="eng">When I go to a café, I take my laptop and charger.</div></div></td>
+<td>曼谷咖啡店讀書/工作很常見。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="dialogues">
+<h2>Real-life Dialogues｜真實場景對話</h2>
+<h3>來泰國：你帶了哪些東西？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ฉันเอากระเป๋าเดินทางหนึ่งใบ กระเป๋าเป้หนึ่งใบ หนังสือเดินทาง เงิน แล้วก็อีกหลายอย่างมาค่ะ</div><div class="roman">chǎn ao grà-bpǎo-dəən-thaang nʉ̀ng bai, grà-bpǎo bpêe nʉ̀ng bai, nǎng-sʉ̌ʉ-dəən-thaang, ngəən, lɛ́ɛw gɔ̂ɔ ìik lǎai yàang maa khâ</div><div class="eng">I brought one suitcase, one backpack, my passport, money, and many other things.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">เยอะมากค่ะ หนักไหมคะ</div><div class="roman">yə́ mâak khâ, nàk mái khá</div><div class="eng">That’s a lot. Is it heavy?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">หนักมากค่ะ แต่จำเป็นค่ะ</div><div class="roman">nàk mâak khâ, dtɛ̀ɛ jam-bpen khâ</div><div class="eng">Very heavy, but necessary.</div></div></div>
+</div>
+<h3>去海邊：朋友提醒你帶防曬</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Thai Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">พรุ่งนี้ไปหัวหินนะคะ เอาอะไรไปบ้างคะ</div><div class="roman">phrûng-níi bpai hǔa-hǐn ná khá, ao à-rai bpai bâang khá</div><div class="eng">We’re going to Hua Hin tomorrow. What are you taking?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว หมวก แล้วก็แว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao chút wâai-náam, phâa-chét-dtua, mùak, lɛ́ɛw gɔ̂ɔ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I’ll take a swimsuit, towel, hat, and sunglasses.</div></div></div>
+<div class="bubble a"><span class="speaker a">Thai Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">อย่าลืมครีมกันแดดนะคะ แดดแรงมากค่ะ</div><div class="roman">yàa lʉʉm khriim gan-dɛ̀ɛt ná khá, dɛ̀ɛt rɛɛng mâak khâ</div><div class="eng">Don’t forget sunscreen. The sun is very strong.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">จริงค่ะ เดี๋ยวฉันซื้อที่เซเว่นค่ะ</div><div class="roman">jing khâ, dǐaw chǎn sʉ́ʉ thîi see-wên khâ</div><div class="eng">True. I’ll buy it at 7-Eleven in a bit.</div></div></div>
+</div>
+<h3>移民局：延簽要帶什麼？</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">พรุ่งนี้ฉันต้องไปต่อวีซ่าค่ะ</div><div class="roman">phrûng-níi chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ</div><div class="eng">Tomorrow I have to go extend my visa.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ต้องเอาอะไรไปบ้างคะ</div><div class="roman">dtɔ̂ng ao à-rai bpai bâang khá</div><div class="eng">What things do you have to take?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ต้องเอาหนังสือเดินทาง เงิน รูปถ่าย และเอกสารไปค่ะ</div><div class="roman">dtɔ̂ng ao nǎng-sʉ̌ʉ-dəən-thaang, ngəən, rûup-thàai, lɛ́ èek-gà-sǎan bpai khâ</div><div class="eng">I have to take my passport, money, photos, and documents.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">เช็กเอกสารให้ครบก่อนออกจากบ้านนะคะ</div><div class="roman">chék èek-gà-sǎan hâi khróp gɔ̀ɔn ɔ̀ɔk jàak bâan ná khá</div><div class="eng">Check that your documents are complete before leaving home.</div></div></div>
+</div>
+<h3>移民局櫃台：文件不齊</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Officer</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">เอกสารไม่ครบค่ะ</div><div class="roman">èek-gà-sǎan mâi khróp khâ</div><div class="eng">The documents are incomplete.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ขอโทษค่ะ ขาดอะไรคะ</div><div class="roman">khɔ̌ɔ-thôot khâ, khàat à-rai khá</div><div class="eng">Sorry, what is missing?</div></div></div>
+<div class="bubble a"><span class="speaker a">Officer</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ขาดรูปถ่ายหนึ่งรูปค่ะ</div><div class="roman">khàat rûup-thàai nʉ̀ng rûup khâ</div><div class="eng">One photo is missing.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ถ่ายรูปที่นี่ได้ไหมคะ</div><div class="roman">thàai-rûup thîi-nîi dâai mái khá</div><div class="eng">Can I take a photo here?</div></div></div>
+</div>
+<h3>朋友聊天：去過曼谷哪些地方？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">มาไทยครั้งนี้ คุณไปที่ไหนบ้างคะ</div><div class="roman">maa thai khráng níi, khun bpai thîi-nǎi bâang khá</div><div class="eng">This time in Thailand, which places did you go to?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ฉันไปสยาม อโศก ทองหล่อ แล้วก็อีกหลายที่ค่ะ</div><div class="roman">chǎn bpai sà-yǎam, à-sɔ̀ɔk, thɔɔng-lɔ̀ɔ, lɛ́ɛw gɔ̂ɔ ìik lǎai thîi khâ</div><div class="eng">I went to Siam, Asok, Thong Lo, and many other places.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ชอบที่ไหนมากที่สุดคะ</div><div class="roman">chɔ̂ɔp thîi-nǎi mâak thîi-sùt khá</div><div class="eng">Which place did you like the most?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ฉันชอบทองหล่อค่ะ มีคาเฟ่สวย ๆ เยอะค่ะ</div><div class="roman">chǎn chɔ̂ɔp thɔɔng-lɔ̀ɔ khâ, mii gaa-fɛɛ sǔai-sǔai yə́ khâ</div><div class="eng">I like Thong Lo. There are many pretty cafés.</div></div></div>
+</div>
+<h3>小吃店/市場：買了哪些東西？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ตลาดวันนี้ซื้ออะไรมาบ้างคะ</div><div class="roman">dtà-làat wan-níi sʉ́ʉ à-rai maa bâang khá</div><div class="eng">At the market today, what did you buy?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ฉันซื้อมะม่วง น้ำมะพร้าว แล้วก็ขนมไทยมาค่ะ</div><div class="roman">chǎn sʉ́ʉ má-mûang, náam má-phráao, lɛ́ɛw gɔ̂ɔ khà-nǒm thai maa khâ</div><div class="eng">I bought mangoes, coconut water, and Thai desserts.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">เยอะมากค่ะ กินหมดไหมคะ</div><div class="roman">yə́ mâak khâ, gin mòt mái khá</div><div class="eng">That’s a lot. Can you finish eating it?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">กินไม่หมดค่ะ เดี๋ยวแบ่งให้เพื่อนค่ะ</div><div class="roman">gin mâi mòt khâ, dǐaw bɛ̀ng hâi phʉ̂an khâ</div><div class="eng">I can’t finish it. I’ll share it with my friend.</div></div></div>
+</div>
+<h3>帶誰去海邊？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">คุณพาใครไปทะเลคะ</div><div class="roman">khun phaa khrai bpai thá-lee khá</div><div class="eng">Whom did you take to the beach?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ฉันพาแฟนไปทะเลค่ะ</div><div class="roman">chǎn phaa fɛɛn bpai thá-lee khâ</div><div class="eng">I took my partner to the beach.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">แล้วเอาอะไรไปบ้างคะ</div><div class="roman">lɛ́ɛw ao à-rai bpai bâang khá</div><div class="eng">And what things did you take?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">เอากล้องถ่ายรูป หมวก และแว่นกันแดดไปค่ะ</div><div class="roman">ao glɔ̂ng-thàai-rûup, mùak, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I took a camera, a hat, and sunglasses.</div></div></div>
+</div>
+<h3>咖啡店讀書：你帶筆電了嗎？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ไปคาเฟ่วันนี้ เอาโน้ตบุ๊กมาด้วยไหมคะ</div><div class="roman">bpai gaa-fɛɛ wan-níi, ao nóot-búk maa dûai mái khá</div><div class="eng">Going to the café today, did you bring your laptop too?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">เอามาค่ะ แต่ลืมเอาที่ชาร์จมาค่ะ</div><div class="roman">ao maa khâ, dtɛ̀ɛ lʉʉm ao thîi-cháat maa khâ</div><div class="eng">I brought it, but I forgot to bring the charger.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><span class="label local">Supplement / Local usage</span><div class="triad"><div class="thai">ไม่เป็นไรค่ะ ฉันมีพาวเวอร์แบงก์ค่ะ</div><div class="roman">mâi bpen rai khâ, chǎn mii phaao-wə̂ə-bɛɛng khâ</div><div class="eng">No problem. I have a power bank.</div></div></div>
+</div>
+</section>
+<section class="tab-content" id="mistakes">
+<h2>Common Mistakes &amp; Quick Review</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it is wrong / risky</th>
+<th>Better Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">อะไร vs อะไรบ้าง</div><div class="roman">à-rai vs à-rai bâang</div><div class="eng">what vs what things</div></div></td>
+<td><span class="thai">อะไร</span> 可以是單一答案；<span class="thai">อะไรบ้าง</span> 問「有哪些」。</td>
+<td>
+<div class="triad"><div class="thai">คุณเอาอะไรไปคะ</div><div class="roman">khun ao à-rai bpai khá</div><div class="eng">What did you take?</div></div>
+<div class="triad"><div class="thai">คุณเอาอะไรไปบ้างคะ</div><div class="roman">khun ao à-rai bpai bâang khá</div><div class="eng">What things did you take?</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">บ้าง vs มั่ง</div><div class="roman">bâang vs mâng</div><div class="eng">some vs casual some</div></div></td>
+<td><span class="thai">มั่ง</span> 比較口語，不適合很正式的場合。</td>
+<td>
+<div class="triad"><div class="thai">ต้องเตรียมอะไรบ้างคะ</div><div class="roman">dtɔ̂ng dtriam à-rai bâang khá</div><div class="eng">What do I need to prepare?</div></div>
+<div class="triad"><div class="thai">วันนี้ไปไหนมามั่ง</div><div class="roman">wan-níi bpai nǎi maa mâng</div><div class="eng">Where did you go today?</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">เอา / พา 混用</div><div class="roman">ao / phaa</div><div class="eng">take object / take person</div></div></td>
+<td>物品用 <span class="thai">เอา</span>；人或動物用 <span class="thai">พา</span>。</td>
+<td>
+<div class="triad"><div class="thai">ฉันเอาหนังสือเดินทางไปค่ะ</div><div class="roman">chǎn ao nǎng-sʉ̌ʉ-dəən-thaang bpai khâ</div><div class="eng">I took my passport.</div></div>
+<div class="triad"><div class="thai">ฉันพาแม่ไปค่ะ</div><div class="roman">chǎn phaa mɛ̂ɛ bpai khâ</div><div class="eng">I took my mom.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">มา / ไป 方向錯</div><div class="roman">maa / bpai</div><div class="eng">come / go</div></div></td>
+<td><span class="thai">มา</span> 往說話者或焦點這邊；<span class="thai">ไป</span> 往別處。</td>
+<td>
+<div class="triad"><div class="thai">เอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div>
+<div class="triad"><div class="thai">เอาอะไรไปทะเลบ้างคะ</div><div class="roman">ao à-rai bpai thá-lee bâang khá</div><div class="eng">What things do you take to the beach?</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ครบ / ขาด 混淆</div><div class="roman">khróp / khàat</div><div class="eng">complete / missing</div></div></td>
+<td><span class="thai">ครบ</span> 是齊全；<span class="thai">ขาด</span> 是缺少。</td>
+<td>
+<div class="triad"><div class="thai">เอกสารครบแล้วค่ะ</div><div class="roman">èek-gà-sǎan khróp lɛ́ɛw khâ</div><div class="eng">The documents are complete now.</div></div>
+<div class="triad"><div class="thai">ขาดรูปถ่ายหนึ่งรูปค่ะ</div><div class="roman">khàat rûup-thàai nʉ̀ng rûup khâ</div><div class="eng">One photo is missing.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="tip red">
+<strong>本課最重要錯誤避免：</strong>
+<p>物品用 <span class="thai">เอา</span>，人用 <span class="thai">พา</span>。</p>
+<p>問多個答案用 <span class="thai">บ้าง</span>，朋友聊天才可用 <span class="thai">มั่ง</span>。</p>
+<p>帶來用 <span class="thai">เอามา</span>，帶去用 <span class="thai">เอาไป</span>。</p>
+<p>文件齊全是 <span class="thai">ครบ</span>，缺少是 <span class="thai">ขาด</span>。</p>
+</div>
+</section>
+<section class="tab-content" id="practice">
+<h2>Practice Questions</h2>
+<h3>A. Vocabulary Recall</h3>
+<details>
+<summary>what things / which places / who all</summary>
+<div class="triad"><div class="thai">อะไรบ้าง / ที่ไหนบ้าง / ใครบ้าง</div><div class="roman">à-rai bâang / thîi-nǎi bâang / khrai bâang</div><div class="eng">what things / which places / who all</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">บ้าง</span> 用來問多個例子。</p>
+</details>
+<details>
+<summary>passport / money / photo / documents</summary>
+<div class="triad"><div class="thai">หนังสือเดินทาง / เงิน / รูปถ่าย / เอกสาร</div><div class="roman">nǎng-sʉ̌ʉ-dəən-thaang / ngəən / rûup-thàai / èek-gà-sǎan</div><div class="eng">passport / money / photo / documents</div></div>
+<p><strong>Chinese Explanation:</strong> 這組是去移民局或辦文件最重要的單字。</p>
+</details>
+<details>
+<summary>swimsuit / towel / sunglasses / sandals</summary>
+<div class="triad"><div class="thai">ชุดว่ายน้ำ / ผ้าเช็ดตัว / แว่นกันแดด / รองเท้าแตะ</div><div class="roman">chút wâai-náam / phâa-chét-dtua / wɛ̂ɛn gan-dɛ̀ɛt / rɔɔng-tháo dtɛ̀</div><div class="eng">swimsuit / towel / sunglasses / sandals</div></div>
+<p><strong>Chinese Explanation:</strong> 去海邊會用到的基本用品。</p>
+</details>
+<h3>B. Classifier Practice</h3>
+<details>
+<summary>one backpack</summary>
+<div class="triad"><div class="thai">กระเป๋าเป้หนึ่งใบ</div><div class="roman">grà-bpǎo bpêe nʉ̀ng bai</div><div class="eng">one backpack</div></div>
+<p><strong>Chinese Explanation:</strong> 包包類用 <span class="thai">ใบ</span>。</p>
+</details>
+<details>
+<summary>one passport</summary>
+<div class="triad"><div class="thai">หนังสือเดินทางหนึ่งเล่ม</div><div class="roman">nǎng-sʉ̌ʉ-dəən-thaang nʉ̀ng lêm</div><div class="eng">one passport</div></div>
+<p><strong>Chinese Explanation:</strong> 護照用書本類量詞 <span class="thai">เล่ม</span>。</p>
+</details>
+<details>
+<summary>two towels</summary>
+<div class="triad"><div class="thai">ผ้าเช็ดตัวสองผืน</div><div class="roman">phâa-chét-dtua sɔ̌ɔng phʉ̌ʉn</div><div class="eng">two towels</div></div>
+<p><strong>Chinese Explanation:</strong> 布類、毛巾用 <span class="thai">ผืน</span>。</p>
+</details>
+<details>
+<summary>one pair of sandals</summary>
+<div class="triad"><div class="thai">รองเท้าแตะหนึ่งคู่</div><div class="roman">rɔɔng-tháo dtɛ̀ nʉ̀ng khûu</div><div class="eng">one pair of sandals</div></div>
+<p><strong>Chinese Explanation:</strong> 鞋子成雙，用 <span class="thai">คู่</span>。</p>
+</details>
+<h3>C. Translation Chinese → Thai</h3>
+<details>
+<summary>你來泰國帶了哪些東西？</summary>
+<div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div>
+<p><strong>Chinese Explanation:</strong> 「帶來」用 <span class="thai">เอา...มา</span>，問多個東西用 <span class="thai">อะไรบ้าง</span>。</p>
+</details>
+<details>
+<summary>我明天要去延簽。</summary>
+<div class="triad"><div class="thai">พรุ่งนี้ฉันต้องไปต่อวีซ่าค่ะ</div><div class="roman">phrûng-níi chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ</div><div class="eng">Tomorrow I have to go extend my visa.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ต่อวีซ่า</span> 是日常口語很常用的說法。</p>
+</details>
+<details>
+<summary>我帶媽媽去海邊。</summary>
+<div class="triad"><div class="thai">ฉันพาแม่ไปทะเลค่ะ</div><div class="roman">chǎn phaa mɛ̂ɛ bpai thá-lee khâ</div><div class="eng">I took my mom to the beach.</div></div>
+<p><strong>Chinese Explanation:</strong> 帶人用 <span class="thai">พา</span>，不是 <span class="thai">เอา</span>。</p>
+</details>
+<h3>D. Translation English → Thai</h3>
+<details>
+<summary>What things do I have to prepare?</summary>
+<div class="triad"><div class="thai">ต้องเตรียมอะไรบ้างคะ</div><div class="roman">dtɔ̂ng dtriam à-rai bâang khá</div><div class="eng">What things do I have to prepare?</div></div>
+<p><strong>Chinese Explanation:</strong> 辦文件、報名、去移民局都很實用。</p>
+</details>
+<details>
+<summary>Are the documents complete yet?</summary>
+<div class="triad"><div class="thai">เอกสารครบหรือยังคะ</div><div class="roman">èek-gà-sǎan khróp rʉ̌ʉ-yang khá</div><div class="eng">Are the documents complete yet?</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">หรือยัง</span> 用來問「完成了沒」。</p>
+</details>
+<details>
+<summary>I forgot to take my photos.</summary>
+<div class="triad"><div class="thai">ฉันลืมเอารูปถ่ายไปค่ะ</div><div class="roman">chǎn lʉʉm ao rûup-thàai bpai khâ</div><div class="eng">I forgot to take my photos.</div></div>
+<p><strong>Chinese Explanation:</strong> 忘記帶東西用 <span class="thai">ลืมเอา...ไป</span>。</p>
+</details>
+<h3>E. Street Thai Conversion</h3>
+<details>
+<summary>把教材句「คุณเอาอะไรมาเมืองไทยบ้างคะ」改成朋友聊天版。</summary>
+<div class="triad"><div class="thai">เอาอะไรมามั่งคะ</div><div class="roman">ao à-rai maa mâng khá</div><div class="eng">What did you bring?</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">มั่ง</span> 比 <span class="thai">บ้าง</span> 更口語，但正式場合不要優先用。</p>
+</details>
+<details>
+<summary>把完整正式地名「สำนักงานตรวจคนเข้าเมือง」改成口語縮寫。</summary>
+<div class="triad"><div class="thai">ตม.</div><div class="roman">dtɔɔ-mɔɔ</div><div class="eng">Immigration</div></div>
+<p><strong>Chinese Explanation:</strong> 泰國人口語常用縮寫，但你要先認得完整名稱。</p>
+</details>
+<h3>F. Dialogue Completion</h3>
+<details>
+<summary>Friend: ไปทะเลเอาอะไรไปบ้างคะ？You: ______</summary>
+<div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I take a swimsuit, towel, sunscreen, and sunglasses.</div></div>
+<p><strong>Chinese Explanation:</strong> 這句結合教材海邊用品與曼谷實用補充。</p>
+</details>
+<details>
+<summary>Officer: เอกสารไม่ครบค่ะ。You: ______</summary>
+<div class="triad"><div class="thai">ขอโทษค่ะ ขาดอะไรคะ</div><div class="roman">khɔ̌ɔ-thôot khâ, khàat à-rai khá</div><div class="eng">Sorry, what is missing?</div></div>
+<p><strong>Chinese Explanation:</strong> 文件不齊時，不要慌，先問「缺什麼」。</p>
+</details>
+<h3>G. Mini Role-play</h3>
+<details>
+<summary>朋友問你來泰國帶了什麼。你回答：一個行李箱、一個背包、護照、錢，還有很多東西。</summary>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันเอากระเป๋าเดินทางหนึ่งใบ กระเป๋าเป้หนึ่งใบ หนังสือเดินทาง เงิน แล้วก็อีกหลายอย่างมาค่ะ</div><div class="roman">chǎn ao grà-bpǎo-dəən-thaang nʉ̀ng bai, grà-bpǎo bpêe nʉ̀ng bai, nǎng-sʉ̌ʉ-dəən-thaang, ngəən, lɛ́ɛw gɔ̂ɔ ìik lǎai yàang maa khâ</div><div class="eng">I brought one suitcase, one backpack, my passport, money, and many other things.</div></div></div>
+</div>
+<p><strong>Chinese Explanation:</strong> 練習列舉、包包量詞 <span class="thai">ใบ</span>，以及 <span class="thai">แล้วก็อีกหลายอย่าง</span>。</p>
+</details>
+<h3>H. Synonyms / Opposites Practice</h3>
+<details>
+<summary>บ้าง 和 มั่ง 差在哪裡？各造一句。</summary>
+<div class="triad"><div class="thai">ต้องเตรียมอะไรบ้างคะ</div><div class="roman">dtɔ̂ng dtriam à-rai bâang khá</div><div class="eng">What do I need to prepare?</div></div>
+<div class="triad"><div class="thai">วันนี้ไปไหนมามั่ง</div><div class="roman">wan-níi bpai nǎi maa mâng</div><div class="eng">Where did you go today?</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">บ้าง</span> 較標準；<span class="thai">มั่ง</span> 較口語。</p>
+</details>
+<details>
+<summary>เอา 和 พา 差在哪裡？各造一句。</summary>
+<div class="triad"><div class="thai">ฉันเอาร่มไปตลาดค่ะ</div><div class="roman">chǎn ao rôm bpai dtà-làat khâ</div><div class="eng">I take an umbrella to the market.</div></div>
+<div class="triad"><div class="thai">ฉันพาเพื่อนไปดูหนังค่ะ</div><div class="roman">chǎn phaa phʉ̂an bpai duu nǎng khâ</div><div class="eng">I take my friend to watch a movie.</div></div>
+<p><strong>Chinese Explanation:</strong> 物品用 <span class="thai">เอา</span>；人或動物用 <span class="thai">พา</span>。</p>
+</details>
+</section>
+<section class="tab-content" id="top10">
+<h2>今日最重要 10 句</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thai / Romanization / English</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><div class="triad"><div class="thai">คุณเอาอะไรมาเมืองไทยบ้างคะ</div><div class="roman">khun ao à-rai maa mʉang-thai bâang khá</div><div class="eng">What things did you bring to Thailand?</div></div></td><td>問對方帶了哪些東西</td></tr>
+<tr><td>2</td><td><div class="triad"><div class="thai">ฉันเอาหนังสือเดินทางกับเงินมาค่ะ</div><div class="roman">chǎn ao nǎng-sʉ̌ʉ-dəən-thaang gàp ngəən maa khâ</div><div class="eng">I brought my passport and money.</div></div></td><td>回答兩個物品</td></tr>
+<tr><td>3</td><td><div class="triad"><div class="thai">ฉันเอากระเป๋าเดินทาง กระเป๋าเป้ แล้วก็อีกหลายอย่างมาค่ะ</div><div class="roman">chǎn ao grà-bpǎo-dəən-thaang, grà-bpǎo bpêe, lɛ́ɛw gɔ̂ɔ ìik lǎai yàang maa khâ</div><div class="eng">I brought a suitcase, backpack, and many other things.</div></div></td><td>回答很多東西</td></tr>
+<tr><td>4</td><td><div class="triad"><div class="thai">เวลาไปทะเล คุณเอาอะไรไปบ้างคะ</div><div class="roman">wee-laa bpai thá-lee, khun ao à-rai bpai bâang khá</div><div class="eng">When you go to the beach, what things do you take?</div></div></td><td>海邊情境</td></tr>
+<tr><td>5</td><td><div class="triad"><div class="thai">ฉันเอาชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดด และแว่นกันแดดไปค่ะ</div><div class="roman">chǎn ao chút wâai-náam, phâa-chét-dtua, khriim gan-dɛ̀ɛt, lɛ́ wɛ̂ɛn gan-dɛ̀ɛt bpai khâ</div><div class="eng">I take a swimsuit, towel, sunscreen, and sunglasses.</div></div></td><td>海邊用品</td></tr>
+<tr><td>6</td><td><div class="triad"><div class="thai">พรุ่งนี้ฉันต้องไปต่อวีซ่าค่ะ</div><div class="roman">phrûng-níi chǎn dtɔ̂ng bpai dtɔ̀ɔ wii-sâa khâ</div><div class="eng">Tomorrow I have to go extend my visa.</div></div></td><td>延簽</td></tr>
+<tr><td>7</td><td><div class="triad"><div class="thai">ต้องเตรียมอะไรบ้างคะ</div><div class="roman">dtɔ̂ng dtriam à-rai bâang khá</div><div class="eng">What do I need to prepare?</div></div></td><td>問文件 / 問準備事項</td></tr>
+<tr><td>8</td><td><div class="triad"><div class="thai">เอกสารครบหรือยังคะ</div><div class="roman">èek-gà-sǎan khróp rʉ̌ʉ-yang khá</div><div class="eng">Are the documents complete yet?</div></div></td><td>確認文件</td></tr>
+<tr><td>9</td><td><div class="triad"><div class="thai">คุณพาใครไปทะเลคะ</div><div class="roman">khun phaa khrai bpai thá-lee khá</div><div class="eng">Whom did you take to the beach?</div></div></td><td>問帶誰去</td></tr>
+<tr><td>10</td><td><div class="triad"><div class="thai">เพื่อนพาฉันไปสำนักงานตรวจคนเข้าเมืองค่ะ</div><div class="roman">phʉ̂an phaa chǎn bpai sǎm-nák-ngaan dtrùat khon khâo mʉang khâ</div><div class="eng">My friend took me to the Immigration Office.</div></div></td><td>帶人去某地</td></tr>
+</tbody>
+</table>
+<div class="tip yellow">
+<strong>今日背誦優先順序：</strong>
+      先背 1、4、6、7、8。這五句最容易在曼谷生活中直接用到：問帶什麼、去海邊、延簽、問準備資料、確認文件。
+    </div>
+</section><section class="tab-content" id="favorites"><h2>♥｜收藏字卡</h2><p class="favorites-intro">收藏會儲存在目前瀏覽器。點 Vocabulary 表格右側的「♡ 收藏」即可加入。</p><div class="favorites-list" id="favoritesList"></div></section>
+</div>
+<script>
+  function openTab(event, tabId) {
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+    contents.forEach(content => content.classList.remove('active'));
+    buttons.forEach(button => button.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+// ── TTS ──────────────────────────────────────────────
+let thaiVoice = null;
+let activBtn  = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  thaiVoice = voices.find(v => v.lang === 'th-TH') ||
+              voices.find(v => v.lang.startsWith('th')) ||
+              null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakThai(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+  if (activBtn === btn && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+    activBtn = null;
+    return;
+  }
+  speechSynthesis.cancel();
+  if (activBtn) {
+    activBtn.classList.remove('speaking');
+    activBtn.textContent = '🔊';
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang  = 'th-TH';
+  utter.rate  = 0.85;
+  utter.pitch = 1.0;
+  if (thaiVoice) utter.voice = thaiVoice;
+  utter.onstart = () => {
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    activBtn = btn;
+  };
+  utter.onend = utter.onerror = () => {
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+    activBtn = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div.thai').forEach(el => {
+    const rawText = el.textContent.trim();
+    if (!rawText) return;
+    const span = document.createElement('span');
+    span.className = 'thai-text';
+    span.textContent = rawText;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '🔊';
+    btn.title = '唸出泰文';
+    btn.setAttribute('aria-label', '播放發音');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(rawText, btn);
+    });
+    el.textContent = '';
+    el.appendChild(span);
+    el.appendChild(btn);
+  });
+
+  document.querySelectorAll('.colloc-chip').forEach(chip => {
+    const text = chip.dataset.thai || chip.querySelector('.thai')?.textContent.trim();
+    if (!text) return;
+    const play = e => {
+      e.stopPropagation();
+      if (!window.speechSynthesis) {
+        alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+        return;
+      }
+      if (activBtn === chip && speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+        chip.classList.remove('speaking');
+        activBtn = null;
+        return;
+      }
+      speechSynthesis.cancel();
+      if (activBtn) {
+        activBtn.classList.remove('speaking');
+        if (activBtn.classList.contains('speak-btn')) activBtn.textContent = '🔊';
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'th-TH';
+      utter.rate = 0.85;
+      utter.pitch = 1.0;
+      if (thaiVoice) utter.voice = thaiVoice;
+      utter.onstart = () => {
+        chip.classList.add('speaking');
+        activBtn = chip;
+      };
+      utter.onend = utter.onerror = () => {
+        chip.classList.remove('speaking');
+        activBtn = null;
+      };
+      speechSynthesis.speak(utter);
+    };
+    chip.addEventListener('click', play);
+    chip.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') play(e);
+    });
+  });
+
+});
+</script>
+<script>
+(function () {
+  function speakText(text, el) {
+    if (!text || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.audio-pill.speaking, .colloc-chip.speaking').forEach(function (node) {
+      node.classList.remove('speaking');
+    });
+    if (el) el.classList.add('speaking');
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.82;
+    utterance.onend = function () { if (el) el.classList.remove('speaking'); };
+    utterance.onerror = function () { if (el) el.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  window.playCollocationThai = function (el) {
+    speakText(el && el.dataset ? el.dataset.thai : '', el);
+  };
+
+  document.addEventListener('click', function (event) {
+    var pill = event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var pill = event.target.closest && event.target.closest('.audio-pill[data-thai], .colloc-chip[data-thai]');
+    if (!pill) return;
+    event.preventDefault();
+    speakText(pill.dataset.thai, pill);
+  });
+})();
+</script>
+<script id="thai-book2-dailynotes-favorites-core">
+/* Daily Notes-style favorites: fixed card fields + explicit per-row data. */
+(function () {
+  const key = 'thaiBook2_day6_favorites';
+  const list = document.getElementById('favoritesList');
+
+  function idOf(f) {
+    return [f.thai || '', f.rom || '', f.eng || ''].join('\u241f');
+  }
+
+  function itemFromButton(btn) {
+    return {
+      thai: btn.dataset.thai || '',
+      rom: btn.dataset.rom || '',
+      eng: btn.dataset.eng || '',
+      cat: btn.dataset.cat || '',
+      exThai: btn.dataset.exThai || '',
+      exRom: btn.dataset.exRom || '',
+      exEng: btn.dataset.exEng || '',
+      grammar: btn.dataset.grammar || '',
+      colloc: btn.dataset.colloc || ''
+    };
+  }
+
+  function getRegistry() {
+    const registry = new Map();
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      registry.set(idOf(item), item);
+    });
+    return registry;
+  }
+
+  function hydrateItem(item, registry) {
+    const base = registry.get(idOf(item)) || {};
+    return {
+      thai: item.thai || base.thai || '',
+      rom: item.rom || base.rom || '',
+      eng: item.eng || base.eng || '',
+      cat: item.cat || base.cat || '',
+      exThai: item.exThai || base.exThai || '',
+      exRom: item.exRom || base.exRom || '',
+      exEng: item.exEng || base.exEng || '',
+      grammar: item.grammar || base.grammar || '',
+      colloc: item.colloc || base.colloc || ''
+    };
+  }
+
+  function getFavs() {
+    let items = [];
+    try {
+      items = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      items = [];
+    }
+    const registry = getRegistry();
+    const hydrated = items.map(function (item) { return hydrateItem(item || {}, registry); });
+    const unique = [];
+    const seen = new Set();
+    hydrated.forEach(function (item) {
+      const id = idOf(item);
+      if (item.thai && !seen.has(id)) {
+        seen.add(id);
+        unique.push(item);
+      }
+    });
+    return unique;
+  }
+
+  function saveFavs(items) {
+    localStorage.setItem(key, JSON.stringify(items));
+  }
+
+  function categoryClass(category) {
+    const text = (category || '').toLowerCase();
+    if (text.includes('textbook')) return 'textbook';
+    if (text.includes('local')) return 'local';
+    if (text.includes('review')) return 'review';
+    if (text.includes('mistake')) return 'warn';
+    return 'practical';
+  }
+
+  function speak(text, button) {
+    if (!text) return;
+    if (typeof window.speakThai === 'function') {
+      window.speakThai(text, button);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'th-TH';
+    utterance.rate = 0.85;
+    if (button) button.classList.add('speaking');
+    utterance.onend = utterance.onerror = function () {
+      if (button) button.classList.remove('speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function makeAudioButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'speak-btn';
+    button.textContent = '🔊';
+    button.title = '唸出泰文';
+    button.setAttribute('aria-label', '播放發音');
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      speak(text, button);
+    });
+    return button;
+  }
+
+  function updateButtons() {
+    const ids = new Set(getFavs().map(idOf));
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn);
+      const active = ids.has(idOf(item));
+      btn.classList.toggle('is-favorite', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '★ 已收藏' : '♡ 收藏';
+    });
+  }
+
+  function renderFavorites() {
+    if (!list) return;
+    const favorites = getFavs();
+    list.innerHTML = '';
+
+    if (!favorites.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = '目前還沒有收藏字卡，點 Vocabulary 裡的「♡ 收藏」來加入。';
+      list.appendChild(empty);
+      return;
+    }
+
+    favorites.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'favorite-card';
+
+      const thai = document.createElement('div');
+      thai.className = 'favorite-thai';
+      thai.append(document.createTextNode(item.thai || ''));
+      thai.appendChild(makeAudioButton(item.thai || ''));
+
+      const rom = document.createElement('div');
+      rom.className = 'roman';
+      rom.textContent = item.rom || '';
+
+      const eng = document.createElement('div');
+      eng.className = 'eng';
+      eng.textContent = item.eng || '';
+
+      const category = document.createElement('div');
+      category.className = 'favorite-category';
+      const tag = document.createElement('span');
+      tag.className = 'label ' + categoryClass(item.cat);
+      tag.textContent = item.cat || 'Vocabulary';
+      category.appendChild(tag);
+
+      const example = document.createElement('div');
+      example.className = 'favorite-example';
+      const exampleTitle = document.createElement('div');
+      exampleTitle.className = 'favorite-example-title';
+      exampleTitle.textContent = 'Example';
+      example.appendChild(exampleTitle);
+
+      const exampleThai = document.createElement('div');
+      exampleThai.className = 'thai';
+      exampleThai.append(document.createTextNode(item.exThai || '—'));
+      if (item.exThai) exampleThai.appendChild(makeAudioButton(item.exThai));
+      example.appendChild(exampleThai);
+
+      const exampleRom = document.createElement('div');
+      exampleRom.className = 'roman';
+      exampleRom.textContent = item.exRom || '';
+      example.appendChild(exampleRom);
+
+      const exampleEng = document.createElement('div');
+      exampleEng.className = 'eng';
+      exampleEng.textContent = item.exEng || '';
+      example.appendChild(exampleEng);
+
+      const expand = buildExpandSection(item);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-fav';
+      remove.textContent = '移除收藏';
+      remove.addEventListener('click', function () {
+        const updated = getFavs().filter(function (fav) { return idOf(fav) !== idOf(item); });
+        saveFavs(updated);
+        renderFavorites();
+        updateButtons();
+      });
+
+      card.append(thai, rom, eng, category, example);
+      if (expand) card.appendChild(expand);
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  function buildExpandSection(item) {
+    let collocList = [];
+    try { collocList = JSON.parse(item.colloc || '[]'); } catch (e) { collocList = []; }
+    const hasGrammar = !!(item.grammar && item.grammar.trim());
+    if (!hasGrammar && !collocList.length) return null;
+
+    const details = document.createElement('details');
+    details.className = 'fav-expand';
+    const summary = document.createElement('summary');
+    summary.textContent = '展開更多：用法 / 搭配詞';
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'fav-expand-body';
+
+    if (hasGrammar) {
+      const sec = document.createElement('div');
+      sec.className = 'fav-expand-section';
+      const title = document.createElement('div');
+      title.className = 'fav-expand-title';
+      title.textContent = 'Usage';
+      sec.appendChild(title);
+      const text = document.createElement('div');
+      text.className = 'fav-expand-usage';
+      text.innerHTML = item.grammar;
+      sec.appendChild(text);
+      body.appendChild(sec);
+    }
+
+    if (collocList.length) {
+      const sec2 = document.createElement('div');
+      sec2.className = 'fav-expand-section';
+      const title2 = document.createElement('div');
+      title2.className = 'fav-expand-title';
+      title2.textContent = 'Collocations';
+      sec2.appendChild(title2);
+      const pillWrap = document.createElement('div');
+      pillWrap.className = 'fav-expand-colloc';
+      collocList.forEach(function (c) {
+        const chip = document.createElement('span');
+        chip.className = 'colloc-chip';
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.dataset.thai = c.thai || '';
+        const t = document.createElement('span');
+        t.className = 'thai';
+        t.textContent = c.thai || '';
+        chip.appendChild(t);
+        if (c.en) {
+          const en = document.createElement('span');
+          en.className = 'en-colloc';
+          en.textContent = c.en;
+          chip.appendChild(en);
+        }
+        pillWrap.appendChild(chip);
+      });
+      sec2.appendChild(pillWrap);
+      body.appendChild(sec2);
+    }
+
+    details.appendChild(body);
+    return details;
+  }
+
+  function toggleFavorite(btn) {
+    const item = itemFromButton(btn);
+    if (!item.thai) return;
+    const favorites = getFavs();
+    const id = idOf(item);
+    const index = favorites.findIndex(function (fav) { return idOf(fav) === id; });
+    if (index >= 0) favorites.splice(index, 1);
+    else favorites.push(item);
+    saveFavs(favorites);
+    updateButtons();
+    renderFavorites();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavorite(btn);
+      });
+    });
+    const hydrated = getFavs();
+    if (hydrated.length) saveFavs(hydrated);
+    updateButtons();
+    renderFavorites();
+  });
+})();
+</script></body>
+</html>

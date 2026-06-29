@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Book 2｜Day 12 學習指南</title>
+<style>
+    :root {
+      --text: var(--color-text-primary, #1f2937);
+      --muted: #6b7280;
+      --line: rgba(107,114,128,.28);
+      --card: rgba(255,255,255,.72);
+      --orange: #f97316;
+      --orange-soft: rgba(249,115,22,.13);
+      --green: #16a34a;
+      --green-soft: rgba(22,163,74,.13);
+      --blue: #2563eb;
+      --blue-soft: rgba(37,99,235,.12);
+      --red: #dc2626;
+      --red-soft: rgba(220,38,38,.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124,58,237,.12);
+      --yellow: #ca8a04;
+      --yellow-soft: rgba(234,179,8,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      padding: 28px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(249,115,22,.10), rgba(22,163,74,.08), rgba(37,99,235,.06));
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+    h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 28px; font-size: 18px; }
+    h4 { margin: 20px 0 8px; font-size: 15px; }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 10px;
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.45);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .tab-btn {
+      border: .5px solid var(--line);
+      background: rgba(255,255,255,.65);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); background: rgba(249,250,251,.95); }
+
+    .tab-btn.active {
+      border-color: rgba(249,115,22,.55);
+      background: var(--orange-soft);
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 24px;
+      border: .5px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.52);
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .label {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .label.textbook { background: var(--orange-soft); color: #c2410c; border: .5px solid rgba(249,115,22,.3); }
+    .label.local { background: var(--green-soft); color: #15803d; border: .5px solid rgba(22,163,74,.3); }
+    .label.review { background: var(--blue-soft); color: #1d4ed8; border: .5px solid rgba(37,99,235,.3); }
+    .label.warn { background: var(--red-soft); color: #b91c1c; border: .5px solid rgba(220,38,38,.3); }
+    .label.practical { background: var(--yellow-soft); color: #854d0e; border: .5px solid rgba(234,179,8,.35); }
+
+    .thai { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+    .roman { color: #6b7280; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .eng { font-size: 13px; color: var(--text); }
+
+    .triad { display: grid; gap: 2px; margin: 4px 0; }
+    .triad .:before { content: none; }
+    .triad .roman::before { content: none; }
+    .triad .eng::before { content: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: .5px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: rgba(243,244,246,.72); font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(249,250,251,.55); }
+
+    .tip {
+      border-left: 4px solid var(--green);
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .tip.orange { border-left-color: var(--orange); background: var(--orange-soft); }
+    .tip.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .tip.red { border-left-color: var(--red); background: var(--red-soft); }
+    .tip.yellow { border-left-color: var(--yellow); background: var(--yellow-soft); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      border: .5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .bubble-wrap { display: grid; gap: 10px; margin: 14px 0 24px; }
+
+    .bubble {
+      border: .5px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 15px;
+      max-width: 84%;
+      background: rgba(255,255,255,.72);
+    }
+
+    .bubble.a { justify-self: start; border-left: 5px solid var(--blue); }
+    .bubble.b { justify-self: end; border-right: 5px solid var(--green); }
+    .bubble.c { justify-self: start; border-left: 5px solid var(--orange); }
+
+    .speaker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .speaker.a { background: var(--blue-soft); color: #1d4ed8; }
+    .speaker.b { background: var(--green-soft); color: #15803d; }
+    .speaker.c { background: var(--orange-soft); color: #c2410c; }
+
+    .pattern {
+      padding: 12px;
+      border: .5px dashed rgba(107,114,128,.45);
+      border-radius: 12px;
+      background: rgba(255,255,255,.5);
+      margin: 12px 0;
+    }
+
+    .classifier-chip {
+      display: inline-block;
+      border: .5px solid rgba(124,58,237,.3);
+      background: var(--purple-soft);
+      color: #5b21b6;
+      padding: 3px 9px;
+      border-radius: 9px;
+      font-weight: 800;
+      margin: 2px 4px 2px 0;
+    }
+
+    details {
+      border: .5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.45);
+    }
+
+    summary { cursor: pointer; font-weight: 700; }
+
+    .priority {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--orange-soft);
+      color: #9a3412;
+      border: .5px solid rgba(249,115,22,.35);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+        .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: .5px solid rgba(37,99,235,.3);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all .15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+    .speak-btn:hover {
+      background: rgba(37,99,235,.22);
+      transform: scale(1.12);
+    }
+    .speak-btn.speaking {
+      background: var(--orange-soft);
+      border-color: rgba(249,115,22,.4);
+      color: #c2410c;
+      animation: pulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.18); }
+    }
+    div.thai {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .thai-text { flex: 1; }
+
+@media (max-width: 720px) {
+      body { padding: 14px; }
+      .tab-content { padding: 16px; }
+      table { font-size: 13px; }
+      .bubble { max-width: 100%; }
+    }
+
+
+    /* ── Correct collocation pill behavior patch ──────────────── */
+    .triad .thai::before,
+    .triad .roman::before,
+    .triad .eng::before { content: none !important; }
+
+    .collocation-pills,
+    .colloc-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+      align-items: flex-start;
+    }
+
+    .audio-pill,
+    .collocation-pill,
+    .colloc-chip {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      border: .5px solid rgba(22,163,74,.24) !important;
+      background: rgba(22,163,74,.10) !important;
+      color: var(--text) !important;
+      border-radius: 999px !important;
+      padding: 5px 9px !important;
+      margin: 3px 3px 3px 0 !important;
+      cursor: pointer !important;
+      line-height: 1.35 !important;
+      transition: background-color .15s ease, border-color .15s ease !important;
+      font: inherit !important;
+      text-align: left !important;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill:hover,
+    .audio-pill:focus-visible,
+    .collocation-pill:hover,
+    .collocation-pill:focus-visible,
+    .colloc-chip:hover,
+    .colloc-chip:focus-visible {
+      background: rgba(22,163,74,.16) !important;
+      border-color: rgba(22,163,74,.32) !important;
+      transform: none !important;
+      animation: none !important;
+      outline: none !important;
+    }
+
+    .audio-pill.speaking,
+    .collocation-pill.speaking,
+    .colloc-chip.speaking {
+      background: rgba(22,163,74,.18) !important;
+      border-color: rgba(22,163,74,.42) !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .audio-pill .pill-thai,
+    .collocation-pill .pill-thai,
+    .colloc-chip .thai {
+      display: inline !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      letter-spacing: .01em !important;
+      color: var(--text) !important;
+      line-height: 1.25 !important;
+    }
+
+    .audio-pill .pill-eng,
+    .collocation-pill .pill-eng,
+    .colloc-chip .en-colloc {
+      display: inline !important;
+      font-size: 12px !important;
+      color: var(--muted) !important;
+      line-height: 1.2 !important;
+    }
+
+  </style>
+<style id="day10-19-favorites-width-style">
+
+/* ── Day 1–9 matched vocabulary widths + Daily Notes favorite cards ── */
+#vocab .vocab-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 24px;border-radius:12px}
+#vocab .vocab-scroll table{min-width:1120px !important;table-layout:fixed;margin:0 !important}
+#vocab .vocab-scroll th:nth-child(1),#vocab .vocab-scroll td:nth-child(1){width:24%}
+#vocab .vocab-scroll th:nth-child(2),#vocab .vocab-scroll td:nth-child(2){width:10%}
+#vocab .vocab-scroll th:nth-child(3),#vocab .vocab-scroll td:nth-child(3){width:13%}
+#vocab .vocab-scroll th:nth-child(4),#vocab .vocab-scroll td:nth-child(4){width:28%}
+#vocab .vocab-scroll th:nth-child(5),#vocab .vocab-scroll td:nth-child(5){width:17%}
+#vocab .vocab-scroll th:nth-child(6),#vocab .vocab-scroll td:nth-child(6){width:8%;min-width:90px}
+#vocab .favorite-col,#vocab .fav-cell{text-align:center !important;vertical-align:middle !important;white-space:nowrap;padding-left:7px !important;padding-right:7px !important}
+#vocab .fav-btn{border:.5px solid rgba(220,38,38,.30);border-radius:999px;padding:5px 8px;background:rgba(220,38,38,.07);color:#b91c1c;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.16s ease}
+#vocab .fav-btn:hover{background:rgba(220,38,38,.14);transform:translateY(-1px)}
+#vocab .fav-btn.is-favorite{background:rgba(234,179,8,.16);border-color:rgba(202,138,4,.40);color:#854d0e}
+.classifier-note{margin-top:7px;padding-top:7px;border-top:.5px dashed var(--line);font-size:12px;color:var(--muted)}
+#favorites .favorites-intro{color:var(--muted);font-size:13px;margin:0 0 14px}
+.favorites-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1000px){.favorites-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.favorites-list{grid-template-columns:1fr}}
+.favorite-card{position:relative;border:.5px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.favorite-card .favorite-thai{font-size:20px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.favorite-card .roman{display:block;margin-bottom:2px}.favorite-card .eng{display:block}
+.favorite-category{margin-top:8px}.favorite-example{margin-top:10px;padding:10px;border:.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+.favorite-example-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.favorite-example .thai{display:flex;align-items:center;gap:6px}.favorite-example .roman,.favorite-example .eng{margin-top:2px}
+.remove-fav{margin-top:12px;border:0;background:transparent;color:#b91c1c;padding:5px 0;cursor:pointer;font:inherit;font-size:12px}
+.empty-state{border:.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.35)}
+.fav-expand{margin-top:12px;border:.5px solid var(--line);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.32)}
+.fav-expand>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12px;font-weight:700;color:var(--muted);user-select:none}
+.fav-expand>summary::-webkit-details-marker{display:none}
+.fav-expand>summary::before{content:"▸ "}
+.fav-expand[open]>summary::before{content:"▾ "}
+.fav-expand-body{padding:2px 12px 12px}
+.fav-expand-section{margin-top:10px}
+.fav-expand-section:first-child{margin-top:0}
+.fav-expand-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.fav-expand-usage{font-size:13px;line-height:1.6}
+.fav-expand-colloc{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:720px){#vocab .vocab-scroll table{min-width:1120px !important}#vocab .vocab-scroll th,#vocab .vocab-scroll td{padding:8px}}
+
+</style></head>
+<body>
+<div class="container">
+<section class="hero">
+<h1>Thai Book 2｜Day 12 學習指南</h1>
+<p class="subtitle">主題：季節、天氣、溫度、自然景象、水上活動、可能性、是否句、還要多久到</p>
+<p>
+<span class="label textbook">Textbook-based</span>
+<span class="label local">Supplement / Local usage</span>
+<span class="label practical">Practical Usage</span>
+<span class="label review">Review</span>
+<span class="label warn">Common mistake</span>
+</p>
+</section>
+<nav class="tabs">
+<button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button>
+<button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button>
+<button class="tab-btn" onclick="openTab(event, 'classifiers')">Classifiers</button>
+<button class="tab-btn" onclick="openTab(event, 'supplement')">Supplement</button>
+<button class="tab-btn" onclick="openTab(event, 'structures')">Structures</button>
+<button class="tab-btn" onclick="openTab(event, 'street')">Textbook vs Street</button>
+<button class="tab-btn" onclick="openTab(event, 'bangkok')">Bangkok Expansion</button>
+<button class="tab-btn" onclick="openTab(event, 'dialogues')">Dialogues</button>
+<button class="tab-btn" onclick="openTab(event, 'mistakes')">Mistakes</button>
+<button class="tab-btn" onclick="openTab(event, 'practice')">Practice</button>
+<button class="tab-btn" onclick="openTab(event, 'top10')">Top 10</button>
+<button aria-controls="favorites" class="tab-btn" id="favoritesTab" onclick="openTab(event, 'favorites')">♥</button></nav>
+<section class="tab-content active" id="overview">
+<h2>Overview｜本課總覽</h2>
+<div class="cards">
+<div class="card">
+<h3>本課主要學什麼？</h3>
+<ol>
+<li>複習 12 個月份，並學會泰國常見季節：<strong>ฤดูหนาว / ฤดูร้อน / ฤดูฝน</strong>。</li>
+<li>學天氣與自然：溫度、負數、雪、雪融化、樹、葉子、風、雲、太陽。</li>
+<li>學水上活動：游泳、釣魚、划船、潛水。</li>
+<li>用 <strong>จะ / อาจจะ / คงจะ</strong> 表達 100%、50%、70–80% 的可能性。</li>
+<li>用 <strong>หรือไม่...</strong> 問「是不是 / 有沒有」。</li>
+<li>用 <strong>อีก + time / number + classifier + จะถึง...</strong> 表示「還要多久到」。</li>
+</ol>
+</div>
+<div class="card">
+<h3>曼谷生活會怎麼用？</h3>
+<p>
+          Day 12 很適合用在天氣閒聊、約出門前確認會不會下雨、問 BTS 還幾站到、問生日還有幾個月、問朋友是不是開車來、旅遊時說想游泳/潛水/划船。
+        </p>
+</div>
+</div>
+<h3>你學完後可以說什麼？</h3>
+<div class="cards">
+<div class="card">
+<div class="triad">
+<div class="thai">วันนี้ฝนอาจจะตกค่ะ</div>
+<div class="roman">wan-níi fǒn àat-jà dtòk khâ</div>
+<div class="eng">It might rain today.</div>
+</div>
+</div>
+<div class="card">
+<div class="triad">
+<div class="thai">คงจะรถติดค่ะ</div>
+<div class="roman">khong-jà rót-dtìt khâ</div>
+<div class="eng">There will probably be traffic.</div>
+</div>
+</div>
+<div class="card">
+<div class="triad">
+<div class="thai">คุณขับรถมาโรงเรียนหรือไม่ขับรถมาโรงเรียนคะ</div>
+<div class="roman">khun khàp-rót maa roong-riian rʉ̌ʉ mâi khàp-rót maa roong-riian khá</div>
+<div class="eng">Did you drive to school or not?</div>
+</div>
+</div>
+<div class="card">
+<div class="triad">
+<div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div>
+<div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div>
+<div class="eng">Three more stations and we’ll arrive at Siam.</div>
+</div>
+</div>
+<div class="card">
+<div class="triad">
+<div class="thai">ฤดูฝนกรุงเทพฯ ฝนตกบ่อยค่ะ</div>
+<div class="roman">rʉ́-duu fǒn grung-thêep fǒn-dtòk bɔ̀i khâ</div>
+<div class="eng">In Bangkok’s rainy season, it rains often.</div>
+</div>
+</div>
+<div class="card">
+<div class="triad">
+<div class="thai">ฉันอยากไปว่ายน้ำที่ทะเลค่ะ</div>
+<div class="roman">chǎn yàak bpai wâai-náam thîi thá-lee khâ</div>
+<div class="eng">I want to go swimming at the sea.</div>
+</div>
+</div>
+</div>
+<div class="tip blue">
+<h3>本課 PDF 對應重點</h3>
+<p>第 2 頁：複習月份，並把泰國季節分成 <strong>ฤดูหนาว / ฤดูร้อน / ฤดูฝน</strong>，同頁也出現溫度 <strong>43 องศา</strong>、<strong>-30 องศา</strong>、<strong>ติดลบ</strong>。</p>
+<p>第 3 頁：季節循環、雪、雪融化、樹、葉子。</p>
+<p>第 4 頁：湖泊與水上活動，例如游泳、釣魚、划船、潛水。</p>
+<p>第 5 頁：天氣詞與自然詞：太陽、雲、風、風扇/吹風。</p>
+<p>第 6 頁：<strong>จะ / อาจจะ / คงจะ</strong> 的可能性比較。</p>
+<p>第 7 頁：<strong>หรือไม่...</strong> 是不是句型。</p>
+<p>第 8 頁：<strong>อีก + time / number + classifier + จะถึง...</strong> 表示還要多久到某時間或地點。</p>
+</div>
+<div class="tip orange">
+<span class="label review">Review</span>
+      Day 11 已經學過月份、<span class="thai">จนถึง</span> /
+      <span class="roman">jon-thʉ̌ng</span> /
+      <span class="eng">until</span>。
+      Day 12 會把它延伸到「還有多久到」：
+      <div class="triad">
+<div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div>
+<div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div>
+<div class="eng">Three more stations and we’ll arrive at Siam.</div>
+</div>
+</div>
+</section>
+<section class="tab-content" id="vocab">
+<h2>Vocabulary Table</h2>
+<h3>Seasons &amp; Weather｜季節與天氣</h3>
+<div class="vocab-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Category</th>
+<th>Grammar Notes</th>
+<th>Collocations</th>
+<th>Example Sentence</th><th class="favorite-col">收藏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ฤดู</div><div class="roman">rʉ́-duu</div><div class="eng">season</div></div></td>
+<td>Time / season noun</td>
+<td>表示季節，後面接天氣特徵：冷、熱、雨。<div class="classifier-note"><strong>量詞：</strong> ฤดู</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ฤดูหนาว" role="button" tabindex="0"><span class="thai">ฤดูหนาว</span><span class="en-colloc">cold season</span></span><span class="colloc-chip" data-thai="ฤดูร้อน" role="button" tabindex="0"><span class="thai">ฤดูร้อน</span><span class="en-colloc">hot season</span></span><span class="colloc-chip" data-thai="ฤดูฝน" role="button" tabindex="0"><span class="thai">ฤดูฝน</span><span class="en-colloc">rainy season</span></span></div></td>
+<td><div class="triad"><div class="thai">เมืองไทยมีสามฤดูค่ะ</div><div class="roman">mʉang-thai mii sǎam rʉ́-duu khâ</div><div class="eng">Thailand has three seasons.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Time / season noun" data-colloc="[{&quot;thai&quot;: &quot;ฤดูหนาว&quot;, &quot;en&quot;: &quot;cold season&quot;}, {&quot;thai&quot;: &quot;ฤดูร้อน&quot;, &quot;en&quot;: &quot;hot season&quot;}, {&quot;thai&quot;: &quot;ฤดูฝน&quot;, &quot;en&quot;: &quot;rainy season&quot;}]" data-grammar="表示季節，後面接天氣特徵：冷、熱、雨。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ฤดู&lt;/div&gt;" data-eng="season" data-ex-eng="Thailand has three seasons." data-ex-rom="mʉang-thai mii sǎam rʉ́-duu khâ" data-ex-thai="เมืองไทยมีสามฤดูค่ะ" data-rom="rʉ́-duu" data-thai="ฤดู" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ฤดูหนาว</div><div class="roman">rʉ́-duu nǎao</div><div class="eng">cold season / winter</div></div></td>
+<td>Season</td>
+<td>泰國的「冬季」通常不是下雪的冬天，而是比較涼。<div class="classifier-note"><strong>量詞：</strong> ฤดู</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="หน้าหนาว" role="button" tabindex="0"><span class="thai">หน้าหนาว</span><span class="en-colloc">cold season</span></span><span class="colloc-chip" data-thai="อากาศเย็น" role="button" tabindex="0"><span class="thai">อากาศเย็น</span><span class="en-colloc">cool weather</span></span><span class="colloc-chip" data-thai="ลมหนาว" role="button" tabindex="0"><span class="thai">ลมหนาว</span><span class="en-colloc">cool wind</span></span></div></td>
+<td><div class="triad"><div class="thai">ฤดูหนาวที่กรุงเทพฯ ไม่ค่อยหนาวค่ะ</div><div class="roman">rʉ́-duu nǎao thîi grung-thêep mâi khɔ̂i nǎao khâ</div><div class="eng">Bangkok’s cold season is not very cold.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Season" data-colloc="[{&quot;thai&quot;: &quot;หน้าหนาว&quot;, &quot;en&quot;: &quot;cold season&quot;}, {&quot;thai&quot;: &quot;อากาศเย็น&quot;, &quot;en&quot;: &quot;cool weather&quot;}, {&quot;thai&quot;: &quot;ลมหนาว&quot;, &quot;en&quot;: &quot;cool wind&quot;}]" data-grammar="泰國的「冬季」通常不是下雪的冬天，而是比較涼。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ฤดู&lt;/div&gt;" data-eng="cold season / winter" data-ex-eng="Bangkok’s cold season is not very cold." data-ex-rom="rʉ́-duu nǎao thîi grung-thêep mâi khɔ̂i nǎao khâ" data-ex-thai="ฤดูหนาวที่กรุงเทพฯ ไม่ค่อยหนาวค่ะ" data-rom="rʉ́-duu nǎao" data-thai="ฤดูหนาว" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ฤดูร้อน</div><div class="roman">rʉ́-duu rɔ́ɔn</div><div class="eng">hot season / summer</div></div></td>
+<td>Season</td>
+<td>泰國熱季很熱，曼谷體感可能非常高。<div class="classifier-note"><strong>量詞：</strong> ฤดู</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="หน้าร้อน" role="button" tabindex="0"><span class="thai">หน้าร้อน</span><span class="en-colloc">hot season</span></span><span class="colloc-chip" data-thai="ร้อนมาก" role="button" tabindex="0"><span class="thai">ร้อนมาก</span><span class="en-colloc">very hot</span></span><span class="colloc-chip" data-thai="อากาศร้อน" role="button" tabindex="0"><span class="thai">อากาศร้อน</span><span class="en-colloc">hot weather</span></span></div></td>
+<td><div class="triad"><div class="thai">ฤดูร้อนกรุงเทพฯ ร้อนมากค่ะ</div><div class="roman">rʉ́-duu rɔ́ɔn grung-thêep rɔ́ɔn mâak khâ</div><div class="eng">Bangkok is very hot in the hot season.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Season" data-colloc="[{&quot;thai&quot;: &quot;หน้าร้อน&quot;, &quot;en&quot;: &quot;hot season&quot;}, {&quot;thai&quot;: &quot;ร้อนมาก&quot;, &quot;en&quot;: &quot;very hot&quot;}, {&quot;thai&quot;: &quot;อากาศร้อน&quot;, &quot;en&quot;: &quot;hot weather&quot;}]" data-grammar="泰國熱季很熱，曼谷體感可能非常高。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ฤดู&lt;/div&gt;" data-eng="hot season / summer" data-ex-eng="Bangkok is very hot in the hot season." data-ex-rom="rʉ́-duu rɔ́ɔn grung-thêep rɔ́ɔn mâak khâ" data-ex-thai="ฤดูร้อนกรุงเทพฯ ร้อนมากค่ะ" data-rom="rʉ́-duu rɔ́ɔn" data-thai="ฤดูร้อน" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ฤดูฝน</div><div class="roman">rʉ́-duu fǒn</div><div class="eng">rainy season</div></div></td>
+<td>Season</td>
+<td>泰國雨季常見午後雷陣雨、塞車、叫車變貴。<div class="classifier-note"><strong>量詞：</strong> ฤดู</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="หน้าฝน" role="button" tabindex="0"><span class="thai">หน้าฝน</span><span class="en-colloc">rainy season</span></span><span class="colloc-chip" data-thai="ฝนตก" role="button" tabindex="0"><span class="thai">ฝนตก</span><span class="en-colloc">rain falls</span></span><span class="colloc-chip" data-thai="ฝนตกหนัก" role="button" tabindex="0"><span class="thai">ฝนตกหนัก</span><span class="en-colloc">heavy rain</span></span></div></td>
+<td><div class="triad"><div class="thai">หน้าฝนรถติดมากค่ะ</div><div class="roman">nâa-fǒn rót-dtìt mâak khâ</div><div class="eng">During rainy season, traffic is very bad.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Season" data-colloc="[{&quot;thai&quot;: &quot;หน้าฝน&quot;, &quot;en&quot;: &quot;rainy season&quot;}, {&quot;thai&quot;: &quot;ฝนตก&quot;, &quot;en&quot;: &quot;rain falls&quot;}, {&quot;thai&quot;: &quot;ฝนตกหนัก&quot;, &quot;en&quot;: &quot;heavy rain&quot;}]" data-grammar="泰國雨季常見午後雷陣雨、塞車、叫車變貴。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ฤดู&lt;/div&gt;" data-eng="rainy season" data-ex-eng="During rainy season, traffic is very bad." data-ex-rom="nâa-fǒn rót-dtìt mâak khâ" data-ex-thai="หน้าฝนรถติดมากค่ะ" data-rom="rʉ́-duu fǒn" data-thai="ฤดูฝน" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">องศา</div><div class="roman">ong-sǎa</div><div class="eng">degree</div></div></td>
+<td>Temperature unit</td>
+<td>表示溫度的「度」。教材出現 43°C、44°C、-30°C。<div class="classifier-note"><strong>量詞：</strong> องศา</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="43 องศา" role="button" tabindex="0"><span class="thai">43 องศา</span><span class="en-colloc">43 degrees</span></span><span class="colloc-chip" data-thai="กี่องศา" role="button" tabindex="0"><span class="thai">กี่องศา</span><span class="en-colloc">how many degrees</span></span><span class="colloc-chip" data-thai="อุณหภูมิ" role="button" tabindex="0"><span class="thai">อุณหภูมิ</span><span class="en-colloc">temperature</span></span></div></td>
+<td><div class="triad"><div class="thai">วันนี้อุณหภูมิ 35 องศาค่ะ</div><div class="roman">wan-níi un-hà-phuum sǎam-sìp-hâa ong-sǎa khâ</div><div class="eng">Today the temperature is 35 degrees.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Temperature unit" data-colloc="[{&quot;thai&quot;: &quot;43 องศา&quot;, &quot;en&quot;: &quot;43 degrees&quot;}, {&quot;thai&quot;: &quot;กี่องศา&quot;, &quot;en&quot;: &quot;how many degrees&quot;}, {&quot;thai&quot;: &quot;อุณหภูมิ&quot;, &quot;en&quot;: &quot;temperature&quot;}]" data-grammar="表示溫度的「度」。教材出現 43°C、44°C、-30°C。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; องศา&lt;/div&gt;" data-eng="degree" data-ex-eng="Today the temperature is 35 degrees." data-ex-rom="wan-níi un-hà-phuum sǎam-sìp-hâa ong-sǎa khâ" data-ex-thai="วันนี้อุณหภูมิ 35 องศาค่ะ" data-rom="ong-sǎa" data-thai="องศา" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ติดลบ</div><div class="roman">dtìt-lóp</div><div class="eng">negative / below zero</div></div></td>
+<td>Temperature / number</td>
+<td>用來說負數或零下溫度。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ติดลบ 30 องศา" role="button" tabindex="0"><span class="thai">ติดลบ 30 องศา</span><span class="en-colloc">minus 30 degrees</span></span><span class="colloc-chip" data-thai="อุณหภูมิติดลบ" role="button" tabindex="0"><span class="thai">อุณหภูมิติดลบ</span><span class="en-colloc">below-zero temperature</span></span></div></td>
+<td><div class="triad"><div class="thai">ที่นี่อุณหภูมิติดลบสิบองศาค่ะ</div><div class="roman">thîi-nîi un-hà-phuum dtìt-lóp sìp ong-sǎa khâ</div><div class="eng">Here, the temperature is minus ten degrees.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Temperature / number" data-colloc="[{&quot;thai&quot;: &quot;ติดลบ 30 องศา&quot;, &quot;en&quot;: &quot;minus 30 degrees&quot;}, {&quot;thai&quot;: &quot;อุณหภูมิติดลบ&quot;, &quot;en&quot;: &quot;below-zero temperature&quot;}]" data-grammar="用來說負數或零下溫度。" data-eng="negative / below zero" data-ex-eng="Here, the temperature is minus ten degrees." data-ex-rom="thîi-nîi un-hà-phuum dtìt-lóp sìp ong-sǎa khâ" data-ex-thai="ที่นี่อุณหภูมิติดลบสิบองศาค่ะ" data-rom="dtìt-lóp" data-thai="ติดลบ" type="button">♡ 收藏</button></td></tr>
+</tbody>
+</table></div>
+<h3>Nature｜自然景象</h3>
+<div class="vocab-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Category</th>
+<th>Grammar Notes</th>
+<th>Collocations</th>
+<th>Example Sentence</th><th class="favorite-col">收藏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">หิมะ</div><div class="roman">hì-má</div><div class="eng">snow</div></div></td>
+<td>Nature / weather</td>
+<td>泰國幾乎沒有雪，所以多用在國外、北海道、韓國、歐洲旅遊。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="หิมะตก" role="button" tabindex="0"><span class="thai">หิมะตก</span><span class="en-colloc">snow falls</span></span><span class="colloc-chip" data-thai="หิมะละลาย" role="button" tabindex="0"><span class="thai">หิมะละลาย</span><span class="en-colloc">snow melts</span></span><span class="colloc-chip" data-thai="เล่นหิมะ" role="button" tabindex="0"><span class="thai">เล่นหิมะ</span><span class="en-colloc">play in the snow</span></span></div></td>
+<td><div class="triad"><div class="thai">ฉันอยากไปญี่ปุ่นเพื่อดูหิมะค่ะ</div><div class="roman">chǎn yàak bpai yîi-bpùn phʉ̂a duu hì-má khâ</div><div class="eng">I want to go to Japan to see snow.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Nature / weather" data-colloc="[{&quot;thai&quot;: &quot;หิมะตก&quot;, &quot;en&quot;: &quot;snow falls&quot;}, {&quot;thai&quot;: &quot;หิมะละลาย&quot;, &quot;en&quot;: &quot;snow melts&quot;}, {&quot;thai&quot;: &quot;เล่นหิมะ&quot;, &quot;en&quot;: &quot;play in the snow&quot;}]" data-grammar="泰國幾乎沒有雪，所以多用在國外、北海道、韓國、歐洲旅遊。" data-eng="snow" data-ex-eng="I want to go to Japan to see snow." data-ex-rom="chǎn yàak bpai yîi-bpùn phʉ̂a duu hì-má khâ" data-ex-thai="ฉันอยากไปญี่ปุ่นเพื่อดูหิมะค่ะ" data-rom="hì-má" data-thai="หิมะ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ละลาย</div><div class="roman">lá-laai</div><div class="eng">to melt / dissolve</div></div></td>
+<td>Verb</td>
+<td>可用於雪、冰、奶油、糖等融化/溶解。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="หิมะละลาย" role="button" tabindex="0"><span class="thai">หิมะละลาย</span><span class="en-colloc">snow melts</span></span><span class="colloc-chip" data-thai="น้ำแข็งละลาย" role="button" tabindex="0"><span class="thai">น้ำแข็งละลาย</span><span class="en-colloc">ice melts</span></span><span class="colloc-chip" data-thai="น้ำตาลละลาย" role="button" tabindex="0"><span class="thai">น้ำตาลละลาย</span><span class="en-colloc">sugar dissolves</span></span></div></td>
+<td><div class="triad"><div class="thai">น้ำแข็งละลายเร็วมากค่ะ</div><div class="roman">náam-khɛ̌ng lá-laai rew mâak khâ</div><div class="eng">The ice melts very quickly.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Verb" data-colloc="[{&quot;thai&quot;: &quot;หิมะละลาย&quot;, &quot;en&quot;: &quot;snow melts&quot;}, {&quot;thai&quot;: &quot;น้ำแข็งละลาย&quot;, &quot;en&quot;: &quot;ice melts&quot;}, {&quot;thai&quot;: &quot;น้ำตาลละลาย&quot;, &quot;en&quot;: &quot;sugar dissolves&quot;}]" data-grammar="可用於雪、冰、奶油、糖等融化/溶解。" data-eng="to melt / dissolve" data-ex-eng="The ice melts very quickly." data-ex-rom="náam-khɛ̌ng lá-laai rew mâak khâ" data-ex-thai="น้ำแข็งละลายเร็วมากค่ะ" data-rom="lá-laai" data-thai="ละลาย" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">น้ำแข็ง</div><div class="roman">náam-khɛ̌ng</div><div class="eng">ice</div></div></td>
+<td>Nature / drink item</td>
+<td>冰塊一顆用 <span class="thai">ก้อน</span>；一袋冰用 <span class="thai">ถุง</span>。<div class="classifier-note"><strong>量詞：</strong> ก้อน / ถุง / แก้ว</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใส่น้ำแข็ง" role="button" tabindex="0"><span class="thai">ใส่น้ำแข็ง</span><span class="en-colloc">add ice</span></span><span class="colloc-chip" data-thai="น้ำแข็งละลาย" role="button" tabindex="0"><span class="thai">น้ำแข็งละลาย</span><span class="en-colloc">ice melts</span></span><span class="colloc-chip" data-thai="น้ำแข็งหนึ่งแก้ว" role="button" tabindex="0"><span class="thai">น้ำแข็งหนึ่งแก้ว</span><span class="en-colloc">one glass of ice</span></span></div></td>
+<td><div class="triad"><div class="thai">กาแฟแก้วนี้น้ำแข็งละลายหมดแล้วค่ะ</div><div class="roman">gaa-fɛɛ gɛ̂ɛw níi náam-khɛ̌ng lá-laai mòt lɛ́ɛw khâ</div><div class="eng">The ice in this coffee has all melted.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Nature / drink item" data-colloc="[{&quot;thai&quot;: &quot;ใส่น้ำแข็ง&quot;, &quot;en&quot;: &quot;add ice&quot;}, {&quot;thai&quot;: &quot;น้ำแข็งละลาย&quot;, &quot;en&quot;: &quot;ice melts&quot;}, {&quot;thai&quot;: &quot;น้ำแข็งหนึ่งแก้ว&quot;, &quot;en&quot;: &quot;one glass of ice&quot;}]" data-grammar="冰塊一顆用 &lt;span class=&quot;thai&quot;&gt;ก้อน&lt;/span&gt;；一袋冰用 &lt;span class=&quot;thai&quot;&gt;ถุง&lt;/span&gt;。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ก้อน / ถุง / แก้ว&lt;/div&gt;" data-eng="ice" data-ex-eng="The ice in this coffee has all melted." data-ex-rom="gaa-fɛɛ gɛ̂ɛw níi náam-khɛ̌ng lá-laai mòt lɛ́ɛw khâ" data-ex-thai="กาแฟแก้วนี้น้ำแข็งละลายหมดแล้วค่ะ" data-rom="náam-khɛ̌ng" data-thai="น้ำแข็ง" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ต้นไม้</div><div class="roman">dtôn-máai</div><div class="eng">tree / plant</div></div></td>
+<td>Nature noun</td>
+<td>樹木量詞也常用 <span class="thai">ต้น</span>。<div class="classifier-note"><strong>量詞：</strong> ต้น</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ปลูกต้นไม้" role="button" tabindex="0"><span class="thai">ปลูกต้นไม้</span><span class="en-colloc">plant trees</span></span><span class="colloc-chip" data-thai="ใต้ต้นไม้" role="button" tabindex="0"><span class="thai">ใต้ต้นไม้</span><span class="en-colloc">under the tree</span></span><span class="colloc-chip" data-thai="ต้นไม้ใหญ่" role="button" tabindex="0"><span class="thai">ต้นไม้ใหญ่</span><span class="en-colloc">big tree</span></span></div></td>
+<td><div class="triad"><div class="thai">หน้าคอนโดมีต้นไม้เยอะค่ะ</div><div class="roman">nâa khɔɔn-doo mii dtôn-máai yə́ khâ</div><div class="eng">There are many trees in front of the condo.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Nature noun" data-colloc="[{&quot;thai&quot;: &quot;ปลูกต้นไม้&quot;, &quot;en&quot;: &quot;plant trees&quot;}, {&quot;thai&quot;: &quot;ใต้ต้นไม้&quot;, &quot;en&quot;: &quot;under the tree&quot;}, {&quot;thai&quot;: &quot;ต้นไม้ใหญ่&quot;, &quot;en&quot;: &quot;big tree&quot;}]" data-grammar="樹木量詞也常用 &lt;span class=&quot;thai&quot;&gt;ต้น&lt;/span&gt;。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ต้น&lt;/div&gt;" data-eng="tree / plant" data-ex-eng="There are many trees in front of the condo." data-ex-rom="nâa khɔɔn-doo mii dtôn-máai yə́ khâ" data-ex-thai="หน้าคอนโดมีต้นไม้เยอะค่ะ" data-rom="dtôn-máai" data-thai="ต้นไม้" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ใบไม้</div><div class="roman">bai-máai</div><div class="eng">leaf / leaves</div></div></td>
+<td>Nature noun</td>
+<td>葉子用 <span class="thai">ใบ</span>，跟包包/票券的量詞同字但語義不同。<div class="classifier-note"><strong>量詞：</strong> ใบ</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ใบไม้ร่วง" role="button" tabindex="0"><span class="thai">ใบไม้ร่วง</span><span class="en-colloc">leaves fall</span></span><span class="colloc-chip" data-thai="ใบไม้เปลี่ยนสี" role="button" tabindex="0"><span class="thai">ใบไม้เปลี่ยนสี</span><span class="en-colloc">leaves change color</span></span><span class="colloc-chip" data-thai="ใบไม้สีเขียว" role="button" tabindex="0"><span class="thai">ใบไม้สีเขียว</span><span class="en-colloc">green leaves</span></span></div></td>
+<td><div class="triad"><div class="thai">ฤดูใบไม้ร่วง ใบไม้เปลี่ยนสีค่ะ</div><div class="roman">rʉ́-duu bai-máai-rûang, bai-máai bplìian sǐi khâ</div><div class="eng">In autumn, the leaves change color.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Nature noun" data-colloc="[{&quot;thai&quot;: &quot;ใบไม้ร่วง&quot;, &quot;en&quot;: &quot;leaves fall&quot;}, {&quot;thai&quot;: &quot;ใบไม้เปลี่ยนสี&quot;, &quot;en&quot;: &quot;leaves change color&quot;}, {&quot;thai&quot;: &quot;ใบไม้สีเขียว&quot;, &quot;en&quot;: &quot;green leaves&quot;}]" data-grammar="葉子用 &lt;span class=&quot;thai&quot;&gt;ใบ&lt;/span&gt;，跟包包/票券的量詞同字但語義不同。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ใบ&lt;/div&gt;" data-eng="leaf / leaves" data-ex-eng="In autumn, the leaves change color." data-ex-rom="rʉ́-duu bai-máai-rûang, bai-máai bplìian sǐi khâ" data-ex-thai="ฤดูใบไม้ร่วง ใบไม้เปลี่ยนสีค่ะ" data-rom="bai-máai" data-thai="ใบไม้" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ลม</div><div class="roman">lom</div><div class="eng">wind / air</div></div></td>
+<td>Nature noun</td>
+<td>自然的風；注意跟 <span class="thai">พัดลม</span> 風扇不同。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ลมแรง" role="button" tabindex="0"><span class="thai">ลมแรง</span><span class="en-colloc">strong wind</span></span><span class="colloc-chip" data-thai="ลมพัด" role="button" tabindex="0"><span class="thai">ลมพัด</span><span class="en-colloc">wind blows</span></span><span class="colloc-chip" data-thai="มีลม" role="button" tabindex="0"><span class="thai">มีลม</span><span class="en-colloc">windy</span></span></div></td>
+<td><div class="triad"><div class="thai">วันนี้มีลม อากาศดีค่ะ</div><div class="roman">wan-níi mii lom, aa-gàat dii khâ</div><div class="eng">It is windy today, and the weather is nice.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Nature noun" data-colloc="[{&quot;thai&quot;: &quot;ลมแรง&quot;, &quot;en&quot;: &quot;strong wind&quot;}, {&quot;thai&quot;: &quot;ลมพัด&quot;, &quot;en&quot;: &quot;wind blows&quot;}, {&quot;thai&quot;: &quot;มีลม&quot;, &quot;en&quot;: &quot;windy&quot;}]" data-grammar="自然的風；注意跟 &lt;span class=&quot;thai&quot;&gt;พัดลม&lt;/span&gt; 風扇不同。" data-eng="wind / air" data-ex-eng="It is windy today, and the weather is nice." data-ex-rom="wan-níi mii lom, aa-gàat dii khâ" data-ex-thai="วันนี้มีลม อากาศดีค่ะ" data-rom="lom" data-thai="ลม" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">เมฆ</div><div class="roman">mêek</div><div class="eng">cloud</div></div></td>
+<td>Nature noun</td>
+<td>雲一朵可用 <span class="thai">ก้อน</span>，但日常多直接說「有雲」。<div class="classifier-note"><strong>量詞：</strong> ก้อน</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="มีเมฆ" role="button" tabindex="0"><span class="thai">มีเมฆ</span><span class="en-colloc">cloudy</span></span><span class="colloc-chip" data-thai="เมฆเยอะ" role="button" tabindex="0"><span class="thai">เมฆเยอะ</span><span class="en-colloc">many clouds</span></span><span class="colloc-chip" data-thai="ท้องฟ้ามีเมฆ" role="button" tabindex="0"><span class="thai">ท้องฟ้ามีเมฆ</span><span class="en-colloc">the sky has clouds</span></span></div></td>
+<td><div class="triad"><div class="thai">วันนี้เมฆเยอะ ฝนอาจจะตกค่ะ</div><div class="roman">wan-níi mêek yə́, fǒn àat-jà dtòk khâ</div><div class="eng">There are many clouds today; it might rain.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Nature noun" data-colloc="[{&quot;thai&quot;: &quot;มีเมฆ&quot;, &quot;en&quot;: &quot;cloudy&quot;}, {&quot;thai&quot;: &quot;เมฆเยอะ&quot;, &quot;en&quot;: &quot;many clouds&quot;}, {&quot;thai&quot;: &quot;ท้องฟ้ามีเมฆ&quot;, &quot;en&quot;: &quot;the sky has clouds&quot;}]" data-grammar="雲一朵可用 &lt;span class=&quot;thai&quot;&gt;ก้อน&lt;/span&gt;，但日常多直接說「有雲」。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ก้อน&lt;/div&gt;" data-eng="cloud" data-ex-eng="There are many clouds today; it might rain." data-ex-rom="wan-níi mêek yə́, fǒn àat-jà dtòk khâ" data-ex-thai="วันนี้เมฆเยอะ ฝนอาจจะตกค่ะ" data-rom="mêek" data-thai="เมฆ" type="button">♡ 收藏</button></td></tr>
+</tbody>
+</table></div>
+<h3>Water Activities &amp; Places｜水上活動與地點</h3>
+<div class="vocab-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Category</th>
+<th>Grammar Notes</th>
+<th>Collocations</th>
+<th>Example Sentence</th><th class="favorite-col">收藏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ทะเลสาบ</div><div class="roman">thá-lee-sàap</div><div class="eng">lake</div></div></td>
+<td>Place / nature</td>
+<td>正式地點可用 <span class="thai">แห่ง</span>；口語常用 <span class="thai">ที่</span>。<div class="classifier-note"><strong>量詞：</strong> แห่ง / ที่</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปทะเลสาบ" role="button" tabindex="0"><span class="thai">ไปทะเลสาบ</span><span class="en-colloc">go to a lake</span></span><span class="colloc-chip" data-thai="ทะเลสาบสวย" role="button" tabindex="0"><span class="thai">ทะเลสาบสวย</span><span class="en-colloc">beautiful lake</span></span><span class="colloc-chip" data-thai="ริมทะเลสาบ" role="button" tabindex="0"><span class="thai">ริมทะเลสาบ</span><span class="en-colloc">lakeside</span></span></div></td>
+<td><div class="triad"><div class="thai">ทะเลสาบที่นี่สวยมากค่ะ</div><div class="roman">thá-lee-sàap thîi-nîi sǔai mâak khâ</div><div class="eng">The lake here is very beautiful.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Place / nature" data-colloc="[{&quot;thai&quot;: &quot;ไปทะเลสาบ&quot;, &quot;en&quot;: &quot;go to a lake&quot;}, {&quot;thai&quot;: &quot;ทะเลสาบสวย&quot;, &quot;en&quot;: &quot;beautiful lake&quot;}, {&quot;thai&quot;: &quot;ริมทะเลสาบ&quot;, &quot;en&quot;: &quot;lakeside&quot;}]" data-grammar="正式地點可用 &lt;span class=&quot;thai&quot;&gt;แห่ง&lt;/span&gt;；口語常用 &lt;span class=&quot;thai&quot;&gt;ที่&lt;/span&gt;。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; แห่ง / ที่&lt;/div&gt;" data-eng="lake" data-ex-eng="The lake here is very beautiful." data-ex-rom="thá-lee-sàap thîi-nîi sǔai mâak khâ" data-ex-thai="ทะเลสาบที่นี่สวยมากค่ะ" data-rom="thá-lee-sàap" data-thai="ทะเลสาบ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ว่ายน้ำ</div><div class="roman">wâai-náam</div><div class="eng">to swim</div></div></td>
+<td>Activity verb</td>
+<td>水裡活動，常搭配 <span class="thai">สระว่ายน้ำ</span> 游泳池、<span class="thai">ทะเล</span> 海。<div class="classifier-note"><strong>量詞：</strong> ครั้ง</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปว่ายน้ำ" role="button" tabindex="0"><span class="thai">ไปว่ายน้ำ</span><span class="en-colloc">go swimming</span></span><span class="colloc-chip" data-thai="สระว่ายน้ำ" role="button" tabindex="0"><span class="thai">สระว่ายน้ำ</span><span class="en-colloc">swimming pool</span></span><span class="colloc-chip" data-thai="ว่ายน้ำที่ทะเล" role="button" tabindex="0"><span class="thai">ว่ายน้ำที่ทะเล</span><span class="en-colloc">swim at the sea</span></span></div></td>
+<td><div class="triad"><div class="thai">เย็นนี้ฉันจะไปว่ายน้ำที่คอนโดค่ะ</div><div class="roman">yen-níi chǎn jà bpai wâai-náam thîi khɔɔn-doo khâ</div><div class="eng">This evening I will go swimming at the condo.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Activity verb" data-colloc="[{&quot;thai&quot;: &quot;ไปว่ายน้ำ&quot;, &quot;en&quot;: &quot;go swimming&quot;}, {&quot;thai&quot;: &quot;สระว่ายน้ำ&quot;, &quot;en&quot;: &quot;swimming pool&quot;}, {&quot;thai&quot;: &quot;ว่ายน้ำที่ทะเล&quot;, &quot;en&quot;: &quot;swim at the sea&quot;}]" data-grammar="水裡活動，常搭配 &lt;span class=&quot;thai&quot;&gt;สระว่ายน้ำ&lt;/span&gt; 游泳池、&lt;span class=&quot;thai&quot;&gt;ทะเล&lt;/span&gt; 海。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ครั้ง&lt;/div&gt;" data-eng="to swim" data-ex-eng="This evening I will go swimming at the condo." data-ex-rom="yen-níi chǎn jà bpai wâai-náam thîi khɔɔn-doo khâ" data-ex-thai="เย็นนี้ฉันจะไปว่ายน้ำที่คอนโดค่ะ" data-rom="wâai-náam" data-thai="ว่ายน้ำ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ตกปลา</div><div class="roman">dtòk-bplaa</div><div class="eng">to fish / fishing</div></div></td>
+<td>Activity verb</td>
+<td><span class="thai">ตกปลา</span> 是「釣魚」；魚的量詞常用 <span class="thai">ตัว</span>。<div class="classifier-note"><strong>量詞：</strong> ครั้ง / ตัว</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปตกปลา" role="button" tabindex="0"><span class="thai">ไปตกปลา</span><span class="en-colloc">go fishing</span></span><span class="colloc-chip" data-thai="ตกปลาได้สองตัว" role="button" tabindex="0"><span class="thai">ตกปลาได้สองตัว</span><span class="en-colloc">catch two fish</span></span></div></td>
+<td><div class="triad"><div class="thai">พ่อชอบไปตกปลาวันเสาร์ค่ะ</div><div class="roman">phɔ̂ɔ chɔ̂ɔp bpai dtòk-bplaa wan-sǎo khâ</div><div class="eng">My father likes to go fishing on Saturdays.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Activity verb" data-colloc="[{&quot;thai&quot;: &quot;ไปตกปลา&quot;, &quot;en&quot;: &quot;go fishing&quot;}, {&quot;thai&quot;: &quot;ตกปลาได้สองตัว&quot;, &quot;en&quot;: &quot;catch two fish&quot;}]" data-grammar="&lt;span class=&quot;thai&quot;&gt;ตกปลา&lt;/span&gt; 是「釣魚」；魚的量詞常用 &lt;span class=&quot;thai&quot;&gt;ตัว&lt;/span&gt;。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ครั้ง / ตัว&lt;/div&gt;" data-eng="to fish / fishing" data-ex-eng="My father likes to go fishing on Saturdays." data-ex-rom="phɔ̂ɔ chɔ̂ɔp bpai dtòk-bplaa wan-sǎo khâ" data-ex-thai="พ่อชอบไปตกปลาวันเสาร์ค่ะ" data-rom="dtòk-bplaa" data-thai="ตกปลา" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">พายเรือ</div><div class="roman">phaai-rʉa</div><div class="eng">to paddle / row a boat</div></div></td>
+<td>Activity verb</td>
+<td><span class="thai">เรือ</span> 船的量詞是 <span class="thai">ลำ</span>。<div class="classifier-note"><strong>量詞：</strong> ลำ / ครั้ง</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="พายเรือคายัค" role="button" tabindex="0"><span class="thai">พายเรือคายัค</span><span class="en-colloc">kayaking</span></span><span class="colloc-chip" data-thai="พายเรือในทะเลสาบ" role="button" tabindex="0"><span class="thai">พายเรือในทะเลสาบ</span><span class="en-colloc">paddle in a lake</span></span></div></td>
+<td><div class="triad"><div class="thai">เราไปพายเรือที่สวนลุมได้ไหมคะ</div><div class="roman">rao bpai phaai-rʉa thîi sǔan-lum dâai mái khá</div><div class="eng">Can we go paddle boating at Lumphini Park?</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Activity verb" data-colloc="[{&quot;thai&quot;: &quot;พายเรือคายัค&quot;, &quot;en&quot;: &quot;kayaking&quot;}, {&quot;thai&quot;: &quot;พายเรือในทะเลสาบ&quot;, &quot;en&quot;: &quot;paddle in a lake&quot;}]" data-grammar="&lt;span class=&quot;thai&quot;&gt;เรือ&lt;/span&gt; 船的量詞是 &lt;span class=&quot;thai&quot;&gt;ลำ&lt;/span&gt;。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ลำ / ครั้ง&lt;/div&gt;" data-eng="to paddle / row a boat" data-ex-eng="Can we go paddle boating at Lumphini Park?" data-ex-rom="rao bpai phaai-rʉa thîi sǔan-lum dâai mái khá" data-ex-thai="เราไปพายเรือที่สวนลุมได้ไหมคะ" data-rom="phaai-rʉa" data-thai="พายเรือ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ดำน้ำ</div><div class="roman">dam-náam</div><div class="eng">to dive / snorkel</div></div></td>
+<td>Activity verb</td>
+<td>可指潛水或浮潛，具體要看情境。浮潛也常說 <span class="thai">ดำน้ำตื้น</span>。<div class="classifier-note"><strong>量詞：</strong> ครั้ง</div></td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="ไปดำน้ำ" role="button" tabindex="0"><span class="thai">ไปดำน้ำ</span><span class="en-colloc">go diving</span></span><span class="colloc-chip" data-thai="ดำน้ำที่เกาะเต่า" role="button" tabindex="0"><span class="thai">ดำน้ำที่เกาะเต่า</span><span class="en-colloc">dive at Koh Tao</span></span><span class="colloc-chip" data-thai="ดำน้ำตื้น" role="button" tabindex="0"><span class="thai">ดำน้ำตื้น</span><span class="en-colloc">snorkel</span></span></div></td>
+<td><div class="triad"><div class="thai">ฉันอยากไปดำน้ำที่เกาะเต่าค่ะ</div><div class="roman">chǎn yàak bpai dam-náam thîi gɔ̀ dtào khâ</div><div class="eng">I want to go diving at Koh Tao.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Activity verb" data-colloc="[{&quot;thai&quot;: &quot;ไปดำน้ำ&quot;, &quot;en&quot;: &quot;go diving&quot;}, {&quot;thai&quot;: &quot;ดำน้ำที่เกาะเต่า&quot;, &quot;en&quot;: &quot;dive at Koh Tao&quot;}, {&quot;thai&quot;: &quot;ดำน้ำตื้น&quot;, &quot;en&quot;: &quot;snorkel&quot;}]" data-grammar="可指潛水或浮潛，具體要看情境。浮潛也常說 &lt;span class=&quot;thai&quot;&gt;ดำน้ำตื้น&lt;/span&gt;。&lt;div class=&quot;classifier-note&quot;&gt;&lt;strong&gt;量詞：&lt;/strong&gt; ครั้ง&lt;/div&gt;" data-eng="to dive / snorkel" data-ex-eng="I want to go diving at Koh Tao." data-ex-rom="chǎn yàak bpai dam-náam thîi gɔ̀ dtào khâ" data-ex-thai="ฉันอยากไปดำน้ำที่เกาะเต่าค่ะ" data-rom="dam-náam" data-thai="ดำน้ำ" type="button">♡ 收藏</button></td></tr>
+</tbody>
+</table></div>
+<h3>Possibility &amp; Arrival｜可能性與抵達</h3>
+<div class="vocab-scroll"><table>
+<thead>
+<tr>
+<th>Thai / Romanization / English</th>
+<th>Category</th>
+<th>Grammar Notes</th>
+<th>Collocations</th>
+<th>Example Sentence</th><th class="favorite-col">收藏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">จะ</div><div class="roman">jà</div><div class="eng">will / future marker</div></div></td>
+<td>Future marker</td>
+<td>教材第 6 頁用 100% 表示很確定會發生。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="จะไป" role="button" tabindex="0"><span class="thai">จะไป</span><span class="en-colloc">will go</span></span><span class="colloc-chip" data-thai="จะกลับ" role="button" tabindex="0"><span class="thai">จะกลับ</span><span class="en-colloc">will return</span></span><span class="colloc-chip" data-thai="จะถึง" role="button" tabindex="0"><span class="thai">จะถึง</span><span class="en-colloc">will arrive</span></span></div></td>
+<td><div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we’ll arrive at Siam.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Future marker" data-colloc="[{&quot;thai&quot;: &quot;จะไป&quot;, &quot;en&quot;: &quot;will go&quot;}, {&quot;thai&quot;: &quot;จะกลับ&quot;, &quot;en&quot;: &quot;will return&quot;}, {&quot;thai&quot;: &quot;จะถึง&quot;, &quot;en&quot;: &quot;will arrive&quot;}]" data-grammar="教材第 6 頁用 100% 表示很確定會發生。" data-eng="will / future marker" data-ex-eng="Three more stations and we’ll arrive at Siam." data-ex-rom="ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ" data-ex-thai="อีกสามสถานีจะถึงสยามค่ะ" data-rom="jà" data-thai="จะ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">อาจจะ</div><div class="roman">àat-jà</div><div class="eng">may / might</div></div></td>
+<td>Probability marker</td>
+<td>教材標示約 50% 可能性。語氣是不確定、可能。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="อาจจะฝนตก" role="button" tabindex="0"><span class="thai">อาจจะฝนตก</span><span class="en-colloc">it might rain</span></span><span class="colloc-chip" data-thai="อาจจะไป" role="button" tabindex="0"><span class="thai">อาจจะไป</span><span class="en-colloc">might go</span></span><span class="colloc-chip" data-thai="อาจจะสาย" role="button" tabindex="0"><span class="thai">อาจจะสาย</span><span class="en-colloc">might be late</span></span></div></td>
+<td><div class="triad"><div class="thai">วันนี้ฉันอาจจะไปสยามค่ะ</div><div class="roman">wan-níi chǎn àat-jà bpai sà-yǎam khâ</div><div class="eng">I might go to Siam today.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Probability marker" data-colloc="[{&quot;thai&quot;: &quot;อาจจะฝนตก&quot;, &quot;en&quot;: &quot;it might rain&quot;}, {&quot;thai&quot;: &quot;อาจจะไป&quot;, &quot;en&quot;: &quot;might go&quot;}, {&quot;thai&quot;: &quot;อาจจะสาย&quot;, &quot;en&quot;: &quot;might be late&quot;}]" data-grammar="教材標示約 50% 可能性。語氣是不確定、可能。" data-eng="may / might" data-ex-eng="I might go to Siam today." data-ex-rom="wan-níi chǎn àat-jà bpai sà-yǎam khâ" data-ex-thai="วันนี้ฉันอาจจะไปสยามค่ะ" data-rom="àat-jà" data-thai="อาจจะ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">คงจะ</div><div class="roman">khong-jà</div><div class="eng">probably / likely</div></div></td>
+<td>Probability marker</td>
+<td>教材標示約 70–80% 可能性。比 <span class="thai">อาจจะ</span> 更有把握。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="คงจะร้อน" role="button" tabindex="0"><span class="thai">คงจะร้อน</span><span class="en-colloc">probably hot</span></span><span class="colloc-chip" data-thai="คงจะรถติด" role="button" tabindex="0"><span class="thai">คงจะรถติด</span><span class="en-colloc">probably traffic</span></span><span class="colloc-chip" data-thai="คงจะไปไม่ได้" role="button" tabindex="0"><span class="thai">คงจะไปไม่ได้</span><span class="en-colloc">probably cannot go</span></span></div></td>
+<td><div class="triad"><div class="thai">เย็นนี้คงจะรถติดมากค่ะ</div><div class="roman">yen-níi khong-jà rót-dtìt mâak khâ</div><div class="eng">This evening there will probably be heavy traffic.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Probability marker" data-colloc="[{&quot;thai&quot;: &quot;คงจะร้อน&quot;, &quot;en&quot;: &quot;probably hot&quot;}, {&quot;thai&quot;: &quot;คงจะรถติด&quot;, &quot;en&quot;: &quot;probably traffic&quot;}, {&quot;thai&quot;: &quot;คงจะไปไม่ได้&quot;, &quot;en&quot;: &quot;probably cannot go&quot;}]" data-grammar="教材標示約 70–80% 可能性。比 &lt;span class=&quot;thai&quot;&gt;อาจจะ&lt;/span&gt; 更有把握。" data-eng="probably / likely" data-ex-eng="This evening there will probably be heavy traffic." data-ex-rom="yen-níi khong-jà rót-dtìt mâak khâ" data-ex-thai="เย็นนี้คงจะรถติดมากค่ะ" data-rom="khong-jà" data-thai="คงจะ" type="button">♡ 收藏</button></td></tr>
+<tr>
+<td><div class="triad"><div class="thai">ถึง</div><div class="roman">thʉ̌ng</div><div class="eng">to arrive / reach / until</div></div></td>
+<td>Verb / preposition</td>
+<td>本課重點是「到達」某地或某時間。</td>
+<td><div class="colloc-cell"><span class="colloc-chip" data-thai="จะถึง" role="button" tabindex="0"><span class="thai">จะถึง</span><span class="en-colloc">will arrive</span></span><span class="colloc-chip" data-thai="ถึงสยาม" role="button" tabindex="0"><span class="thai">ถึงสยาม</span><span class="en-colloc">arrive at Siam</span></span><span class="colloc-chip" data-thai="ถึงวันเกิด" role="button" tabindex="0"><span class="thai">ถึงวันเกิด</span><span class="en-colloc">until birthday</span></span></div></td>
+<td><div class="triad"><div class="thai">อีกสี่เดือนจะถึงวันเกิดฉันค่ะ</div><div class="roman">ìik sìi dʉan jà thʉ̌ng wan-gə̀ət chǎn khâ</div><div class="eng">In four more months, it will be my birthday.</div></div></td>
+<td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Verb / preposition" data-colloc="[{&quot;thai&quot;: &quot;จะถึง&quot;, &quot;en&quot;: &quot;will arrive&quot;}, {&quot;thai&quot;: &quot;ถึงสยาม&quot;, &quot;en&quot;: &quot;arrive at Siam&quot;}, {&quot;thai&quot;: &quot;ถึงวันเกิด&quot;, &quot;en&quot;: &quot;until birthday&quot;}]" data-grammar="本課重點是「到達」某地或某時間。" data-eng="to arrive / reach / until" data-ex-eng="In four more months, it will be my birthday." data-ex-rom="ìik sìi dʉan jà thʉ̌ng wan-gə̀ət chǎn khâ" data-ex-thai="อีกสี่เดือนจะถึงวันเกิดฉันค่ะ" data-rom="thʉ̌ng" data-thai="ถึง" type="button">♡ 收藏</button></td></tr>
+</tbody>
+</table></div>
+<h3 data-supplement-vocab-added="true">Spoken Season Names &amp; Questions｜口語季節與問法</h3><div class="vocab-scroll" data-supplement-vocab-added="true"><table><thead><tr><th>Thai / Romanization / English</th><th>Category</th><th>Grammar Notes</th><th>Collocations</th><th>Example Sentence</th><th class="favorite-col">收藏</th></tr></thead><tbody><tr><td><div class="triad"><div class="thai">หน้าหนาว</div><div class="roman">nâa-nǎao</div><div class="eng">cold season (spoken)</div></div></td><td>Noun phrase</td><td>口語常用；正式或教材可說 ฤดูหนาว。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="หน้าหนาวเชียงใหม่" role="button" tabindex="0"><span class="thai">หน้าหนาวเชียงใหม่</span><span class="en-colloc">Chiang Mai cold season</span></span><span class="colloc-chip" data-thai="อากาศหน้าหนาว" role="button" tabindex="0"><span class="thai">อากาศหน้าหนาว</span><span class="en-colloc">cold-season weather</span></span></div></td><td><div class="triad"><div class="thai">หน้าหนาวเชียงใหม่อากาศดีมากค่ะ</div><div class="roman">nâa-nǎao chiiang-mài aa-gàat dii mâak khâ</div><div class="eng">Chiang Mai has very nice weather in the cold season.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Noun phrase" data-colloc="[{&quot;thai&quot;: &quot;หน้าหนาวเชียงใหม่&quot;, &quot;en&quot;: &quot;Chiang Mai cold season&quot;}, {&quot;thai&quot;: &quot;อากาศหน้าหนาว&quot;, &quot;en&quot;: &quot;cold-season weather&quot;}]" data-grammar="口語常用；正式或教材可說 ฤดูหนาว。" data-eng="cold season (spoken)" data-ex-eng="Chiang Mai has very nice weather in the cold season." data-ex-rom="nâa-nǎao chiiang-mài aa-gàat dii mâak khâ" data-ex-thai="หน้าหนาวเชียงใหม่อากาศดีมากค่ะ" data-rom="nâa-nǎao" data-thai="หน้าหนาว" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หน้าร้อน</div><div class="roman">nâa-rɔ́ɔn</div><div class="eng">hot season (spoken)</div></div></td><td>Noun phrase</td><td>口語常用；正式或教材可說 ฤดูร้อน。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="หน้าร้อนนี้" role="button" tabindex="0"><span class="thai">หน้าร้อนนี้</span><span class="en-colloc">this hot season</span></span><span class="colloc-chip" data-thai="อากาศหน้าร้อน" role="button" tabindex="0"><span class="thai">อากาศหน้าร้อน</span><span class="en-colloc">hot-season weather</span></span></div></td><td><div class="triad"><div class="thai">หน้าร้อนอย่าเดินกลางแดดนานนะคะ</div><div class="roman">nâa-rɔ́ɔn yàa dəən glaang-dɛ̀ɛt naan ná khá</div><div class="eng">Do not walk in the sun for too long in hot season.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Noun phrase" data-colloc="[{&quot;thai&quot;: &quot;หน้าร้อนนี้&quot;, &quot;en&quot;: &quot;this hot season&quot;}, {&quot;thai&quot;: &quot;อากาศหน้าร้อน&quot;, &quot;en&quot;: &quot;hot-season weather&quot;}]" data-grammar="口語常用；正式或教材可說 ฤดูร้อน。" data-eng="hot season (spoken)" data-ex-eng="Do not walk in the sun for too long in hot season." data-ex-rom="nâa-rɔ́ɔn yàa dəən glaang-dɛ̀ɛt naan ná khá" data-ex-thai="หน้าร้อนอย่าเดินกลางแดดนานนะคะ" data-rom="nâa-rɔ́ɔn" data-thai="หน้าร้อน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">หน้าฝน</div><div class="roman">nâa-fǒn</div><div class="eng">rainy season (spoken)</div></div></td><td>Noun phrase</td><td>口語常用；正式或教材可說 ฤดูฝน。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="หน้าฝนกรุงเทพฯ" role="button" tabindex="0"><span class="thai">หน้าฝนกรุงเทพฯ</span><span class="en-colloc">Bangkok rainy season</span></span><span class="colloc-chip" data-thai="หน้าฝนรถติด" role="button" tabindex="0"><span class="thai">หน้าฝนรถติด</span><span class="en-colloc">traffic in rainy season</span></span></div></td><td><div class="triad"><div class="thai">หน้าฝนควรพกร่มค่ะ</div><div class="roman">nâa-fǒn khuan phók rôm khâ</div><div class="eng">You should carry an umbrella in the rainy season.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Noun phrase" data-colloc="[{&quot;thai&quot;: &quot;หน้าฝนกรุงเทพฯ&quot;, &quot;en&quot;: &quot;Bangkok rainy season&quot;}, {&quot;thai&quot;: &quot;หน้าฝนรถติด&quot;, &quot;en&quot;: &quot;traffic in rainy season&quot;}]" data-grammar="口語常用；正式或教材可說 ฤดูฝน。" data-eng="rainy season (spoken)" data-ex-eng="You should carry an umbrella in the rainy season." data-ex-rom="nâa-fǒn khuan phók rôm khâ" data-ex-thai="หน้าฝนควรพกร่มค่ะ" data-rom="nâa-fǒn" data-thai="หน้าฝน" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">ไหม</div><div class="roman">mái</div><div class="eng">question particle; ? </div></div></td><td>Question particle</td><td>放句尾把陳述句變成 Yes/No 問句；口語極常用。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="ว่างไหม" role="button" tabindex="0"><span class="thai">ว่างไหม</span><span class="en-colloc">are you free?</span></span><span class="colloc-chip" data-thai="ได้ไหม" role="button" tabindex="0"><span class="thai">ได้ไหม</span><span class="en-colloc">is it possible?</span></span></div></td><td><div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Question particle" data-colloc="[{&quot;thai&quot;: &quot;ว่างไหม&quot;, &quot;en&quot;: &quot;are you free?&quot;}, {&quot;thai&quot;: &quot;ได้ไหม&quot;, &quot;en&quot;: &quot;is it possible?&quot;}]" data-grammar="放句尾把陳述句變成 Yes/No 問句；口語極常用。" data-eng="question particle; ? " data-ex-eng="Did you drive here today?" data-ex-rom="wan-níi khàp-rót maa mái khá" data-ex-thai="วันนี้ขับรถมาไหมคะ" data-rom="mái" data-thai="ไหม" type="button">♡ 收藏</button></td></tr><tr><td><div class="triad"><div class="thai">อีก</div><div class="roman">ìik</div><div class="eng">another; more; remaining</div></div></td><td>Quantity / time word</td><td>可表示「再、還、另外」。在時間與站數句型裡很常見。</td><td><div class="colloc-cell"><span class="colloc-chip" data-thai="อีกสามสถานี" role="button" tabindex="0"><span class="thai">อีกสามสถานี</span><span class="en-colloc">three more stations</span></span><span class="colloc-chip" data-thai="อีกนิดหน่อย" role="button" tabindex="0"><span class="thai">อีกนิดหน่อย</span><span class="en-colloc">a little more</span></span></div></td><td><div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div></td><td class="fav-cell"><button aria-pressed="false" class="fav-btn" data-cat="Quantity / time word" data-colloc="[{&quot;thai&quot;: &quot;อีกสามสถานี&quot;, &quot;en&quot;: &quot;three more stations&quot;}, {&quot;thai&quot;: &quot;อีกนิดหน่อย&quot;, &quot;en&quot;: &quot;a little more&quot;}]" data-grammar="可表示「再、還、另外」。在時間與站數句型裡很常見。" data-eng="another; more; remaining" data-ex-eng="Three more stations and we will arrive at Siam." data-ex-rom="ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ" data-ex-thai="อีกสามสถานีจะถึงสยามค่ะ" data-rom="ìik" data-thai="อีก" type="button">♡ 收藏</button></td></tr></tbody></table></div></section>
+<section class="tab-content" id="classifiers">
+<h2>Classifier Table</h2>
+<table>
+<thead>
+<tr>
+<th>Classifier</th>
+<th>Used For</th>
+<th>Why this classifier is used</th>
+<th>Correct Example</th>
+<th>Common Mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="classifier-plain">องศา</span><div class="triad"><div class="thai">องศา</div><div class="roman">ong-sǎa</div><div class="eng">degree</div></div></td>
+<td><div class="triad"><div class="thai">อุณหภูมิ / ความร้อน / ความเย็น</div><div class="roman">un-hà-phuum / khwaam-rɔ́ɔn / khwaam-yen</div><div class="eng">temperature / heat / coldness</div></div></td>
+<td>溫度單位。</td>
+<td><div class="triad"><div class="thai">วันนี้ 35 องศาค่ะ</div><div class="roman">wan-níi sǎam-sìp-hâa ong-sǎa khâ</div><div class="eng">Today it is 35 degrees.</div></div></td>
+<td><span class="label warn">Common mistake</span> 不要把 <span class="thai">องศา</span> 當一般量詞，它專門表示度數。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ฤดู</span><div class="triad"><div class="thai">ฤดู</div><div class="roman">rʉ́-duu</div><div class="eng">season</div></div></td>
+<td><div class="triad"><div class="thai">ฤดูหนาว / ฤดูร้อน / ฤดูฝน</div><div class="roman">rʉ́-duu nǎao / rʉ́-duu rɔ́ɔn / rʉ́-duu fǒn</div><div class="eng">cold season / hot season / rainy season</div></div></td>
+<td>數季節或說某個季節。</td>
+<td><div class="triad"><div class="thai">เมืองไทยมีสามฤดูค่ะ</div><div class="roman">mʉang-thai mii sǎam rʉ́-duu khâ</div><div class="eng">Thailand has three seasons.</div></div></td>
+<td>日常口語常說 <span class="thai">หน้า</span>，例如 <span class="thai">หน้าฝน</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">สถานี</span><div class="triad"><div class="thai">สถานี</div><div class="roman">sà-thǎa-nii</div><div class="eng">station</div></div></td>
+<td><div class="triad"><div class="thai">BTS / MRT / รถไฟ</div><div class="roman">BTS / em-aa-thii / rót-fai</div><div class="eng">BTS / MRT / train</div></div></td>
+<td>在「還有幾站到」非常常用。</td>
+<td><div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we’ll arrive at Siam.</div></div></td>
+<td>不要說 <span class="thai">สามอัน</span>；站數要說 <span class="thai">สามสถานี</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ต้น</span><div class="triad"><div class="thai">ต้น</div><div class="roman">dtôn</div><div class="eng">classifier for trees / plants</div></div></td>
+<td><div class="triad"><div class="thai">ต้นไม้ / ดอกไม้บางชนิด</div><div class="roman">dtôn-máai / dɔ̀ɔk-máai baang chá-nít</div><div class="eng">trees / some plants</div></div></td>
+<td>樹木是一棵一棵，用 <span class="thai">ต้น</span>。</td>
+<td><div class="triad"><div class="thai">หน้าบ้านมีต้นไม้สองต้นค่ะ</div><div class="roman">nâa bâan mii dtôn-máai sɔ̌ɔng dtôn khâ</div><div class="eng">There are two trees in front of the house.</div></div></td>
+<td><span class="label review">Review</span> <span class="thai">ต้น</span> 也可以表示「ต้นเดือน」月初，但這裡是樹木量詞。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ใบ</span><div class="triad"><div class="thai">ใบ</div><div class="roman">bai</div><div class="eng">classifier for leaves / bags / flat items</div></div></td>
+<td><div class="triad"><div class="thai">ใบไม้ / กระเป๋า / ตั๋ว</div><div class="roman">bai-máai / grà-bpǎo / dtǔa</div><div class="eng">leaf / bag / ticket</div></div></td>
+<td>葉子本身就是 <span class="thai">ใบไม้</span>，單片葉子用 <span class="thai">ใบ</span>。</td>
+<td><div class="triad"><div class="thai">ใบไม้หนึ่งใบตกลงมา</div><div class="roman">bai-máai nʉ̀ng bai dtòk long maa</div><div class="eng">One leaf fell down.</div></div></td>
+<td>不要因為 <span class="thai">ใบ</span> 學過包包就忘記它也能數葉子。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ลำ</span><div class="triad"><div class="thai">ลำ</div><div class="roman">lam</div><div class="eng">classifier for boats / long vehicles</div></div></td>
+<td><div class="triad"><div class="thai">เรือ / เครื่องบินบาง情境</div><div class="roman">rʉa / khrʉ̂ang-bin baang sà-thǎa-ná-gaan</div><div class="eng">boat / aircraft in some contexts</div></div></td>
+<td>船的量詞。</td>
+<td><div class="triad"><div class="thai">เรือหนึ่งลำอยู่ริมทะเลสาบค่ะ</div><div class="roman">rʉa nʉ̀ng lam yùu rim thá-lee-sàap khâ</div><div class="eng">One boat is by the lake.</div></div></td>
+<td>不要用 <span class="thai">คัน</span> 數船；車是 <span class="thai">คัน</span>，船是 <span class="thai">ลำ</span>。</td>
+</tr>
+<tr>
+<td><span class="classifier-plain">ครั้ง</span><div class="triad"><div class="thai">ครั้ง</div><div class="roman">khráng</div><div class="eng">time / occurrence</div></div></td>
+<td><div class="triad"><div class="thai">ว่ายน้ำ / ดำน้ำ / ไปเที่ยว</div><div class="roman">wâai-náam / dam-náam / bpai thîaw</div><div class="eng">swimming / diving / traveling</div></div></td>
+<td>數動作發生幾次。</td>
+<td><div class="triad"><div class="thai">ฉันไปดำน้ำสองครั้งค่ะ</div><div class="roman">chǎn bpai dam-náam sɔ̌ɔng khráng khâ</div><div class="eng">I went diving twice.</div></div></td>
+<td><span class="thai">ครั้ง</span> 不是活動本身，是「次數」。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="supplement">
+<h2>Supplement｜本課重點補充</h2>
+<h3>Thai Seasons｜ฤดู vs หน้า</h3>
+<table>
+<thead>
+<tr>
+<th>Formal / Textbook</th>
+<th>Local / Spoken</th>
+<th>Thai / Romanization / English</th>
+<th>Different Life Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ฤดูหนาว</div><div class="roman">rʉ́-duu nǎao</div><div class="eng">cold season</div></div></td>
+<td><div class="triad"><div class="thai">หน้าหนาว</div><div class="roman">nâa-nǎao</div><div class="eng">cold season, spoken</div></div></td>
+<td>泰國冷季多是「比較涼」，不是台灣/日本那種冬天。</td>
+<td>
+<div class="triad"><div class="thai">หน้าหนาวเชียงใหม่อากาศดีมากค่ะ</div><div class="roman">nâa-nǎao chiiang-mài aa-gàat dii mâak khâ</div><div class="eng">Chiang Mai’s cold season has very nice weather.</div></div>
+<div class="triad"><div class="thai">กรุงเทพฯ หน้าหนาวก็ยังร้อนค่ะ</div><div class="roman">grung-thêep nâa-nǎao gɔ̂ɔ yang rɔ́ɔn khâ</div><div class="eng">Bangkok is still hot even in the cold season.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ฤดูร้อน</div><div class="roman">rʉ́-duu rɔ́ɔn</div><div class="eng">hot season</div></div></td>
+<td><div class="triad"><div class="thai">หน้าร้อน</div><div class="roman">nâa-rɔ́ɔn</div><div class="eng">hot season, spoken</div></div></td>
+<td>三月到六月常被感覺是最熱的一段。</td>
+<td>
+<div class="triad"><div class="thai">หน้าร้อนอย่าเดินกลางแดดนานนะคะ</div><div class="roman">nâa-rɔ́ɔn yàa dəən glaang-dɛ̀ɛt naan ná khá</div><div class="eng">In hot season, don’t walk in the sun for too long.</div></div>
+<div class="triad"><div class="thai">เมษายนร้อนมาก ต้องดื่มน้ำเยอะ ๆ ค่ะ</div><div class="roman">mee-sǎa-yǒn rɔ́ɔn mâak, dtɔ̂ng dʉ̀ʉm náam yə́-yə́ khâ</div><div class="eng">April is very hot; you must drink a lot of water.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ฤดูฝน</div><div class="roman">rʉ́-duu fǒn</div><div class="eng">rainy season</div></div></td>
+<td><div class="triad"><div class="thai">หน้าฝน</div><div class="roman">nâa-fǒn</div><div class="eng">rainy season, spoken</div></div></td>
+<td>曼谷雨季常見午後雨、塞車、Grab 漲價。</td>
+<td>
+<div class="triad"><div class="thai">หน้าฝนควรพกร่มค่ะ</div><div class="roman">nâa-fǒn khuan phók rôm khâ</div><div class="eng">In rainy season, you should carry an umbrella.</div></div>
+<div class="triad"><div class="thai">ฝนอาจจะตกตอนเย็นค่ะ</div><div class="roman">fǒn àat-jà dtòk dtɔɔn-yen khâ</div><div class="eng">It might rain in the evening.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+<h3>จะ / อาจจะ / คงจะ｜100% / 50% / 70–80%</h3>
+<table>
+<thead>
+<tr>
+<th>Probability</th>
+<th>Thai / Romanization / English</th>
+<th>Feeling</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%</td>
+<td><div class="triad"><div class="thai">จะ</div><div class="roman">jà</div><div class="eng">will</div></div></td>
+<td>很確定會發生，或已經安排好了。</td>
+<td>
+<div class="triad"><div class="thai">ฉันจะไปสยามตอนบ่ายค่ะ</div><div class="roman">chǎn jà bpai sà-yǎam dtɔɔn-bàai khâ</div><div class="eng">I will go to Siam in the afternoon.</div></div>
+<div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div>
+</td>
+</tr>
+<tr>
+<td>50%</td>
+<td><div class="triad"><div class="thai">อาจจะ</div><div class="roman">àat-jà</div><div class="eng">may / might</div></div></td>
+<td>不確定，有可能但沒有把握。</td>
+<td>
+<div class="triad"><div class="thai">วันนี้อาจจะฝนตกค่ะ</div><div class="roman">wan-níi àat-jà fǒn-dtòk khâ</div><div class="eng">It might rain today.</div></div>
+<div class="triad"><div class="thai">ฉันอาจจะกลับบ้านดึกค่ะ</div><div class="roman">chǎn àat-jà glàp bâan dʉ̀k khâ</div><div class="eng">I might go home late.</div></div>
+</td>
+</tr>
+<tr>
+<td>70–80%</td>
+<td><div class="triad"><div class="thai">คงจะ</div><div class="roman">khong-jà</div><div class="eng">probably / likely</div></div></td>
+<td>根據經驗判斷，應該會發生。</td>
+<td>
+<div class="triad"><div class="thai">เย็นนี้คงจะรถติดค่ะ</div><div class="roman">yen-níi khong-jà rót-dtìt khâ</div><div class="eng">There will probably be traffic this evening.</div></div>
+<div class="triad"><div class="thai">ร้านนี้คงจะแพงค่ะ</div><div class="roman">ráan níi khong-jà phɛɛng khâ</div><div class="eng">This restaurant is probably expensive.</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="tip yellow">
+<strong>實際語感：</strong>
+<span class="thai">อาจจะ</span> /
+      <span class="roman">àat-jà</span> /
+      <span class="eng">might</span>
+      比較像「也許」；
+      <span class="thai">คงจะ</span> /
+      <span class="roman">khong-jà</span> /
+      <span class="eng">probably</span>
+      比較像「我猜應該會」。例如曼谷下午看到黑雲，你可以說
+      <span class="thai">ฝนอาจจะตก</span>；如果已經烏雲密布又開始起風，可以說
+      <span class="thai">คงจะฝนตก</span>。
+    </div>
+<h3>หรือไม่...｜是不是 / 有沒有</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Thai / Romanization / English</th>
+<th>Natural Answer</th>
+<th>中文邏輯</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full textbook question</td>
+<td><div class="triad"><div class="thai">คุณขับรถมาโรงเรียนหรือไม่ขับรถมาโรงเรียนคะ</div><div class="roman">khun khàp-rót maa roong-riian rʉ̌ʉ mâi khàp-rót maa roong-riian khá</div><div class="eng">Did you drive to school or not?</div></div></td>
+<td>
+<div class="triad"><div class="thai">ขับค่ะ</div><div class="roman">khàp khâ</div><div class="eng">Yes, I drove.</div></div>
+<div class="triad"><div class="thai">เปล่าค่ะ ไม่ได้ขับค่ะ</div><div class="roman">bplàao khâ, mâi dâai khàp khâ</div><div class="eng">No, I didn’t drive.</div></div>
+</td>
+<td>完整課本句型會重複動詞，學文法很清楚，但生活中太長。</td>
+</tr>
+<tr>
+<td>Natural Bangkok question</td>
+<td><div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div></td>
+<td>
+<div class="triad"><div class="thai">ขับมาค่ะ / ไม่ได้ขับมาค่ะ</div><div class="roman">khàp maa khâ / mâi dâai khàp maa khâ</div><div class="eng">Yes, I drove here. / No, I didn’t drive here.</div></div>
+</td>
+<td>日常更常用 <span class="thai">ไหม</span> 問。</td>
+</tr>
+</tbody>
+</table>
+<h3>อีก + time / number + classifier + จะถึง...｜還要多久到</h3>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Thai / Romanization / English</th>
+<th>Examples</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time until event</td>
+<td><div class="triad"><div class="thai">อีก + Time + จะถึง + Event</div><div class="roman">ìik + Time + jà thʉ̌ng + Event</div><div class="eng">In another X time, it will be Event.</div></div></td>
+<td>
+<div class="triad"><div class="thai">อีกสี่เดือนจะถึงวันเกิดค่ะ</div><div class="roman">ìik sìi dʉan jà thʉ̌ng wan-gə̀ət khâ</div><div class="eng">In four more months, it will be the birthday.</div></div>
+</td>
+<td><span class="thai">อีก</span> = more / another。</td>
+</tr>
+<tr>
+<td>Stations until place</td>
+<td><div class="triad"><div class="thai">อีก + Number + สถานี + จะถึง + Place</div><div class="roman">ìik + Number + sà-thǎa-nii + jà thʉ̌ng + Place</div><div class="eng">In another N stations, we will arrive at Place.</div></div></td>
+<td>
+<div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we’ll arrive at Siam.</div></div>
+</td>
+<td>BTS/MRT 超實用。</td>
+</tr>
+<tr>
+<td>Return after time</td>
+<td><div class="triad"><div class="thai">อีก + Time + จะกลับ...</div><div class="roman">ìik + Time + jà glàp...</div><div class="eng">In another X time, someone will return...</div></div></td>
+<td>
+<div class="triad"><div class="thai">อีกหนึ่งปีจะกลับไต้หวันค่ะ</div><div class="roman">ìik nʉ̀ng bpii jà glàp dtâi-wan khâ</div><div class="eng">In one more year, I will go back to Taiwan.</div></div>
+</td>
+<td>可用在搬家、留學、旅居計畫。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="structures">
+<h2>Structures｜句型整理</h2>
+<div class="pattern">
+<h3>1. S + จะ / อาจจะ / คงจะ + V</h3>
+<div class="triad">
+<div class="thai">Subject + จะ / อาจจะ / คงจะ + Verb</div>
+<div class="roman">Subject + jà / àat-jà / khong-jà + Verb</div>
+<div class="eng">Subject will / might / probably will do Verb.</div>
+</div>
+<h4>Textbook-style contrast</h4>
+<ul>
+<li><div class="triad"><div class="thai">ฉันจะไปค่ะ</div><div class="roman">chǎn jà bpai khâ</div><div class="eng">I will go.</div></div></li>
+<li><div class="triad"><div class="thai">ฉันอาจจะไปค่ะ</div><div class="roman">chǎn àat-jà bpai khâ</div><div class="eng">I might go.</div></div></li>
+<li><div class="triad"><div class="thai">ฉันคงจะไปค่ะ</div><div class="roman">chǎn khong-jà bpai khâ</div><div class="eng">I will probably go.</div></div></li>
+</ul>
+<h4>Life variations</h4>
+<ul>
+<li><div class="triad"><div class="thai">วันนี้ฝนอาจจะตกค่ะ</div><div class="roman">wan-níi fǒn àat-jà dtòk khâ</div><div class="eng">It might rain today.</div></div></li>
+<li><div class="triad"><div class="thai">เย็นนี้คงจะรถติดมากค่ะ</div><div class="roman">yen-níi khong-jà rót-dtìt mâak khâ</div><div class="eng">There will probably be heavy traffic this evening.</div></div></li>
+<li><div class="triad"><div class="thai">ฉันอาจจะไปว่ายน้ำที่คอนโดค่ะ</div><div class="roman">chǎn àat-jà bpai wâai-náam thîi khɔɔn-doo khâ</div><div class="eng">I might go swimming at the condo.</div></div></li>
+<li><div class="triad"><div class="thai">พรุ่งนี้คงจะร้อนเหมือนเดิมค่ะ</div><div class="roman">phrûng-níi khong-jà rɔ́ɔn mʉ̌an dəəm khâ</div><div class="eng">Tomorrow will probably be hot as usual.</div></div></li>
+</ul>
+</div>
+<div class="pattern">
+<h3>2. S + V หรือไม่ V?</h3>
+<div class="triad">
+<div class="thai">Subject + Verb + หรือไม่ + Verb?</div>
+<div class="roman">Subject + Verb + rʉ̌ʉ mâi + Verb?</div>
+<div class="eng">Does Subject Verb or not?</div>
+</div>
+<h4>Textbook example</h4>
+<div class="triad">
+<div class="thai">คุณขับรถมาโรงเรียนหรือไม่ขับรถมาโรงเรียนคะ</div>
+<div class="roman">khun khàp-rót maa roong-riian rʉ̌ʉ mâi khàp-rót maa roong-riian khá</div>
+<div class="eng">Did you drive to school or not?</div>
+</div>
+<h4>Life variations</h4>
+<ul>
+<li><div class="triad"><div class="thai">คุณจะไปทะเลหรือไม่ไปทะเลคะ</div><div class="roman">khun jà bpai thá-lee rʉ̌ʉ mâi bpai thá-lee khá</div><div class="eng">Will you go to the sea or not?</div></div></li>
+<li><div class="triad"><div class="thai">เขาจะกลับบ้านหรือไม่กลับบ้านคะ</div><div class="roman">khǎo jà glàp bâan rʉ̌ʉ mâi glàp bâan khá</div><div class="eng">Will he go home or not?</div></div></li>
+<li><div class="triad"><div class="thai">วันนี้ฝนจะตกหรือไม่ตกคะ</div><div class="roman">wan-níi fǒn jà dtòk rʉ̌ʉ mâi dtòk khá</div><div class="eng">Will it rain today or not?</div></div></li>
+</ul>
+<div class="tip yellow">
+<strong>Local note：</strong>
+        日常曼谷口語更常說
+        <span class="thai">วันนี้ขับรถมาไหมคะ</span> /
+        <span class="roman">wan-níi khàp-rót maa mái khá</span> /
+        <span class="eng">Did you drive here today?</span>
+</div>
+</div>
+<div class="pattern">
+<h3>3. เมื่อไร + จะถึง + Place / Situation?</h3>
+<div class="triad">
+<div class="thai">เมื่อไร + จะถึง + Place / Situation คะ?</div>
+<div class="roman">mʉ̂a-rài + jà thʉ̌ng + Place / Situation khá?</div>
+<div class="eng">When will we arrive at Place / reach Situation?</div>
+</div>
+<h4>Textbook-style examples</h4>
+<ul>
+<li><div class="triad"><div class="thai">เมื่อไรจะถึงสยามคะ</div><div class="roman">mʉ̂a-rài jà thʉ̌ng sà-yǎam khá</div><div class="eng">When will we arrive at Siam?</div></div></li>
+<li><div class="triad"><div class="thai">เมื่อไรจะถึงวันเกิดคะ</div><div class="roman">mʉ̂a-rài jà thʉ̌ng wan-gə̀ət khá</div><div class="eng">When will it be the birthday?</div></div></li>
+</ul>
+<h4>Life variations</h4>
+<ul>
+<li><div class="triad"><div class="thai">เมื่อไรจะถึงคอนโดคะ</div><div class="roman">mʉ̂a-rài jà thʉ̌ng khɔɔn-doo khá</div><div class="eng">When will we arrive at the condo?</div></div></li>
+<li><div class="triad"><div class="thai">เมื่อไรจะถึงสถานีพร้อมพงษ์คะ</div><div class="roman">mʉ̂a-rài jà thʉ̌ng sà-thǎa-nii phrɔ́ɔm-phong khá</div><div class="eng">When will we arrive at Phrom Phong station?</div></div></li>
+<li><div class="triad"><div class="thai">เมื่อไรจะกลับไต้หวันคะ</div><div class="roman">mʉ̂a-rài jà glàp dtâi-wan khá</div><div class="eng">When will you go back to Taiwan?</div></div></li>
+</ul>
+</div>
+<div class="pattern">
+<h3>4. อีก + Time / Number + Classifier + จะถึง...</h3>
+<div class="triad">
+<div class="thai">อีก + Time / Number + Classifier + จะถึง + Place / Event</div>
+<div class="roman">ìik + Time / Number + Classifier + jà thʉ̌ng + Place / Event</div>
+<div class="eng">In another X time / X units, it will arrive at Place / Event.</div>
+</div>
+<h4>Textbook-style examples</h4>
+<ul>
+<li><div class="triad"><div class="thai">อีกสี่เดือนจะถึงวันเกิดค่ะ</div><div class="roman">ìik sìi dʉan jà thʉ̌ng wan-gə̀ət khâ</div><div class="eng">In four more months, it will be the birthday.</div></div></li>
+<li><div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div></li>
+<li><div class="triad"><div class="thai">อีกหนึ่งปีจะกลับไต้หวันค่ะ</div><div class="roman">ìik nʉ̀ng bpii jà glàp dtâi-wan khâ</div><div class="eng">In one more year, I will go back to Taiwan.</div></div></li>
+</ul>
+<h4>Bangkok life variations</h4>
+<ul>
+<li><div class="triad"><div class="thai">อีกห้านาทีจะถึงค่ะ</div><div class="roman">ìik hâa naa-thii jà thʉ̌ng khâ</div><div class="eng">We will arrive in five more minutes.</div></div></li>
+<li><div class="triad"><div class="thai">อีกสองสถานีจะถึงอโศกค่ะ</div><div class="roman">ìik sɔ̌ɔng sà-thǎa-nii jà thʉ̌ng à-sɔ̀ɔk khâ</div><div class="eng">Two more stations and we will arrive at Asok.</div></div></li>
+<li><div class="triad"><div class="thai">อีกสิบห้านาทีรถน่าจะมาถึงค่ะ</div><div class="roman">ìik sìp-hâa naa-thii rót nâa-jà maa thʉ̌ng khâ</div><div class="eng">The car will probably arrive in 15 minutes.</div></div></li>
+</ul>
+</div>
+<div class="pattern">
+<h3>5. Temperature sentence｜อุณหภูมิ + Number + องศา</h3>
+<div class="triad">
+<div class="thai">อุณหภูมิ + Number + องศา</div>
+<div class="roman">un-hà-phuum + Number + ong-sǎa</div>
+<div class="eng">The temperature is Number degrees.</div>
+</div>
+<ul>
+<li><div class="triad"><div class="thai">วันนี้อุณหภูมิ 35 องศาค่ะ</div><div class="roman">wan-níi un-hà-phuum sǎam-sìp-hâa ong-sǎa khâ</div><div class="eng">Today the temperature is 35 degrees.</div></div></li>
+<li><div class="triad"><div class="thai">ตอนบ่ายอาจจะถึง 40 องศาค่ะ</div><div class="roman">dtɔɔn-bàai àat-jà thʉ̌ng sìi-sìp ong-sǎa khâ</div><div class="eng">In the afternoon, it might reach 40 degrees.</div></div></li>
+<li><div class="triad"><div class="thai">ที่ญี่ปุ่นอุณหภูมิติดลบค่ะ</div><div class="roman">thîi yîi-bpùn un-hà-phuum dtìt-lóp khâ</div><div class="eng">In Japan, the temperature is below zero.</div></div></li>
+</ul>
+</div>
+</section>
+<section class="tab-content" id="street">
+<h2>Textbook vs Street Thai</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Textbook / Polite</th>
+<th>Street / Local Bangkok</th>
+<th>小撇步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>說季節</td>
+<td><div class="triad"><div class="thai">ฤดูฝน</div><div class="roman">rʉ́-duu fǒn</div><div class="eng">rainy season</div></div></td>
+<td><div class="triad"><div class="thai">หน้าฝน</div><div class="roman">nâa-fǒn</div><div class="eng">rainy season, spoken</div></div></td>
+<td>正式說 <span class="thai">ฤดู</span>，日常很常說 <span class="thai">หน้า</span>。</td>
+</tr>
+<tr>
+<td>說可能下雨</td>
+<td><div class="triad"><div class="thai">ฝนอาจจะตกค่ะ</div><div class="roman">fǒn àat-jà dtòk khâ</div><div class="eng">It might rain.</div></div></td>
+<td><div class="triad"><div class="thai">เหมือนฝนจะตกนะ</div><div class="roman">mʉ̌an fǒn jà dtòk ná</div><div class="eng">Looks like it’s going to rain.</div></div></td>
+<td>看到黑雲時，曼谷人很常用 <span class="thai">เหมือน...</span>。</td>
+</tr>
+<tr>
+<td>問是不是開車來</td>
+<td><div class="triad"><div class="thai">คุณขับรถมาโรงเรียนหรือไม่ขับรถมาโรงเรียนคะ</div><div class="roman">khun khàp-rót maa roong-riian rʉ̌ʉ mâi khàp-rót maa roong-riian khá</div><div class="eng">Did you drive to school or not?</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div></td>
+<td>生活中用 <span class="thai">ไหม</span> 更自然。</td>
+</tr>
+<tr>
+<td>問還多久到</td>
+<td><div class="triad"><div class="thai">เมื่อไรจะถึงสยามคะ</div><div class="roman">mʉ̂a-rài jà thʉ̌ng sà-yǎam khá</div><div class="eng">When will we arrive at Siam?</div></div></td>
+<td><div class="triad"><div class="thai">อีกกี่สถานีถึงสยามคะ</div><div class="roman">ìik gìi sà-thǎa-nii thʉ̌ng sà-yǎam khá</div><div class="eng">How many more stations to Siam?</div></div></td>
+<td>BTS/MRT 更常問「還幾站」。</td>
+</tr>
+<tr>
+<td>說很熱</td>
+<td><div class="triad"><div class="thai">วันนี้อุณหภูมิสูงมากค่ะ</div><div class="roman">wan-níi un-hà-phuum sǔung mâak khâ</div><div class="eng">The temperature is very high today.</div></div></td>
+<td><div class="triad"><div class="thai">วันนี้ร้อนมาก เหมือนจะละลายเลย</div><div class="roman">wan-níi rɔ́ɔn mâak, mʉ̌an jà lá-laai ləəy</div><div class="eng">It’s so hot today, I feel like I’m melting.</div></div></td>
+<td>口語誇張說法，非常自然。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="bangkok">
+<h2>Bangkok Expansion｜曼谷生活實用場景</h2>
+<h3>1. BTS / MRT：還有幾站到？</h3>
+<div class="cards">
+<div class="card">
+<div class="triad"><div class="thai">อีกกี่สถานีจะถึงสยามคะ</div><div class="roman">ìik gìi sà-thǎa-nii jà thʉ̌ng sà-yǎam khá</div><div class="eng">How many more stations until Siam?</div></div>
+<p>在 BTS/MRT 上非常實用。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div>
+<p>回答站數。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">อีกสองสถานีต้องลงแล้วค่ะ</div><div class="roman">ìik sɔ̌ɔng sà-thǎa-nii dtɔ̂ng long lɛ́ɛw khâ</div><div class="eng">We have to get off in two more stations.</div></div>
+<p>提醒朋友準備下車。</p>
+</div>
+</div>
+<h3>2. Weather Chat：曼谷天氣閒聊</h3>
+<div class="cards">
+<div class="card">
+<div class="triad"><div class="thai">วันนี้ฝนอาจจะตกตอนเย็นค่ะ</div><div class="roman">wan-níi fǒn àat-jà dtòk dtɔɔn-yen khâ</div><div class="eng">It might rain this evening.</div></div>
+<p>雨季約出門前很常用。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">เหมือนฝนจะตก พกร่มไปด้วยนะคะ</div><div class="roman">mʉ̌an fǒn jà dtòk, phók rôm bpai dûai ná khá</div><div class="eng">Looks like it’s going to rain. Bring an umbrella too.</div></div>
+<p>朋友式提醒。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">วันนี้ร้อนมาก อาจจะ 40 องศาเลยค่ะ</div><div class="roman">wan-níi rɔ́ɔn mâak, àat-jà sìi-sìp ong-sǎa ləəy khâ</div><div class="eng">It’s very hot today, maybe even 40 degrees.</div></div>
+<p>熱季日常抱怨。</p>
+</div>
+</div>
+<h3>3. Grab / Taxi：塞車與抵達時間</h3>
+<div class="cards">
+<div class="card">
+<div class="triad"><div class="thai">เย็นนี้คงจะรถติดมากค่ะ</div><div class="roman">yen-níi khong-jà rót-dtìt mâak khâ</div><div class="eng">There will probably be heavy traffic this evening.</div></div>
+<p>下班時間很常用。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">อีกประมาณสิบห้านาทีจะถึงค่ะ</div><div class="roman">ìik bprà-maan sìp-hâa naa-thii jà thʉ̌ng khâ</div><div class="eng">We will arrive in about 15 more minutes.</div></div>
+<p>司機或朋友接送都可用。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">รถอาจจะมาช้าหน่อยค่ะ</div><div class="roman">rót àat-jà maa cháa nɔ̀i khâ</div><div class="eng">The car might arrive a bit late.</div></div>
+<p>叫車等待時。</p>
+</div>
+</div>
+<h3>4. Condo / Daily Life：泳池、風扇、冷氣</h3>
+<div class="cards">
+<div class="card">
+<div class="triad"><div class="thai">เย็นนี้จะไปว่ายน้ำที่คอนโดไหมคะ</div><div class="roman">yen-níi jà bpai wâai-náam thîi khɔɔn-doo mái khá</div><div class="eng">Will you go swimming at the condo this evening?</div></div>
+<p>公寓生活實用句。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">เปิดพัดลมได้ไหมคะ</div><div class="roman">bpə̀ət phát-lom dâai mái khá</div><div class="eng">Can I turn on the fan?</div></div>
+<p><span class="thai">พัดลม</span> 是風扇，不是自然的風。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">น้ำแข็งละลายหมดแล้วค่ะ</div><div class="roman">náam-khɛ̌ng lá-laai mòt lɛ́ɛw khâ</div><div class="eng">The ice has all melted.</div></div>
+<p>泰國飲料很常遇到。</p>
+</div>
+</div>
+<h3>5. Travel：海島、水上活動</h3>
+<div class="cards">
+<div class="card">
+<div class="triad"><div class="thai">ฉันอยากไปดำน้ำที่เกาะเต่าค่ะ</div><div class="roman">chǎn yàak bpai dam-náam thîi gɔ̀ dtào khâ</div><div class="eng">I want to go diving at Koh Tao.</div></div>
+<p>旅遊聊天常用。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">พรุ่งนี้อากาศดี คงจะไปพายเรือได้ค่ะ</div><div class="roman">phrûng-níi aa-gàat dii, khong-jà bpai phaai-rʉa dâai khâ</div><div class="eng">The weather will probably be good tomorrow, so we can probably go paddle boating.</div></div>
+<p>用 <span class="thai">คงจะ</span> 表示根據天氣推測。</p>
+</div>
+<div class="card">
+<div class="triad"><div class="thai">ถ้าฝนตก อาจจะไปว่ายน้ำไม่ได้ค่ะ</div><div class="roman">thâa fǒn-dtòk, àat-jà bpai wâai-náam mâi dâai khâ</div><div class="eng">If it rains, we might not be able to go swimming.</div></div>
+<p>旅行計畫變動。</p>
+</div>
+</div>
+</section>
+<section class="tab-content" id="dialogues">
+<h2>Real-life Dialogues｜真實場景對話</h2>
+<h3>BTS：還有幾站到 Siam？</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">อีกกี่สถานีจะถึงสยามคะ</div><div class="roman">ìik gìi sà-thǎa-nii jà thʉ̌ng sà-yǎam khá</div><div class="eng">How many more stations until Siam?</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">อีกสามสถานีค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii khâ</div><div class="eng">Three more stations.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">งั้นใกล้ถึงแล้วใช่ไหมคะ</div><div class="roman">ngán glâi thʉ̌ng lɛ́ɛw châi mái khá</div><div class="eng">So we’re almost there, right?</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ใช่ค่ะ อีกสองสถานีต้องเตรียมลงแล้วค่ะ</div><div class="roman">châi khâ, ìik sɔ̌ɔng sà-thǎa-nii dtɔ̂ng dtriam long lɛ́ɛw khâ</div><div class="eng">Yes. In two more stations, we need to get ready to get off.</div></div></div>
+</div>
+<h3>朋友約出門：看起來要下雨</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">วันนี้ไปเดินเล่นสยามไหม</div><div class="roman">wan-níi bpai dəən-lên sà-yǎam mái</div><div class="eng">Do you want to walk around Siam today?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">อาจจะไปค่ะ แต่เหมือนฝนจะตก</div><div class="roman">àat-jà bpai khâ, dtɛ̀ɛ mʉ̌an fǒn jà dtòk</div><div class="eng">I might go, but it looks like it’s going to rain.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">งั้นพกร่มไปด้วยนะ</div><div class="roman">ngán phók rôm bpai dûai ná</div><div class="eng">Then bring an umbrella too.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">โอเคค่ะ เย็นนี้คงจะรถติดมากด้วย</div><div class="roman">oo-khee khâ, yen-níi khong-jà rót-dtìt mâak dûai</div><div class="eng">Okay. There will probably be a lot of traffic this evening too.</div></div></div>
+</div>
+<h3>Condo：要不要去游泳？</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">เย็นนี้จะไปว่ายน้ำหรือไม่ไปว่ายน้ำ</div><div class="roman">yen-níi jà bpai wâai-náam rʉ̌ʉ mâi bpai wâai-náam</div><div class="eng">Will you go swimming this evening or not?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">อาจจะไปค่ะ ถ้าฝนไม่ตก</div><div class="roman">àat-jà bpai khâ, thâa fǒn mâi dtòk</div><div class="eng">I might go, if it doesn’t rain.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ไปที่สระคอนโดใช่ไหม</div><div class="roman">bpai thîi sà khɔɔn-doo châi mái</div><div class="eng">At the condo pool, right?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ใช่ค่ะ แต่ถ้าฝนตกคงจะไม่ไปค่ะ</div><div class="roman">châi khâ, dtɛ̀ɛ thâa fǒn-dtòk khong-jà mâi bpai khâ</div><div class="eng">Yes, but if it rains, I probably won’t go.</div></div></div>
+</div>
+<h3>Taxi / Grab：還有多久到？</h3>
+<div class="bubble-wrap">
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">อีกกี่นาทีจะถึงคะ</div><div class="roman">ìik gìi naa-thii jà thʉ̌ng khá</div><div class="eng">How many more minutes until we arrive?</div></div></div>
+<div class="bubble a"><span class="speaker a">Driver</span><div class="triad"><div class="thai">อีกประมาณสิบห้านาทีครับ</div><div class="roman">ìik bprà-maan sìp-hâa naa-thii khráp</div><div class="eng">About 15 more minutes.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">รถติดมากไหมคะ</div><div class="roman">rót-dtìt mâak mái khá</div><div class="eng">Is the traffic very bad?</div></div></div>
+<div class="bubble a"><span class="speaker a">Driver</span><div class="triad"><div class="thai">ติดนิดหน่อยครับ แต่คงจะถึงทันเวลา</div><div class="roman">dtìt nít-nɔ̀i khráp, dtɛ̀ɛ khong-jà thʉ̌ng than wee-laa</div><div class="eng">A little bit, but we will probably arrive on time.</div></div></div>
+</div>
+<h3>旅行：海島活動安排</h3>
+<div class="bubble-wrap">
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">พรุ่งนี้อยากทำอะไร</div><div class="roman">phrûng-níi yàak tham à-rai</div><div class="eng">What do you want to do tomorrow?</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">ฉันอยากไปดำน้ำค่ะ</div><div class="roman">chǎn yàak bpai dam-náam khâ</div><div class="eng">I want to go diving.</div></div></div>
+<div class="bubble a"><span class="speaker a">Friend</span><div class="triad"><div class="thai">ถ้าฝนตก อาจจะไปไม่ได้</div><div class="roman">thâa fǒn-dtòk, àat-jà bpai mâi dâai</div><div class="eng">If it rains, we might not be able to go.</div></div></div>
+<div class="bubble b"><span class="speaker b">You</span><div class="triad"><div class="thai">งั้นคงต้องดูอากาศก่อนค่ะ</div><div class="roman">ngán khong dtɔ̂ng duu aa-gàat gɔ̀ɔn khâ</div><div class="eng">Then we probably need to check the weather first.</div></div></div>
+</div>
+</section>
+<section class="tab-content" id="mistakes">
+<h2>Common Mistakes &amp; Quick Review</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it is wrong / risky</th>
+<th>Better Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="triad"><div class="thai">ฤดู / หน้า 混淆</div><div class="roman">rʉ́-duu / nâa</div><div class="eng">season / spoken season marker</div></div></td>
+<td><span class="thai">ฤดู</span> 比較正式；<span class="thai">หน้า</span> 很口語。</td>
+<td>
+<div class="triad"><div class="thai">ฤดูฝน / หน้าฝน</div><div class="roman">rʉ́-duu fǒn / nâa-fǒn</div><div class="eng">rainy season / rainy season, spoken</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">อาจจะ / คงจะ 語感混淆</div><div class="roman">àat-jà / khong-jà</div><div class="eng">might / probably</div></div></td>
+<td><span class="thai">อาจจะ</span> 比較不確定；<span class="thai">คงจะ</span> 比較有把握。</td>
+<td>
+<div class="triad"><div class="thai">ฝนอาจจะตกค่ะ</div><div class="roman">fǒn àat-jà dtòk khâ</div><div class="eng">It might rain.</div></div>
+<div class="triad"><div class="thai">ฝนคงจะตกค่ะ</div><div class="roman">fǒn khong-jà dtòk khâ</div><div class="eng">It will probably rain.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">หรือไม่... 句型太長，生活中照搬會不自然</div><div class="roman">rʉ̌ʉ mâi...</div><div class="eng">or not</div></div></td>
+<td>課本句型有助理解，但口語常用 <span class="thai">ไหม</span>。</td>
+<td>
+<div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">อีก 放錯位置</div><div class="roman">ìik</div><div class="eng">more / another</div></div></td>
+<td><span class="thai">อีก</span> 通常放在數量前：<span class="thai">อีกสามสถานี</span>。</td>
+<td>
+<div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we’ll arrive at Siam.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">โมง / ชั่วโมง 混淆</div><div class="roman">moong / chûa-moong</div><div class="eng">o’clock / hour</div></div></td>
+<td><span class="thai">โมง</span> 是幾點；<span class="thai">ชั่วโมง</span> 是幾小時。</td>
+<td>
+<div class="triad"><div class="thai">อีกสองชั่วโมงจะถึงค่ะ</div><div class="roman">ìik sɔ̌ɔng chûa-moong jà thʉ̌ng khâ</div><div class="eng">We will arrive in two more hours.</div></div>
+</td>
+</tr>
+<tr>
+<td><div class="triad"><div class="thai">ลม / พัดลม / พัด 混淆</div><div class="roman">lom / phát-lom / phát</div><div class="eng">wind / fan / to blow</div></div></td>
+<td><span class="thai">ลม</span> 是風；<span class="thai">พัดลม</span> 是風扇；<span class="thai">พัด</span> 是吹。</td>
+<td>
+<div class="triad"><div class="thai">ลมพัดแรงมากค่ะ</div><div class="roman">lom phát rɛɛng mâak khâ</div><div class="eng">The wind is blowing very strongly.</div></div>
+<div class="triad"><div class="thai">เปิดพัดลมได้ไหมคะ</div><div class="roman">bpə̀ət phát-lom dâai mái khá</div><div class="eng">Can I turn on the fan?</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tab-content" id="practice">
+<h2>Practice Questions</h2>
+<h3>Vocabulary Recall</h3>
+<details>
+<summary>cold season / hot season / rainy season</summary>
+<div class="triad"><div class="thai">ฤดูหนาว / ฤดูร้อน / ฤดูฝน</div><div class="roman">rʉ́-duu nǎao / rʉ́-duu rɔ́ɔn / rʉ́-duu fǒn</div><div class="eng">cold season / hot season / rainy season</div></div>
+<p><strong>Chinese Explanation:</strong> 口語可說 <span class="thai">หน้าหนาว / หน้าร้อน / หน้าฝน</span>。</p>
+</details>
+<details>
+<summary>snow / ice / melt / tree / leaf</summary>
+<div class="triad"><div class="thai">หิมะ / น้ำแข็ง / ละลาย / ต้นไม้ / ใบไม้</div><div class="roman">hì-má / náam-khɛ̌ng / lá-laai / dtôn-máai / bai-máai</div><div class="eng">snow / ice / melt / tree / leaf</div></div>
+<p><strong>Chinese Explanation:</strong> 本課自然景象詞。</p>
+</details>
+<details>
+<summary>swim / fish / paddle a boat / dive</summary>
+<div class="triad"><div class="thai">ว่ายน้ำ / ตกปลา / พายเรือ / ดำน้ำ</div><div class="roman">wâai-náam / dtòk-bplaa / phaai-rʉa / dam-náam</div><div class="eng">swim / fish / paddle a boat / dive</div></div>
+<p><strong>Chinese Explanation:</strong> 水上活動動詞。</p>
+</details>
+<h3>Classifier Practice</h3>
+<details>
+<summary>three more stations</summary>
+<div class="triad"><div class="thai">อีกสามสถานี</div><div class="roman">ìik sǎam sà-thǎa-nii</div><div class="eng">three more stations</div></div>
+<p><strong>Chinese Explanation:</strong> BTS/MRT 站數用 <span class="thai">สถานี</span>。</p>
+</details>
+<details>
+<summary>35 degrees</summary>
+<div class="triad"><div class="thai">35 องศา</div><div class="roman">sǎam-sìp-hâa ong-sǎa</div><div class="eng">35 degrees</div></div>
+<p><strong>Chinese Explanation:</strong> 溫度單位用 <span class="thai">องศา</span>。</p>
+</details>
+<details>
+<summary>two trees / one boat / three times</summary>
+<div class="triad"><div class="thai">ต้นไม้สองต้น / เรือหนึ่งลำ / สามครั้ง</div><div class="roman">dtôn-máai sɔ̌ɔng dtôn / rʉa nʉ̀ng lam / sǎam khráng</div><div class="eng">two trees / one boat / three times</div></div>
+<p><strong>Chinese Explanation:</strong> 樹用 <span class="thai">ต้น</span>；船用 <span class="thai">ลำ</span>；次數用 <span class="thai">ครั้ง</span>。</p>
+</details>
+<h3>Translation Chinese → Thai</h3>
+<details>
+<summary>今天可能會下雨。</summary>
+<div class="triad"><div class="thai">วันนี้ฝนอาจจะตกค่ะ</div><div class="roman">wan-níi fǒn àat-jà dtòk khâ</div><div class="eng">It might rain today.</div></div>
+<p><strong>Chinese Explanation:</strong> 不確定可能性用 <span class="thai">อาจจะ</span>。</p>
+</details>
+<details>
+<summary>晚上應該會塞車。</summary>
+<div class="triad"><div class="thai">ตอนเย็นคงจะรถติดค่ะ</div><div class="roman">dtɔɔn-yen khong-jà rót-dtìt khâ</div><div class="eng">There will probably be traffic in the evening.</div></div>
+<p><strong>Chinese Explanation:</strong> 根據經驗推測用 <span class="thai">คงจะ</span>。</p>
+</details>
+<details>
+<summary>還有三站到 Siam。</summary>
+<div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">อีก + 數量 + 量詞 + จะถึง</span>。</p>
+</details>
+<details>
+<summary>你今天開車來嗎？</summary>
+<div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div>
+<p><strong>Chinese Explanation:</strong> 日常用 <span class="thai">ไหม</span> 比課本長句自然。</p>
+</details>
+<details>
+<summary>我想去 Koh Tao 潛水。</summary>
+<div class="triad"><div class="thai">ฉันอยากไปดำน้ำที่เกาะเต่าค่ะ</div><div class="roman">chǎn yàak bpai dam-náam thîi gɔ̀ dtào khâ</div><div class="eng">I want to go diving at Koh Tao.</div></div>
+<p><strong>Chinese Explanation:</strong> <span class="thai">ดำน้ำ</span> = dive / snorkel depending on context。</p>
+</details>
+<h3>Street Thai Conversion</h3>
+<details>
+<summary>把「ฤดูฝน」改成曼谷口語。</summary>
+<div class="triad"><div class="thai">หน้าฝน</div><div class="roman">nâa-fǒn</div><div class="eng">rainy season, spoken</div></div>
+<p><strong>Chinese Explanation:</strong> 日常更常說 <span class="thai">หน้า</span>。</p>
+</details>
+<details>
+<summary>把「คุณขับรถมาโรงเรียนหรือไม่ขับรถมาโรงเรียนคะ」改成自然口語。</summary>
+<div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div>
+<p><strong>Chinese Explanation:</strong> 口語用 <span class="thai">ไหม</span>，不用完整重複動詞。</p>
+</details>
+</section>
+<section class="tab-content" id="top10">
+<h2>Top 10｜今日最重要 10 句</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thai / Romanization / English</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="priority">1</span></td>
+<td><div class="triad"><div class="thai">วันนี้ฝนอาจจะตกค่ะ</div><div class="roman">wan-níi fǒn àat-jà dtòk khâ</div><div class="eng">It might rain today.</div></div></td>
+<td>天氣 / 可能性 50%</td>
+</tr>
+<tr>
+<td><span class="priority">2</span></td>
+<td><div class="triad"><div class="thai">เย็นนี้คงจะรถติดมากค่ะ</div><div class="roman">yen-níi khong-jà rót-dtìt mâak khâ</div><div class="eng">There will probably be heavy traffic this evening.</div></div></td>
+<td>曼谷交通 / 可能性 70–80%</td>
+</tr>
+<tr>
+<td><span class="priority">3</span></td>
+<td><div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div></td>
+<td>BTS / MRT</td>
+</tr>
+<tr>
+<td><span class="priority">4</span></td>
+<td><div class="triad"><div class="thai">อีกกี่นาทีจะถึงคะ</div><div class="roman">ìik gìi naa-thii jà thʉ̌ng khá</div><div class="eng">How many more minutes until we arrive?</div></div></td>
+<td>Grab / Taxi</td>
+</tr>
+<tr>
+<td><span class="priority">5</span></td>
+<td><div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div></td>
+<td>自然是否句</td>
+</tr>
+<tr>
+<td><span class="priority">6</span></td>
+<td><div class="triad"><div class="thai">หน้าฝนควรพกร่มค่ะ</div><div class="roman">nâa-fǒn khuan phók rôm khâ</div><div class="eng">In rainy season, you should carry an umbrella.</div></div></td>
+<td>雨季生活</td>
+</tr>
+<tr>
+<td><span class="priority">7</span></td>
+<td><div class="triad"><div class="thai">วันนี้ร้อนมาก เหมือนจะละลายเลย</div><div class="roman">wan-níi rɔ́ɔn mâak, mʉ̌an jà lá-laai ləəy</div><div class="eng">It’s so hot today, I feel like I’m melting.</div></div></td>
+<td>口語抱怨天氣</td>
+</tr>
+<tr>
+<td><span class="priority">8</span></td>
+<td><div class="triad"><div class="thai">น้ำแข็งละลายหมดแล้วค่ะ</div><div class="roman">náam-khɛ̌ng lá-laai mòt lɛ́ɛw khâ</div><div class="eng">The ice has all melted.</div></div></td>
+<td>飲料 / 泰國生活</td>
+</tr>
+<tr>
+<td><span class="priority">9</span></td>
+<td><div class="triad"><div class="thai">ฉันอยากไปดำน้ำที่เกาะเต่าค่ะ</div><div class="roman">chǎn yàak bpai dam-náam thîi gɔ̀ dtào khâ</div><div class="eng">I want to go diving at Koh Tao.</div></div></td>
+<td>旅遊 / 水上活動</td>
+</tr>
+<tr>
+<td><span class="priority">10</span></td>
+<td><div class="triad"><div class="thai">อีกหนึ่งปีจะกลับไต้หวันค่ะ</div><div class="roman">ìik nʉ̀ng bpii jà glàp dtâi-wan khâ</div><div class="eng">In one more year, I will go back to Taiwan.</div></div></td>
+<td>時間計畫</td>
+</tr>
+</tbody>
+</table>
+<div class="tip yellow">
+<h3>今日背誦優先順序</h3>
+<p>最實用的 6 句建議先背：</p>
+<ol>
+<li><div class="triad"><div class="thai">วันนี้ฝนอาจจะตกค่ะ</div><div class="roman">wan-níi fǒn àat-jà dtòk khâ</div><div class="eng">It might rain today.</div></div></li>
+<li><div class="triad"><div class="thai">เย็นนี้คงจะรถติดมากค่ะ</div><div class="roman">yen-níi khong-jà rót-dtìt mâak khâ</div><div class="eng">There will probably be heavy traffic this evening.</div></div></li>
+<li><div class="triad"><div class="thai">อีกสามสถานีจะถึงสยามค่ะ</div><div class="roman">ìik sǎam sà-thǎa-nii jà thʉ̌ng sà-yǎam khâ</div><div class="eng">Three more stations and we will arrive at Siam.</div></div></li>
+<li><div class="triad"><div class="thai">อีกกี่นาทีจะถึงคะ</div><div class="roman">ìik gìi naa-thii jà thʉ̌ng khá</div><div class="eng">How many more minutes until we arrive?</div></div></li>
+<li><div class="triad"><div class="thai">วันนี้ขับรถมาไหมคะ</div><div class="roman">wan-níi khàp-rót maa mái khá</div><div class="eng">Did you drive here today?</div></div></li>
+<li><div class="triad"><div class="thai">หน้าฝนควรพกร่มค่ะ</div><div class="roman">nâa-fǒn khuan phók rôm khâ</div><div class="eng">In rainy season, you should carry an umbrella.</div></div></li>
+</ol>
+<p>Day 12 的核心是「天氣、季節、可能性、是否句、還要多久到」。這些句子在曼谷生活非常常用，尤其是雨季、BTS、Grab、約朋友出門時。</p>
+</div>
+</section>
+<section class="tab-content" id="favorites"><h2>♥｜收藏字卡</h2><p class="favorites-intro">收藏會儲存在目前瀏覽器。點 Vocabulary 表格右側的「♡ 收藏」即可加入。</p><div class="favorites-list" id="favoritesList"></div></section></div>
+<script>
+function openTab(event,tabId){
+  const contents=document.querySelectorAll('.tab-content');
+  const buttons=document.querySelectorAll('.tab-btn');
+  contents.forEach(c=>c.classList.remove('active'));
+  buttons.forEach(b=>b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
+// ── TTS ──────────────────────────────────────────────
+let thaiVoice = null;
+let activBtn  = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  thaiVoice = voices.find(v => v.lang === 'th-TH') ||
+              voices.find(v => v.lang.startsWith('th')) ||
+              null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function isCollocationPill(btn) {
+  return btn && btn.classList && (
+    btn.classList.contains('audio-pill') ||
+    btn.classList.contains('collocation-pill') ||
+    btn.classList.contains('colloc-chip')
+  );
+}
+
+function resetSpeakButton(btn) {
+  if (!btn) return;
+  btn.classList.remove('speaking');
+  if (!isCollocationPill(btn)) btn.textContent = '🔊';
+}
+
+function markSpeakButton(btn) {
+  if (!btn) return;
+  btn.classList.add('speaking');
+  if (!isCollocationPill(btn)) btn.textContent = '⏸';
+}
+
+function speakThai(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('此瀏覽器不支援語音合成。請用 Safari（macOS/iOS）或 Chrome。');
+    return;
+  }
+  if (activBtn === btn && speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    resetSpeakButton(btn);
+    activBtn = null;
+    return;
+  }
+  speechSynthesis.cancel();
+  if (activBtn) resetSpeakButton(activBtn);
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang  = 'th-TH';
+  utter.rate  = 0.85;
+  utter.pitch = 1.0;
+  if (thaiVoice) utter.voice = thaiVoice;
+  utter.onstart = () => {
+    markSpeakButton(btn);
+    activBtn = btn;
+  };
+  utter.onend = utter.onerror = () => {
+    resetSpeakButton(btn);
+    activBtn = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.audio-pill, .collocation-pill, .colloc-chip').forEach(pill => {
+    if (!pill.dataset.thai) {
+      const thaiEl = pill.querySelector('.pill-thai, .thai');
+      if (thaiEl) pill.dataset.thai = thaiEl.textContent.trim();
+    }
+    pill.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(pill.dataset.thai || pill.textContent.trim(), pill);
+    });
+  });
+
+  document.querySelectorAll('div.thai').forEach(el => {
+    if (el.closest('.audio-pill, .collocation-pill, .colloc-chip, .collocation-pills, .colloc-cell')) return;
+    if (el.querySelector('.speak-btn')) return;
+    const rawText = el.textContent.trim();
+    if (!rawText) return;
+    const span = document.createElement('span');
+    span.className = 'thai-text';
+    span.textContent = rawText;
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = '🔊';
+    btn.title = '唸出泰文';
+    btn.setAttribute('aria-label', '播放發音');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      speakThai(rawText, btn);
+    });
+    el.textContent = '';
+    el.appendChild(span);
+    el.appendChild(btn);
+  });
+});
+</script>
+<script id="day10-19-favorites-card-script">
+
+/* Daily Notes-style favorites: explicit per-row fields + word/example audio. */
+(function () {
+  const key = 'thaiBook2_day12_favorites';
+  const list = document.getElementById('favoritesList');
+
+  function idOf(f) { return [f.thai || '', f.rom || '', f.eng || ''].join('\u241f'); }
+  function itemFromButton(btn) {
+    return {
+      thai: btn.dataset.thai || '', rom: btn.dataset.rom || '', eng: btn.dataset.eng || '',
+      cat: btn.dataset.cat || '', exThai: btn.dataset.exThai || '',
+      exRom: btn.dataset.exRom || '', exEng: btn.dataset.exEng || '',
+      grammar: btn.dataset.grammar || '', colloc: btn.dataset.colloc || ''
+    };
+  }
+  function getRegistry() {
+    const registry = new Map();
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      const item = itemFromButton(btn); registry.set(idOf(item), item);
+    });
+    return registry;
+  }
+  function hydrateItem(item, registry) {
+    const base = registry.get(idOf(item || {})) || {};
+    return {
+      thai:(item&&item.thai)||base.thai||'', rom:(item&&item.rom)||base.rom||'',
+      eng:(item&&item.eng)||base.eng||'', cat:(item&&item.cat)||base.cat||'',
+      exThai:(item&&item.exThai)||base.exThai||'', exRom:(item&&item.exRom)||base.exRom||'',
+      exEng:(item&&item.exEng)||base.exEng||'',
+      grammar:(item&&item.grammar)||base.grammar||'', colloc:(item&&item.colloc)||base.colloc||''
+    };
+  }
+  function getFavs() {
+    let items=[]; try { items=JSON.parse(localStorage.getItem(key)||'[]'); } catch(e) { items=[]; }
+    const registry=getRegistry(); const unique=[]; const seen=new Set();
+    items.map(function(item){return hydrateItem(item,registry);}).forEach(function(item){
+      const id=idOf(item); if(item.thai&&!seen.has(id)){seen.add(id);unique.push(item);}
+    });
+    return unique;
+  }
+  function saveFavs(items){ localStorage.setItem(key,JSON.stringify(items)); }
+  function categoryClass(category) {
+    const text=(category||'').toLowerCase();
+    if(text.includes('textbook')) return 'textbook'; if(text.includes('local')) return 'local';
+    if(text.includes('review')) return 'review'; if(text.includes('mistake')) return 'warn'; return 'practical';
+  }
+  function speak(text,button){
+    if(!text) return;
+    if(typeof window.speakThai==='function'){window.speakThai(text,button);return;}
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(text); utterance.lang='th-TH'; utterance.rate=.85;
+    if(button) button.classList.add('speaking');
+    utterance.onend=utterance.onerror=function(){if(button)button.classList.remove('speaking');};
+    window.speechSynthesis.speak(utterance);
+  }
+  function makeAudioButton(text){
+    const button=document.createElement('button'); button.type='button'; button.className='speak-btn'; button.textContent='🔊';
+    button.title='唸出泰文'; button.setAttribute('aria-label','播放發音');
+    button.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();speak(text,button);}); return button;
+  }
+  function updateButtons(){
+    const ids=new Set(getFavs().map(idOf)); document.querySelectorAll('.fav-btn').forEach(function(btn){
+      const active=ids.has(idOf(itemFromButton(btn))); btn.classList.toggle('is-favorite',active); btn.setAttribute('aria-pressed',String(active));
+      btn.textContent=active?'★ 已收藏':'♡ 收藏';
+    });
+  }
+  function renderFavorites(){
+    if(!list) return; const favorites=getFavs(); list.innerHTML='';
+    if(!favorites.length){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='目前還沒有收藏字卡，點 Vocabulary 裡的「♡ 收藏」來加入。';list.appendChild(empty);return;}
+    favorites.forEach(function(item){
+      const card=document.createElement('article');card.className='favorite-card';
+      const thai=document.createElement('div');thai.className='favorite-thai';thai.append(document.createTextNode(item.thai||''));thai.appendChild(makeAudioButton(item.thai||''));
+      const rom=document.createElement('div');rom.className='roman';rom.textContent=item.rom||'';
+      const eng=document.createElement('div');eng.className='eng';eng.textContent=item.eng||'';
+      const category=document.createElement('div');category.className='favorite-category';const tag=document.createElement('span');tag.className='label '+categoryClass(item.cat);tag.textContent=item.cat||'Vocabulary';category.appendChild(tag);
+      const example=document.createElement('div');example.className='favorite-example';
+      const title=document.createElement('div');title.className='favorite-example-title';title.textContent='Example';example.appendChild(title);
+      const exThai=document.createElement('div');exThai.className='thai';exThai.append(document.createTextNode(item.exThai||'—'));if(item.exThai)exThai.appendChild(makeAudioButton(item.exThai));example.appendChild(exThai);
+      const exRom=document.createElement('div');exRom.className='roman';exRom.textContent=item.exRom||'';example.appendChild(exRom);
+      const exEng=document.createElement('div');exEng.className='eng';exEng.textContent=item.exEng||'';example.appendChild(exEng);
+      const expand=buildExpandSection(item);
+      const remove=document.createElement('button');remove.type='button';remove.className='remove-fav';remove.textContent='移除收藏';
+      remove.addEventListener('click',function(){saveFavs(getFavs().filter(function(fav){return idOf(fav)!==idOf(item);}));renderFavorites();updateButtons();});
+      card.append(thai,rom,eng,category,example);if(expand)card.appendChild(expand);card.appendChild(remove);list.appendChild(card);
+    });
+  }
+  function buildExpandSection(item){
+    let collocList=[];try{collocList=JSON.parse(item.colloc||'[]');}catch(e){collocList=[];}
+    const hasGrammar=!!(item.grammar&&item.grammar.trim());
+    if(!hasGrammar&&!collocList.length)return null;
+    const details=document.createElement('details');details.className='fav-expand';
+    const summary=document.createElement('summary');summary.textContent='展開更多：用法 / 搭配詞';details.appendChild(summary);
+    const body=document.createElement('div');body.className='fav-expand-body';
+    if(hasGrammar){
+      const sec=document.createElement('div');sec.className='fav-expand-section';
+      const title=document.createElement('div');title.className='fav-expand-title';title.textContent='Usage';sec.appendChild(title);
+      const text=document.createElement('div');text.className='fav-expand-usage';text.innerHTML=item.grammar;sec.appendChild(text);
+      body.appendChild(sec);
+    }
+    if(collocList.length){
+      const sec2=document.createElement('div');sec2.className='fav-expand-section';
+      const title2=document.createElement('div');title2.className='fav-expand-title';title2.textContent='Collocations';sec2.appendChild(title2);
+      const pillWrap=document.createElement('div');pillWrap.className='fav-expand-colloc';
+      collocList.forEach(function(c){
+        const chip=document.createElement('span');chip.className='colloc-chip';chip.setAttribute('role','button');chip.setAttribute('tabindex','0');
+        chip.dataset.thai=c.thai||'';
+        const t=document.createElement('span');t.className='thai';t.textContent=c.thai||'';chip.appendChild(t);
+        if(c.en){const en=document.createElement('span');en.className='en-colloc';en.textContent=c.en;chip.appendChild(en);}
+        chip.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();speak(c.thai,chip);});
+        pillWrap.appendChild(chip);
+      });
+      sec2.appendChild(pillWrap);body.appendChild(sec2);
+    }
+    details.appendChild(body);return details;
+  }
+  function toggleFavorite(btn){
+    const item=itemFromButton(btn);if(!item.thai)return;const favorites=getFavs();const id=idOf(item);const index=favorites.findIndex(function(fav){return idOf(fav)===id;});
+    if(index>=0)favorites.splice(index,1);else favorites.push(item);saveFavs(favorites);updateButtons();renderFavorites();
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.fav-btn').forEach(function(btn){btn.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();toggleFavorite(btn);});});
+    const hydrated=getFavs();if(hydrated.length)saveFavs(hydrated);updateButtons();renderFavorites();
+  });
+})();
+
+</script></body>
+</html>
